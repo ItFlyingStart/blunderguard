@@ -1017,4 +1017,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get closeApp => 'App sluiten';
+
+  @override
+  String keyMovesFound(int found, int total) {
+    return '$found van de $total sleutelzetten gevonden';
+  }
+
+  @override
+  String get momentFound => 'Gevonden';
+
+  @override
+  String get momentMissed => 'Nog niet gevonden';
 }

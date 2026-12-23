@@ -211,5 +211,8 @@
   "championMissed": "De beste zet was {best}. {player} miste die en speelde {move}.",
   "otherMoves": "Elke andere zet kost minstens {loss}% winstkans.",
   "bestLine": "Beste voortzetting: {line}",
-  "closeApp": "App sluiten"
+  "closeApp": "App sluiten",
+  "keyMovesFound": "{found} van de {total} sleutelzetten gevonden",
+  "momentFound": "Gevonden",
+  "momentMissed": "Nog niet gevonden"
 }

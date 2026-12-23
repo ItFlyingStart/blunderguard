@@ -1012,4 +1012,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeApp => 'Close app';
+
+  @override
+  String keyMovesFound(int found, int total) {
+    return '$found of $total key moves found';
+  }
+
+  @override
+  String get momentFound => 'Found';
+
+  @override
+  String get momentMissed => 'Not found yet';
 }

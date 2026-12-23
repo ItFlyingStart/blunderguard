@@ -76,6 +76,11 @@ final championsProvider = FutureProvider<List<ChampionMatch>>((ref) async {
   return ChampionMatch.parseAll(utf8.decode(Uint8List.sublistView(data)));
 });
 
+/// Results on key moments, by [ChampionMatch.momentKey].
+final momentResultsProvider = StreamProvider<Map<String, bool>>(
+  (ref) => ref.watch(progressProvider).watchMoments(),
+);
+
 /// Replaced in tests.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 

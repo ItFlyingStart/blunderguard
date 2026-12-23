@@ -764,5 +764,18 @@
       }
     }
   },
-  "closeApp": "Close app"
+  "closeApp": "Close app",
+  "keyMovesFound": "{found} of {total} key moves found",
+  "@keyMovesFound": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "momentFound": "Found",
+  "momentMissed": "Not found yet"
 }

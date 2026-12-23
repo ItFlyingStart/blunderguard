@@ -44,6 +44,7 @@ class ProgressRepository {
   static const _puzzlePrefix = 'puzzle:';
   static const _mistakePrefix = 'mistake:';
   static const _lessonPrefix = 'lesson:';
+  static const _momentPrefix = 'champion:';
 
   /// Null if the card's puzzle or game no longer exists.
   Future<Puzzle?> puzzleFor(String cardId, Catalogue catalogue) async {
@@ -369,6 +370,44 @@ class ProgressRepository {
           for (final row in rows) row.cardId.substring(_lessonPrefix.length),
         },
       );
+
+  /// Saves the answer to a key moment of a title game. These do not come back
+  /// as reviews.
+  Future<void> recordMoment(
+    String key, {
+    required bool correctFirstTry,
+    required bool shown,
+    required Duration duration,
+  }) => _db
+      .into(_db.attempts)
+      .insert(
+        AttemptsCompanion.insert(
+          cardId: '$_momentPrefix$key',
+          attemptedAt: _now(),
+          correctFirstTry: correctFirstTry,
+          hintsUsed: Value(shown ? 1 : 0),
+          durationMs: duration.inMilliseconds,
+          scheduled: false,
+        ),
+      );
+
+  /// The key moments tried so far, and whether the player ever found the move
+  /// without help.
+  Stream<Map<String, bool>> watchMoments() =>
+      (_db.select(
+        _db.attempts,
+      )..where((a) => a.cardId.like('$_momentPrefix%'))).watch().map((rows) {
+        final found = <String, bool>{};
+        for (final row in rows) {
+          final unaided = row.correctFirstTry && row.hintsUsed == 0;
+          found.update(
+            row.cardId.substring(_momentPrefix.length),
+            (before) => before || unaided,
+            ifAbsent: () => unaided,
+          );
+        }
+        return found;
+      });
 
   /// Emits whenever something that [skills] or [achievements] use changes.
   Stream<void> watchChanges() => _db.tableUpdates(

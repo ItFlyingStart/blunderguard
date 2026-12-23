@@ -1366,6 +1366,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close app'**
   String get closeApp;
+
+  /// No description provided for @keyMovesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{found} of {total} key moves found'**
+  String keyMovesFound(int found, int total);
+
+  /// No description provided for @momentFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found'**
+  String get momentFound;
+
+  /// No description provided for @momentMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found yet'**
+  String get momentMissed;
 }
 
 class _AppLocalizationsDelegate

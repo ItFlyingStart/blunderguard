@@ -2,6 +2,7 @@ import 'package:blunderguard/app/providers.dart';
 import 'package:blunderguard/domain/champions.dart';
 import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support.dart';
 
@@ -92,6 +93,16 @@ void main() {
     await tester.tap(find.text('Finish'));
     await tester.pumpAndSettle();
     expect(find.text('Find the key moves yourself'), findsOne);
+
+    // The first took two tries, the second none; both are remembered.
+    expect(find.byIcon(Icons.replay), findsOne);
+    expect(find.byIcon(Icons.check_circle), findsOne);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('1 of 2 key moves found'), findsOne);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('1 of 2 key moves found'), findsOne);
   });
 
   testWidgets('shows the move after giving up', (tester) async {

@@ -33,6 +33,18 @@ String _score(ChampionMatch match, {bool tieBreak = false}) => [
     },
 ].join('–');
 
+/// How many of the moments in [keys] were found, or null if none was tried.
+String? _found(
+  AppLocalizations l10n,
+  Map<String, bool> results,
+  Iterable<String> keys,
+) => keys.any(results.containsKey)
+    ? l10n.keyMovesFound(
+        keys.where((key) => results[key] ?? false).length,
+        keys.length,
+      )
+    : null;
+
 /// Every world title match, the latest first.
 class MatchesScreen extends ConsumerWidget {
   const MatchesScreen({super.key});
@@ -41,6 +53,7 @@ class MatchesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).languageCode;
+    final results = ref.watch(momentResultsProvider).value ?? const {};
     return Scaffold(
       appBar: AppBar(title: Text(l10n.championGames)),
       body: SafeArea(
@@ -60,8 +73,17 @@ class MatchesScreen extends ConsumerWidget {
                     ),
                     title: Text(match.players.join(' – ')),
                     subtitle: Text(
-                      '${matchTitle(l10n, match)}\n'
-                      '${l10n.matchScore(_score(match), match.place.forLanguage(language))}',
+                      [
+                        matchTitle(l10n, match),
+                        l10n.matchScore(
+                          _score(match),
+                          match.place.forLanguage(language),
+                        ),
+                        ?_found(l10n, results, [
+                          for (var i = 0; i < match.games.length; i++)
+                            ...match.momentKeys(i),
+                        ]),
+                      ].join('\n'),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () =>
@@ -86,6 +108,7 @@ class MatchScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).languageCode;
+    final results = ref.watch(momentResultsProvider).value ?? const {};
     final match = ref
         .watch(championsProvider)
         .whenData((all) => all.firstWhere((m) => m.id == id));
@@ -123,15 +146,30 @@ class MatchScreen extends ConsumerWidget {
                     ),
                     subtitle: Text(
                       '${l10n.gameTitle(game.white, game.black)}\n'
-                      '${l10n.keyMomentCount(game.moments.length)}',
+                      '${_found(l10n, results, match.momentKeys(index)) ?? l10n.keyMomentCount(game.moments.length)}',
                     ),
-                    trailing: game.note == null
-                        ? const Icon(Icons.chevron_right)
-                        : Icon(
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (game.note != null)
+                          Icon(
                             Icons.star,
                             color: AppColors.gold,
                             semanticLabel: l10n.famousGame,
                           ),
+                        if (game.moments.isNotEmpty &&
+                            match
+                                .momentKeys(index)
+                                .every((key) => results[key] ?? false))
+                          Icon(
+                            Icons.check_circle,
+                            color: AppColors.emerald,
+                            semanticLabel: l10n.completed,
+                          )
+                        else
+                          const Icon(Icons.chevron_right),
+                      ],
+                    ),
                     onTap: () => unawaited(
                       context.push(Routes.championGame(match.id, index)),
                     ),

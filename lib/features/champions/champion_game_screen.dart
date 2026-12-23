@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/async_view.dart';
 import '../../app/providers.dart';
+import '../../app/theme.dart';
 import '../../domain/champions.dart';
 import '../../domain/engine_rules.dart';
 import '../../l10n/app_localizations.dart';
@@ -25,39 +28,39 @@ class ChampionGameScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final game = ref
+    final match = ref
         .watch(championsProvider)
-        .whenData((all) => all.firstWhere((m) => m.id == matchId).games[index]);
+        .whenData((all) => all.firstWhere((m) => m.id == matchId));
     return Scaffold(
       appBar: AppBar(
-        title: Text(switch (game.value) {
-          final game? => championGameTitle(l10n, game),
+        title: Text(switch (match.value) {
+          final match? => championGameTitle(l10n, match.games[index]),
           null => '',
         }),
       ),
       body: SafeArea(
         child: AsyncView(
-          value: game,
+          value: match,
           onRetry: () => ref.invalidate(championsProvider),
-          builder: (game) => _GameViewer(game: game),
+          builder: (match) => _GameViewer(match: match, index: index),
         ),
       ),
     );
   }
 }
 
-class _GameViewer extends StatefulWidget {
-  const _GameViewer({required this.game});
+class _GameViewer extends ConsumerStatefulWidget {
+  const _GameViewer({required this.match, required this.index});
 
-  final ChampionGame game;
+  final ChampionMatch match;
+  final int index;
 
   @override
-  State<_GameViewer> createState() => _GameViewerState();
+  ConsumerState<_GameViewer> createState() => _GameViewerState();
 }
 
-class _GameViewerState extends State<_GameViewer> {
-  late final ({List<Position> positions, List<Move> moves}) _replay = widget
-      .game
+class _GameViewerState extends ConsumerState<_GameViewer> {
+  late final ({List<Position> positions, List<Move> moves}) _replay = _game
       .replay();
 
   int _ply = 0;
@@ -71,7 +74,9 @@ class _GameViewerState extends State<_GameViewer> {
   /// The answer to the current moment, by the player or after giving up.
   Move? _answer;
 
-  ChampionGame get _game => widget.game;
+  late DateTime _shownAt;
+
+  ChampionGame get _game => widget.match.games[widget.index];
 
   void _go(int ply) => setState(() => _ply = ply);
 
@@ -80,6 +85,7 @@ class _GameViewerState extends State<_GameViewer> {
     _ply = _game.moments[index].ply;
     _wrong = _revealed = false;
     _answer = null;
+    _shownAt = ref.read(clockProvider)();
   });
 
   void _start() {
@@ -103,12 +109,27 @@ class _GameViewerState extends State<_GameViewer> {
         _wrong = true;
       }
     });
+    if (right) _save();
   }
 
-  void _reveal() => setState(() {
-    _revealed = true;
-    _answer = Move.parse(_game.moments[_moment!].best.first);
-  });
+  void _reveal() {
+    setState(() {
+      _revealed = true;
+      _answer = Move.parse(_game.moments[_moment!].best.first);
+    });
+    _save();
+  }
+
+  void _save() => unawaited(
+    ref
+        .read(progressProvider)
+        .recordMoment(
+          widget.match.momentKey(widget.index, _game.moments[_moment!]),
+          correctFirstTry: !_wrong && !_revealed,
+          shown: _revealed,
+          duration: ref.read(clockProvider)().difference(_shownAt),
+        ),
+  );
 
   String _numbered(int ply, String san) {
     final position = _replay.positions[ply];
@@ -150,6 +171,7 @@ class _GameViewerState extends State<_GameViewer> {
   List<Widget> _replaying(AppLocalizations l10n) {
     final language = Localizations.localeOf(context).languageCode;
     final game = _game;
+    final results = ref.watch(momentResultsProvider).value ?? const {};
     return [
       ReplayControls(ply: _ply, length: _replay.moves.length, onGo: _go),
       CoachCard(
@@ -183,9 +205,25 @@ class _GameViewerState extends State<_GameViewer> {
             for (final moment in game.moments)
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: TextButton(
+                child: TextButton.icon(
                   onPressed: () => _go(moment.ply),
-                  child: Text(
+                  icon: switch (results[widget.match.momentKey(
+                    widget.index,
+                    moment,
+                  )]) {
+                    true => Icon(
+                      Icons.check_circle,
+                      color: AppColors.emerald,
+                      semanticLabel: l10n.momentFound,
+                    ),
+                    false => Icon(
+                      Icons.replay,
+                      color: AppColors.flame,
+                      semanticLabel: l10n.momentMissed,
+                    ),
+                    null => const Icon(Icons.radio_button_unchecked),
+                  },
+                  label: Text(
                     l10n.momentLabel(
                       _replay.positions[moment.ply].fullmoves,
                       _replay.positions[moment.ply].turn.name,

@@ -165,4 +165,34 @@ void main() {
     await solve(puzzle);
     expect(await value(AchievementGoal.weekStreak), 2);
   });
+
+  test('key moments keep the best result and count as practice', () async {
+    Future<void> answer(String key, {bool right = true, bool shown = false}) =>
+        progress.recordMoment(
+          key,
+          correctFirstTry: right,
+          shown: shown,
+          duration: const Duration(seconds: 5),
+        );
+    expect(await progress.watchMoments().first, isEmpty);
+    await answer('m/0/20', right: false);
+    await answer('m/0/30', right: false, shown: true);
+    await answer('m/1/20');
+    expect(await progress.watchMoments().first, {
+      'm/0/20': false,
+      'm/0/30': false,
+      'm/1/20': true,
+    });
+    await answer('m/0/20');
+    await answer('m/1/20', right: false);
+    expect(await progress.watchMoments().first, {
+      'm/0/20': true,
+      'm/0/30': false,
+      'm/1/20': true,
+    });
+    final summary = await progress.summary();
+    expect((summary.attempts, summary.dayStreak), (5, 1));
+    expect(await progress.dueCards(), isEmpty);
+    expect(await progress.watchCompletedLessons().first, isEmpty);
+  });
 }

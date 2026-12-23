@@ -103,6 +103,12 @@ class ChampionMatch {
   final LocalizedText story;
   final List<ChampionGame> games;
 
+  /// Names a moment in saved results, so it must never change.
+  String momentKey(int game, KeyMoment moment) => '$id/$game/${moment.ply}';
+
+  Iterable<String> momentKeys(int game) =>
+      games[game].moments.map((moment) => momentKey(game, moment));
+
   bool get hasTieBreak => games.any((game) => game.tieBreak);
 
   double points(String player, {bool tieBreak = false}) => games
