@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 import '../data/catalogue.dart';
 import '../data/catalogue_loader.dart';
 import '../data/database.dart';
+import '../data/game_repository.dart';
 import '../data/open_database.dart';
 import '../data/progress_repository.dart';
 import '../domain/lesson.dart';
@@ -69,6 +70,23 @@ final progressProvider = Provider<ProgressRepository>(
       ProgressRepository(ref.watch(databaseProvider), ref.watch(clockProvider)),
 );
 
+final gamesProvider = Provider<GameRepository>(
+  (ref) =>
+      GameRepository(ref.watch(databaseProvider), ref.watch(clockProvider)),
+);
+
+final gameListProvider = StreamProvider<List<Game>>(
+  (ref) => ref.watch(gamesProvider).watchAll(),
+);
+
+final gameProvider = StreamProvider.autoDispose.family<Game?, int>(
+  (ref, id) => ref.watch(gamesProvider).watch(id),
+);
+
+final mistakesProvider = StreamProvider.autoDispose.family<List<Mistake>, int>(
+  (ref, gameId) => ref.watch(gamesProvider).watchMistakes(gameId),
+);
+
 /// Changes after every exercise, and so refreshes what depends on it.
 final _progressChangesProvider = StreamProvider<int>((ref) {
   var count = 0;
@@ -98,6 +116,13 @@ final dailyPlanProvider = FutureProvider<DailyPlan>((ref) async {
 final completedLessonsProvider = StreamProvider<Set<String>>(
   (ref) => ref.watch(progressProvider).watchCompletedLessons(),
 );
+
+/// A single mistake to try again. Empty if its game was deleted.
+final mistakeSessionProvider = FutureProvider.autoDispose
+    .family<List<Puzzle>, int>((ref, id) async {
+      final puzzle = await ref.read(gamesProvider).mistakePuzzle(id);
+      return [?puzzle];
+    });
 
 /// What a training session consists of: a topic, or null for the daily plan.
 final sessionProvider = FutureProvider.autoDispose

@@ -237,5 +237,128 @@
         "type": "String"
       }
     }
+  },
+  "importGames": "Import games",
+  "importHelp": "Paste a game in PGN format, open a PGN file, or share a game to BlunderGuard from another chess app.",
+  "pgnText": "PGN text",
+  "openFile": "Open file",
+  "readGames": "Read games",
+  "gamesFound": "{count, plural, =0{No games found} =1{1 game found} other{{count} games found}}",
+  "@gamesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesSkipped": "{count, plural, =1{1 game could not be read and will be skipped.} other{{count} games could not be read and will be skipped.}}",
+  "@gamesSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pgnUnreadable": "This text contains no complete, legal chess game. Check that you copied the whole game.",
+  "fileUnreadable": "This file could not be opened.",
+  "whoAreYou": "Which player are you?",
+  "notSure": "Not in this list",
+  "importAction": "Import",
+  "gamesAdded": "{count, plural, =0{You already had these games} =1{1 game added} other{{count} games added}}",
+  "@gamesAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameAnalysed": "Reviewed",
+  "gameTitle": "{white} – {black}",
+  "@gameTitle": {
+    "placeholders": {
+      "white": {
+        "type": "String"
+      },
+      "black": {
+        "type": "String"
+      }
+    }
+  },
+  "youPlayed": "Which side did you play?",
+  "findMistakes": "Find my mistakes",
+  "analysing": "Looking for mistakes… {value}%",
+  "@analysing": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisNote": "You can leave this page. The analysis pauses when you leave the app.",
+  "stop": "Stop",
+  "analysisFailed": "The analysis stopped unexpectedly. Finished moves are kept.",
+  "noMistakes": "No clear mistakes found. Well played!",
+  "keyMistakes": "Key mistakes",
+  "severity": "{level, select, inaccuracy{Inaccuracy} mistake{Mistake} other{Blunder}}",
+  "@severity": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "chanceDrop": "Winning chances fell from {before}% to {after}%.",
+  "@chanceDrop": {
+    "placeholders": {
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "betterMove": "Better: {move}",
+  "@betterMove": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "strongestReply": "Strongest reply: {move}",
+  "@strongestReply": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "showOnBoard": "Show on the board",
+  "whiteChance": "White's winning chances: {value}%",
+  "@whiteChance": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "firstPosition": "First position",
+  "previousMove": "Previous move",
+  "lastPosition": "Last position",
+  "startPosition": "Starting position",
+  "deleteGame": "Delete game",
+  "deleteGameConfirm": "Delete this game and the exercises made from it? This cannot be undone.",
+  "delete": "Delete",
+  "gameGone": "This game no longer exists.",
+  "reviewGame": "Review this game",
+  "ownMistake": "From your own game",
+  "youPlayedInstead": "In the game you played {move}.",
+  "@youPlayedInstead": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
   }
 }

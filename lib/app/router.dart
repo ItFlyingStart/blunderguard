@@ -7,6 +7,8 @@ import '../features/home/home_screen.dart';
 import '../features/lesson/lesson_screen.dart';
 import '../features/play/play_screen.dart';
 import '../features/progress/progress_screen.dart';
+import '../features/review/game_screen.dart';
+import '../features/review/import_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/train/puzzle_screen.dart';
@@ -21,6 +23,9 @@ abstract final class Routes {
   static const progress = '/progress';
   static const settings = '/settings';
   static const daily = '/training';
+  static const import = '/import';
+  static String game(int id) => '/game/$id';
+  static String mistake(int id) => '/mistake/$id';
   static String topic(PuzzleTopic topic) => '/training/${topic.name}';
   static String lesson(String id) => '/lesson/$id';
 }
@@ -56,6 +61,26 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/lesson/:id',
         builder: (_, state) => LessonScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: Routes.import,
+        builder: (_, state) => ImportScreen(
+          shared: switch (state.extra) {
+            final String text => text,
+            _ => null,
+          },
+        ),
+      ),
+      GoRoute(
+        path: '/game/:id',
+        builder: (_, state) =>
+            GameScreen(id: int.tryParse(state.pathParameters['id']!) ?? 0),
+      ),
+      GoRoute(
+        path: '/mistake/:id',
+        builder: (_, state) => PuzzleScreen.mistake(
+          int.tryParse(state.pathParameters['id']!) ?? 0,
+        ),
       ),
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
     ],

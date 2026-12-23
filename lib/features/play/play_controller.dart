@@ -111,6 +111,7 @@ class PlayController extends AsyncNotifier<PlayState> {
               addedAt: now,
               playedAt: Value(now),
               playedInApp: true,
+              playerSide: Value(game.playerSide.name),
             ),
           );
     });

@@ -24,6 +24,8 @@ enum PuzzleTopic {
   minorPieceEndgame,
 }
 
+enum PuzzleSource { catalogue, mistake }
+
 class Puzzle {
   const Puzzle({
     required this.id,
@@ -32,10 +34,15 @@ class Puzzle {
     required this.moves,
     required this.rating,
     required this.themes,
+    this.acceptable = const [],
+    this.source = PuzzleSource.catalogue,
+    this.playedInstead,
   });
 
   final String id;
-  final PuzzleTopic topic;
+
+  /// Null for a mistake whose pattern is unknown.
+  final PuzzleTopic? topic;
 
   /// The position *before* the opponent's move that creates the puzzle.
   final String setupFen;
@@ -46,7 +53,17 @@ class Puzzle {
   final int rating;
   final List<String> themes;
 
-  String get cardId => 'puzzle:$id';
+  /// Other final moves that count as solving the puzzle.
+  final List<String> acceptable;
+  final PuzzleSource source;
+
+  /// The player's own wrong move, in normal notation.
+  final String? playedInstead;
+
+  String get cardId => switch (source) {
+    PuzzleSource.catalogue => 'puzzle:$id',
+    PuzzleSource.mistake => 'mistake:$id',
+  };
 
   /// Every position in the puzzle, from before the opponent's first move to
   /// after the player's last. Throws a [FormatException] if the puzzle is not

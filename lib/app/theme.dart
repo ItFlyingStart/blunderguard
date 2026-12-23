@@ -5,6 +5,7 @@ abstract final class AppColors {
   static const panel = Color(0xff142638);
   static const gold = Color(0xffe6b64e);
   static const emerald = Color(0xff43c6ad);
+  static const mistake = Color(0xffd9534f);
   static const lightSquare = Color(0xffead5b1);
   static const darkSquare = Color(0xff926744);
 }

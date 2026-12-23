@@ -49,7 +49,7 @@ Future<Catalogue> memoryCatalogue(List<Puzzle> puzzles) async {
       for (final p in puzzles)
         PuzzlesCompanion.insert(
           id: p.id,
-          topic: p.topic,
+          topic: p.topic!,
           setupFen: p.setupFen,
           moves: p.moves.join(' '),
           rating: p.rating,

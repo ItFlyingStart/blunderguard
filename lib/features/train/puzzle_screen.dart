@@ -18,25 +18,40 @@ import '../../l10n/app_localizations.dart';
 import '../board/position_board.dart';
 
 class PuzzleScreen extends ConsumerWidget {
-  const PuzzleScreen({required this.topic, super.key});
+  const PuzzleScreen({required this.topic, super.key}) : mistakeId = null;
+
+  /// One mistake from the player's own game.
+  const PuzzleScreen.mistake(int this.mistakeId, {super.key}) : topic = null;
 
   /// Null for the daily training.
   final PuzzleTopic? topic;
+  final int? mistakeId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final provider = sessionProvider(topic);
-    final title = topic == null ? l10n.navTrain : l10n.topicName(topic!.name);
+    final (value, title) = switch ((mistakeId, topic)) {
+      (final id?, _) => (
+        ref.watch(mistakeSessionProvider(id)),
+        l10n.ownMistake,
+      ),
+      (_, final topic?) => (
+        ref.watch(sessionProvider(topic)),
+        l10n.topicName(topic.name),
+      ),
+      _ => (ref.watch(sessionProvider(null)), l10n.navTrain),
+    };
     return AsyncView(
-      value: ref.watch(provider),
-      onRetry: () => ref.invalidate(provider),
+      value: value,
+      onRetry: () => mistakeId == null
+          ? ref.invalidate(sessionProvider(topic))
+          : ref.invalidate(mistakeSessionProvider(mistakeId!)),
       builder: (puzzles) => puzzles.isEmpty
           ? Scaffold(
               appBar: AppBar(title: Text(title)),
               body: EmptyState(
                 icon: Icons.done_all,
-                message: l10n.noPuzzlesLeft,
+                message: mistakeId == null ? l10n.noPuzzlesLeft : l10n.gameGone,
               ),
             )
           : PuzzleRunner(puzzles: puzzles, title: title),
@@ -133,7 +148,10 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
       correctFirstTry: _session.mistakes == 0 && _session.solved,
       hintsUsed: _session.hintsUsed,
       duration: _clock.elapsed,
-      puzzleRating: _session.puzzle.rating,
+      puzzleRating: switch (_session.puzzle.source) {
+        PuzzleSource.catalogue => _session.puzzle.rating,
+        PuzzleSource.mistake => null,
+      },
     );
   }
 
@@ -197,6 +215,16 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
     };
   }
 
+  String _patternName(AppLocalizations l10n) => switch (_session.puzzle.topic) {
+    null => l10n.ownMistake,
+    final topic => l10n.topicName(topic.name),
+  };
+
+  String _patternRule(AppLocalizations l10n) => switch (_session.puzzle.topic) {
+    null => l10n.careShort,
+    final topic => l10n.topicRule(topic.name),
+  };
+
   Set<Shape> _shapes() {
     final move = _session.solution;
     if (move == null || !_setupShown) return const {};
@@ -241,14 +269,17 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
               ..._actions(l10n),
               CoachCard(
                 title: session.solved
-                    ? l10n.topicName(session.puzzle.topic.name)
+                    ? _patternName(l10n)
                     : session.playerSide == Side.white
                     ? l10n.whiteToMove
                     : l10n.blackToMove,
                 children: [
                   Text(_message(l10n)),
                   if (session.solved || session.hint != HintLevel.none)
-                    Text(l10n.topicRule(session.puzzle.topic.name)),
+                    Text(_patternRule(l10n)),
+                  if (session.puzzle.playedInstead case final move?
+                      when session.solved)
+                    Text(l10n.youPlayedInstead(move)),
                   if (_review case final review? when !_isRepeat)
                     Text(l10n.nextReview(review.intervalDays)),
                 ],

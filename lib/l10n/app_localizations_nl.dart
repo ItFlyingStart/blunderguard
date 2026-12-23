@@ -449,4 +449,177 @@ class AppLocalizationsNl extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get importGames => 'Partijen importeren';
+
+  @override
+  String get importHelp =>
+      'Plak een partij in PGN-formaat, open een PGN-bestand of deel een partij met BlunderGuard vanuit een andere schaakapp.';
+
+  @override
+  String get pgnText => 'PGN-tekst';
+
+  @override
+  String get openFile => 'Bestand openen';
+
+  @override
+  String get readGames => 'Partijen lezen';
+
+  @override
+  String gamesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count partijen gevonden',
+      one: '1 partij gevonden',
+      zero: 'Geen partijen gevonden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gamesSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count partijen konden niet worden gelezen en worden overgeslagen.',
+      one: '1 partij kon niet worden gelezen en wordt overgeslagen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pgnUnreadable =>
+      'Deze tekst bevat geen volledige, geldige schaakpartij. Controleer of je de hele partij hebt gekopieerd.';
+
+  @override
+  String get fileUnreadable => 'Dit bestand kon niet worden geopend.';
+
+  @override
+  String get whoAreYou => 'Welke speler ben jij?';
+
+  @override
+  String get notSure => 'Niet in deze lijst';
+
+  @override
+  String get importAction => 'Importeren';
+
+  @override
+  String gamesAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count partijen toegevoegd',
+      one: '1 partij toegevoegd',
+      zero: 'Je had deze partijen al',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gameAnalysed => 'Bekeken';
+
+  @override
+  String gameTitle(String white, String black) {
+    return '$white – $black';
+  }
+
+  @override
+  String get youPlayed => 'Met welke kleur speelde je?';
+
+  @override
+  String get findMistakes => 'Zoek mijn fouten';
+
+  @override
+  String analysing(int value) {
+    return 'Fouten zoeken… $value%';
+  }
+
+  @override
+  String get analysisNote =>
+      'Je kunt deze pagina verlaten. De analyse pauzeert als je de app verlaat.';
+
+  @override
+  String get stop => 'Stoppen';
+
+  @override
+  String get analysisFailed =>
+      'De analyse is onverwacht gestopt. Geanalyseerde zetten blijven bewaard.';
+
+  @override
+  String get noMistakes => 'Geen duidelijke fouten gevonden. Goed gespeeld!';
+
+  @override
+  String get keyMistakes => 'Belangrijkste fouten';
+
+  @override
+  String severity(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'inaccuracy': 'Onnauwkeurigheid',
+      'mistake': 'Fout',
+      'other': 'Blunder',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chanceDrop(int before, int after) {
+    return 'De winstkans daalde van $before% naar $after%.';
+  }
+
+  @override
+  String betterMove(String move) {
+    return 'Beter: $move';
+  }
+
+  @override
+  String strongestReply(String move) {
+    return 'Sterkste antwoord: $move';
+  }
+
+  @override
+  String get showOnBoard => 'Toon op het bord';
+
+  @override
+  String whiteChance(int value) {
+    return 'Winstkans voor wit: $value%';
+  }
+
+  @override
+  String get firstPosition => 'Beginstelling';
+
+  @override
+  String get previousMove => 'Vorige zet';
+
+  @override
+  String get lastPosition => 'Eindstelling';
+
+  @override
+  String get startPosition => 'Beginstelling';
+
+  @override
+  String get deleteGame => 'Partij verwijderen';
+
+  @override
+  String get deleteGameConfirm =>
+      'Deze partij en de oefeningen die ervan zijn gemaakt verwijderen? Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get delete => 'Verwijderen';
+
+  @override
+  String get gameGone => 'Deze partij bestaat niet meer.';
+
+  @override
+  String get reviewGame => 'Deze partij bekijken';
+
+  @override
+  String get ownMistake => 'Uit je eigen partij';
+
+  @override
+  String youPlayedInstead(String move) {
+    return 'In de partij speelde je $move.';
+  }
 }

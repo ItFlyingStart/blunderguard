@@ -908,6 +908,28 @@ class $GamesTable extends Games with TableInfo<$GamesTable, Game> {
       'CHECK ("played_in_app" IN (0, 1))',
     ),
   );
+  static const VerificationMeta _playerSideMeta = const VerificationMeta(
+    'playerSide',
+  );
+  @override
+  late final GeneratedColumn<String> playerSide = GeneratedColumn<String>(
+    'player_side',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _analysedAtMeta = const VerificationMeta(
+    'analysedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> analysedAt = GeneratedColumn<DateTime>(
+    'analysed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -915,6 +937,8 @@ class $GamesTable extends Games with TableInfo<$GamesTable, Game> {
     addedAt,
     playedAt,
     playedInApp,
+    playerSide,
+    analysedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -964,6 +988,18 @@ class $GamesTable extends Games with TableInfo<$GamesTable, Game> {
     } else if (isInserting) {
       context.missing(_playedInAppMeta);
     }
+    if (data.containsKey('player_side')) {
+      context.handle(
+        _playerSideMeta,
+        playerSide.isAcceptableOrUnknown(data['player_side']!, _playerSideMeta),
+      );
+    }
+    if (data.containsKey('analysed_at')) {
+      context.handle(
+        _analysedAtMeta,
+        analysedAt.isAcceptableOrUnknown(data['analysed_at']!, _analysedAtMeta),
+      );
+    }
     return context;
   }
 
@@ -993,6 +1029,14 @@ class $GamesTable extends Games with TableInfo<$GamesTable, Game> {
         DriftSqlType.bool,
         data['${effectivePrefix}played_in_app'],
       )!,
+      playerSide: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}player_side'],
+      ),
+      analysedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}analysed_at'],
+      ),
     );
   }
 
@@ -1010,12 +1054,18 @@ class Game extends DataClass implements Insertable<Game> {
 
   /// True for games played in the app, false for imported ones.
   final bool playedInApp;
+
+  /// `white` or `black`. Null when the player is unknown.
+  final String? playerSide;
+  final DateTime? analysedAt;
   const Game({
     required this.id,
     required this.pgn,
     required this.addedAt,
     this.playedAt,
     required this.playedInApp,
+    this.playerSide,
+    this.analysedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1027,6 +1077,12 @@ class Game extends DataClass implements Insertable<Game> {
       map['played_at'] = Variable<DateTime>(playedAt);
     }
     map['played_in_app'] = Variable<bool>(playedInApp);
+    if (!nullToAbsent || playerSide != null) {
+      map['player_side'] = Variable<String>(playerSide);
+    }
+    if (!nullToAbsent || analysedAt != null) {
+      map['analysed_at'] = Variable<DateTime>(analysedAt);
+    }
     return map;
   }
 
@@ -1039,6 +1095,12 @@ class Game extends DataClass implements Insertable<Game> {
           ? const Value.absent()
           : Value(playedAt),
       playedInApp: Value(playedInApp),
+      playerSide: playerSide == null && nullToAbsent
+          ? const Value.absent()
+          : Value(playerSide),
+      analysedAt: analysedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(analysedAt),
     );
   }
 
@@ -1053,6 +1115,8 @@ class Game extends DataClass implements Insertable<Game> {
       addedAt: serializer.fromJson<DateTime>(json['addedAt']),
       playedAt: serializer.fromJson<DateTime?>(json['playedAt']),
       playedInApp: serializer.fromJson<bool>(json['playedInApp']),
+      playerSide: serializer.fromJson<String?>(json['playerSide']),
+      analysedAt: serializer.fromJson<DateTime?>(json['analysedAt']),
     );
   }
   @override
@@ -1064,6 +1128,8 @@ class Game extends DataClass implements Insertable<Game> {
       'addedAt': serializer.toJson<DateTime>(addedAt),
       'playedAt': serializer.toJson<DateTime?>(playedAt),
       'playedInApp': serializer.toJson<bool>(playedInApp),
+      'playerSide': serializer.toJson<String?>(playerSide),
+      'analysedAt': serializer.toJson<DateTime?>(analysedAt),
     };
   }
 
@@ -1073,12 +1139,16 @@ class Game extends DataClass implements Insertable<Game> {
     DateTime? addedAt,
     Value<DateTime?> playedAt = const Value.absent(),
     bool? playedInApp,
+    Value<String?> playerSide = const Value.absent(),
+    Value<DateTime?> analysedAt = const Value.absent(),
   }) => Game(
     id: id ?? this.id,
     pgn: pgn ?? this.pgn,
     addedAt: addedAt ?? this.addedAt,
     playedAt: playedAt.present ? playedAt.value : this.playedAt,
     playedInApp: playedInApp ?? this.playedInApp,
+    playerSide: playerSide.present ? playerSide.value : this.playerSide,
+    analysedAt: analysedAt.present ? analysedAt.value : this.analysedAt,
   );
   Game copyWithCompanion(GamesCompanion data) {
     return Game(
@@ -1089,6 +1159,12 @@ class Game extends DataClass implements Insertable<Game> {
       playedInApp: data.playedInApp.present
           ? data.playedInApp.value
           : this.playedInApp,
+      playerSide: data.playerSide.present
+          ? data.playerSide.value
+          : this.playerSide,
+      analysedAt: data.analysedAt.present
+          ? data.analysedAt.value
+          : this.analysedAt,
     );
   }
 
@@ -1099,13 +1175,23 @@ class Game extends DataClass implements Insertable<Game> {
           ..write('pgn: $pgn, ')
           ..write('addedAt: $addedAt, ')
           ..write('playedAt: $playedAt, ')
-          ..write('playedInApp: $playedInApp')
+          ..write('playedInApp: $playedInApp, ')
+          ..write('playerSide: $playerSide, ')
+          ..write('analysedAt: $analysedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, pgn, addedAt, playedAt, playedInApp);
+  int get hashCode => Object.hash(
+    id,
+    pgn,
+    addedAt,
+    playedAt,
+    playedInApp,
+    playerSide,
+    analysedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1114,7 +1200,9 @@ class Game extends DataClass implements Insertable<Game> {
           other.pgn == this.pgn &&
           other.addedAt == this.addedAt &&
           other.playedAt == this.playedAt &&
-          other.playedInApp == this.playedInApp);
+          other.playedInApp == this.playedInApp &&
+          other.playerSide == this.playerSide &&
+          other.analysedAt == this.analysedAt);
 }
 
 class GamesCompanion extends UpdateCompanion<Game> {
@@ -1123,12 +1211,16 @@ class GamesCompanion extends UpdateCompanion<Game> {
   final Value<DateTime> addedAt;
   final Value<DateTime?> playedAt;
   final Value<bool> playedInApp;
+  final Value<String?> playerSide;
+  final Value<DateTime?> analysedAt;
   const GamesCompanion({
     this.id = const Value.absent(),
     this.pgn = const Value.absent(),
     this.addedAt = const Value.absent(),
     this.playedAt = const Value.absent(),
     this.playedInApp = const Value.absent(),
+    this.playerSide = const Value.absent(),
+    this.analysedAt = const Value.absent(),
   });
   GamesCompanion.insert({
     this.id = const Value.absent(),
@@ -1136,6 +1228,8 @@ class GamesCompanion extends UpdateCompanion<Game> {
     required DateTime addedAt,
     this.playedAt = const Value.absent(),
     required bool playedInApp,
+    this.playerSide = const Value.absent(),
+    this.analysedAt = const Value.absent(),
   }) : pgn = Value(pgn),
        addedAt = Value(addedAt),
        playedInApp = Value(playedInApp);
@@ -1145,6 +1239,8 @@ class GamesCompanion extends UpdateCompanion<Game> {
     Expression<DateTime>? addedAt,
     Expression<DateTime>? playedAt,
     Expression<bool>? playedInApp,
+    Expression<String>? playerSide,
+    Expression<DateTime>? analysedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1152,6 +1248,8 @@ class GamesCompanion extends UpdateCompanion<Game> {
       if (addedAt != null) 'added_at': addedAt,
       if (playedAt != null) 'played_at': playedAt,
       if (playedInApp != null) 'played_in_app': playedInApp,
+      if (playerSide != null) 'player_side': playerSide,
+      if (analysedAt != null) 'analysed_at': analysedAt,
     });
   }
 
@@ -1161,6 +1259,8 @@ class GamesCompanion extends UpdateCompanion<Game> {
     Value<DateTime>? addedAt,
     Value<DateTime?>? playedAt,
     Value<bool>? playedInApp,
+    Value<String?>? playerSide,
+    Value<DateTime?>? analysedAt,
   }) {
     return GamesCompanion(
       id: id ?? this.id,
@@ -1168,6 +1268,8 @@ class GamesCompanion extends UpdateCompanion<Game> {
       addedAt: addedAt ?? this.addedAt,
       playedAt: playedAt ?? this.playedAt,
       playedInApp: playedInApp ?? this.playedInApp,
+      playerSide: playerSide ?? this.playerSide,
+      analysedAt: analysedAt ?? this.analysedAt,
     );
   }
 
@@ -1189,6 +1291,12 @@ class GamesCompanion extends UpdateCompanion<Game> {
     if (playedInApp.present) {
       map['played_in_app'] = Variable<bool>(playedInApp.value);
     }
+    if (playerSide.present) {
+      map['player_side'] = Variable<String>(playerSide.value);
+    }
+    if (analysedAt.present) {
+      map['analysed_at'] = Variable<DateTime>(analysedAt.value);
+    }
     return map;
   }
 
@@ -1199,7 +1307,373 @@ class GamesCompanion extends UpdateCompanion<Game> {
           ..write('pgn: $pgn, ')
           ..write('addedAt: $addedAt, ')
           ..write('playedAt: $playedAt, ')
-          ..write('playedInApp: $playedInApp')
+          ..write('playedInApp: $playedInApp, ')
+          ..write('playerSide: $playerSide, ')
+          ..write('analysedAt: $analysedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EvaluationsTable extends Evaluations
+    with TableInfo<$EvaluationsTable, Evaluation> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EvaluationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _gameIdMeta = const VerificationMeta('gameId');
+  @override
+  late final GeneratedColumn<int> gameId = GeneratedColumn<int>(
+    'game_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES games (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _plyMeta = const VerificationMeta('ply');
+  @override
+  late final GeneratedColumn<int> ply = GeneratedColumn<int>(
+    'ply',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _centipawnsMeta = const VerificationMeta(
+    'centipawns',
+  );
+  @override
+  late final GeneratedColumn<int> centipawns = GeneratedColumn<int>(
+    'centipawns',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _mateInMeta = const VerificationMeta('mateIn');
+  @override
+  late final GeneratedColumn<int> mateIn = GeneratedColumn<int>(
+    'mate_in',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lineMeta = const VerificationMeta('line');
+  @override
+  late final GeneratedColumn<String> line = GeneratedColumn<String>(
+    'line',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [gameId, ply, centipawns, mateIn, line];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'evaluations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Evaluation> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('game_id')) {
+      context.handle(
+        _gameIdMeta,
+        gameId.isAcceptableOrUnknown(data['game_id']!, _gameIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gameIdMeta);
+    }
+    if (data.containsKey('ply')) {
+      context.handle(
+        _plyMeta,
+        ply.isAcceptableOrUnknown(data['ply']!, _plyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_plyMeta);
+    }
+    if (data.containsKey('centipawns')) {
+      context.handle(
+        _centipawnsMeta,
+        centipawns.isAcceptableOrUnknown(data['centipawns']!, _centipawnsMeta),
+      );
+    }
+    if (data.containsKey('mate_in')) {
+      context.handle(
+        _mateInMeta,
+        mateIn.isAcceptableOrUnknown(data['mate_in']!, _mateInMeta),
+      );
+    }
+    if (data.containsKey('line')) {
+      context.handle(
+        _lineMeta,
+        line.isAcceptableOrUnknown(data['line']!, _lineMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lineMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {gameId, ply};
+  @override
+  Evaluation map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Evaluation(
+      gameId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_id'],
+      )!,
+      ply: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ply'],
+      )!,
+      centipawns: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}centipawns'],
+      ),
+      mateIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mate_in'],
+      ),
+      line: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}line'],
+      )!,
+    );
+  }
+
+  @override
+  $EvaluationsTable createAlias(String alias) {
+    return $EvaluationsTable(attachedDatabase, alias);
+  }
+}
+
+class Evaluation extends DataClass implements Insertable<Evaluation> {
+  final int gameId;
+  final int ply;
+
+  /// For the side to move, like [mateIn]. One of the two is set.
+  final int? centipawns;
+  final int? mateIn;
+
+  /// Space-separated best line.
+  final String line;
+  const Evaluation({
+    required this.gameId,
+    required this.ply,
+    this.centipawns,
+    this.mateIn,
+    required this.line,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['game_id'] = Variable<int>(gameId);
+    map['ply'] = Variable<int>(ply);
+    if (!nullToAbsent || centipawns != null) {
+      map['centipawns'] = Variable<int>(centipawns);
+    }
+    if (!nullToAbsent || mateIn != null) {
+      map['mate_in'] = Variable<int>(mateIn);
+    }
+    map['line'] = Variable<String>(line);
+    return map;
+  }
+
+  EvaluationsCompanion toCompanion(bool nullToAbsent) {
+    return EvaluationsCompanion(
+      gameId: Value(gameId),
+      ply: Value(ply),
+      centipawns: centipawns == null && nullToAbsent
+          ? const Value.absent()
+          : Value(centipawns),
+      mateIn: mateIn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mateIn),
+      line: Value(line),
+    );
+  }
+
+  factory Evaluation.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Evaluation(
+      gameId: serializer.fromJson<int>(json['gameId']),
+      ply: serializer.fromJson<int>(json['ply']),
+      centipawns: serializer.fromJson<int?>(json['centipawns']),
+      mateIn: serializer.fromJson<int?>(json['mateIn']),
+      line: serializer.fromJson<String>(json['line']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'gameId': serializer.toJson<int>(gameId),
+      'ply': serializer.toJson<int>(ply),
+      'centipawns': serializer.toJson<int?>(centipawns),
+      'mateIn': serializer.toJson<int?>(mateIn),
+      'line': serializer.toJson<String>(line),
+    };
+  }
+
+  Evaluation copyWith({
+    int? gameId,
+    int? ply,
+    Value<int?> centipawns = const Value.absent(),
+    Value<int?> mateIn = const Value.absent(),
+    String? line,
+  }) => Evaluation(
+    gameId: gameId ?? this.gameId,
+    ply: ply ?? this.ply,
+    centipawns: centipawns.present ? centipawns.value : this.centipawns,
+    mateIn: mateIn.present ? mateIn.value : this.mateIn,
+    line: line ?? this.line,
+  );
+  Evaluation copyWithCompanion(EvaluationsCompanion data) {
+    return Evaluation(
+      gameId: data.gameId.present ? data.gameId.value : this.gameId,
+      ply: data.ply.present ? data.ply.value : this.ply,
+      centipawns: data.centipawns.present
+          ? data.centipawns.value
+          : this.centipawns,
+      mateIn: data.mateIn.present ? data.mateIn.value : this.mateIn,
+      line: data.line.present ? data.line.value : this.line,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Evaluation(')
+          ..write('gameId: $gameId, ')
+          ..write('ply: $ply, ')
+          ..write('centipawns: $centipawns, ')
+          ..write('mateIn: $mateIn, ')
+          ..write('line: $line')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(gameId, ply, centipawns, mateIn, line);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Evaluation &&
+          other.gameId == this.gameId &&
+          other.ply == this.ply &&
+          other.centipawns == this.centipawns &&
+          other.mateIn == this.mateIn &&
+          other.line == this.line);
+}
+
+class EvaluationsCompanion extends UpdateCompanion<Evaluation> {
+  final Value<int> gameId;
+  final Value<int> ply;
+  final Value<int?> centipawns;
+  final Value<int?> mateIn;
+  final Value<String> line;
+  final Value<int> rowid;
+  const EvaluationsCompanion({
+    this.gameId = const Value.absent(),
+    this.ply = const Value.absent(),
+    this.centipawns = const Value.absent(),
+    this.mateIn = const Value.absent(),
+    this.line = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EvaluationsCompanion.insert({
+    required int gameId,
+    required int ply,
+    this.centipawns = const Value.absent(),
+    this.mateIn = const Value.absent(),
+    required String line,
+    this.rowid = const Value.absent(),
+  }) : gameId = Value(gameId),
+       ply = Value(ply),
+       line = Value(line);
+  static Insertable<Evaluation> custom({
+    Expression<int>? gameId,
+    Expression<int>? ply,
+    Expression<int>? centipawns,
+    Expression<int>? mateIn,
+    Expression<String>? line,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (gameId != null) 'game_id': gameId,
+      if (ply != null) 'ply': ply,
+      if (centipawns != null) 'centipawns': centipawns,
+      if (mateIn != null) 'mate_in': mateIn,
+      if (line != null) 'line': line,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EvaluationsCompanion copyWith({
+    Value<int>? gameId,
+    Value<int>? ply,
+    Value<int?>? centipawns,
+    Value<int?>? mateIn,
+    Value<String>? line,
+    Value<int>? rowid,
+  }) {
+    return EvaluationsCompanion(
+      gameId: gameId ?? this.gameId,
+      ply: ply ?? this.ply,
+      centipawns: centipawns ?? this.centipawns,
+      mateIn: mateIn ?? this.mateIn,
+      line: line ?? this.line,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (gameId.present) {
+      map['game_id'] = Variable<int>(gameId.value);
+    }
+    if (ply.present) {
+      map['ply'] = Variable<int>(ply.value);
+    }
+    if (centipawns.present) {
+      map['centipawns'] = Variable<int>(centipawns.value);
+    }
+    if (mateIn.present) {
+      map['mate_in'] = Variable<int>(mateIn.value);
+    }
+    if (line.present) {
+      map['line'] = Variable<String>(line.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EvaluationsCompanion(')
+          ..write('gameId: $gameId, ')
+          ..write('ply: $ply, ')
+          ..write('centipawns: $centipawns, ')
+          ..write('mateIn: $mateIn, ')
+          ..write('line: $line, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -1275,6 +1749,18 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _acceptableMeta = const VerificationMeta(
+    'acceptable',
+  );
+  @override
+  late final GeneratedColumn<String> acceptable = GeneratedColumn<String>(
+    'acceptable',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   static const VerificationMeta _winChanceLossMeta = const VerificationMeta(
     'winChanceLoss',
   );
@@ -1305,6 +1791,7 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
     fen,
     playedMove,
     bestMove,
+    acceptable,
     winChanceLoss,
     category,
   ];
@@ -1363,6 +1850,12 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
     } else if (isInserting) {
       context.missing(_bestMoveMeta);
     }
+    if (data.containsKey('acceptable')) {
+      context.handle(
+        _acceptableMeta,
+        acceptable.isAcceptableOrUnknown(data['acceptable']!, _acceptableMeta),
+      );
+    }
     if (data.containsKey('win_chance_loss')) {
       context.handle(
         _winChanceLossMeta,
@@ -1417,6 +1910,10 @@ class $MistakesTable extends Mistakes with TableInfo<$MistakesTable, Mistake> {
         DriftSqlType.string,
         data['${effectivePrefix}best_move'],
       )!,
+      acceptable: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}acceptable'],
+      )!,
       winChanceLoss: attachedDatabase.typeMapping.read(
         DriftSqlType.double,
         data['${effectivePrefix}win_chance_loss'],
@@ -1444,6 +1941,9 @@ class Mistake extends DataClass implements Insertable<Mistake> {
   final String playedMove;
   final String bestMove;
 
+  /// Space-separated moves that are about as good, including [bestMove].
+  final String acceptable;
+
   /// Loss of winning chances, from 0 to 1.
   final double winChanceLoss;
 
@@ -1456,6 +1956,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     required this.fen,
     required this.playedMove,
     required this.bestMove,
+    required this.acceptable,
     required this.winChanceLoss,
     this.category,
   });
@@ -1468,6 +1969,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     map['fen'] = Variable<String>(fen);
     map['played_move'] = Variable<String>(playedMove);
     map['best_move'] = Variable<String>(bestMove);
+    map['acceptable'] = Variable<String>(acceptable);
     map['win_chance_loss'] = Variable<double>(winChanceLoss);
     if (!nullToAbsent || category != null) {
       map['category'] = Variable<String>(category);
@@ -1483,6 +1985,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       fen: Value(fen),
       playedMove: Value(playedMove),
       bestMove: Value(bestMove),
+      acceptable: Value(acceptable),
       winChanceLoss: Value(winChanceLoss),
       category: category == null && nullToAbsent
           ? const Value.absent()
@@ -1502,6 +2005,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       fen: serializer.fromJson<String>(json['fen']),
       playedMove: serializer.fromJson<String>(json['playedMove']),
       bestMove: serializer.fromJson<String>(json['bestMove']),
+      acceptable: serializer.fromJson<String>(json['acceptable']),
       winChanceLoss: serializer.fromJson<double>(json['winChanceLoss']),
       category: serializer.fromJson<String?>(json['category']),
     );
@@ -1516,6 +2020,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
       'fen': serializer.toJson<String>(fen),
       'playedMove': serializer.toJson<String>(playedMove),
       'bestMove': serializer.toJson<String>(bestMove),
+      'acceptable': serializer.toJson<String>(acceptable),
       'winChanceLoss': serializer.toJson<double>(winChanceLoss),
       'category': serializer.toJson<String?>(category),
     };
@@ -1528,6 +2033,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     String? fen,
     String? playedMove,
     String? bestMove,
+    String? acceptable,
     double? winChanceLoss,
     Value<String?> category = const Value.absent(),
   }) => Mistake(
@@ -1537,6 +2043,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     fen: fen ?? this.fen,
     playedMove: playedMove ?? this.playedMove,
     bestMove: bestMove ?? this.bestMove,
+    acceptable: acceptable ?? this.acceptable,
     winChanceLoss: winChanceLoss ?? this.winChanceLoss,
     category: category.present ? category.value : this.category,
   );
@@ -1550,6 +2057,9 @@ class Mistake extends DataClass implements Insertable<Mistake> {
           ? data.playedMove.value
           : this.playedMove,
       bestMove: data.bestMove.present ? data.bestMove.value : this.bestMove,
+      acceptable: data.acceptable.present
+          ? data.acceptable.value
+          : this.acceptable,
       winChanceLoss: data.winChanceLoss.present
           ? data.winChanceLoss.value
           : this.winChanceLoss,
@@ -1566,6 +2076,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
           ..write('fen: $fen, ')
           ..write('playedMove: $playedMove, ')
           ..write('bestMove: $bestMove, ')
+          ..write('acceptable: $acceptable, ')
           ..write('winChanceLoss: $winChanceLoss, ')
           ..write('category: $category')
           ..write(')'))
@@ -1580,6 +2091,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
     fen,
     playedMove,
     bestMove,
+    acceptable,
     winChanceLoss,
     category,
   );
@@ -1593,6 +2105,7 @@ class Mistake extends DataClass implements Insertable<Mistake> {
           other.fen == this.fen &&
           other.playedMove == this.playedMove &&
           other.bestMove == this.bestMove &&
+          other.acceptable == this.acceptable &&
           other.winChanceLoss == this.winChanceLoss &&
           other.category == this.category);
 }
@@ -1604,6 +2117,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
   final Value<String> fen;
   final Value<String> playedMove;
   final Value<String> bestMove;
+  final Value<String> acceptable;
   final Value<double> winChanceLoss;
   final Value<String?> category;
   const MistakesCompanion({
@@ -1613,6 +2127,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     this.fen = const Value.absent(),
     this.playedMove = const Value.absent(),
     this.bestMove = const Value.absent(),
+    this.acceptable = const Value.absent(),
     this.winChanceLoss = const Value.absent(),
     this.category = const Value.absent(),
   });
@@ -1623,6 +2138,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     required String fen,
     required String playedMove,
     required String bestMove,
+    this.acceptable = const Value.absent(),
     required double winChanceLoss,
     this.category = const Value.absent(),
   }) : gameId = Value(gameId),
@@ -1638,6 +2154,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     Expression<String>? fen,
     Expression<String>? playedMove,
     Expression<String>? bestMove,
+    Expression<String>? acceptable,
     Expression<double>? winChanceLoss,
     Expression<String>? category,
   }) {
@@ -1648,6 +2165,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
       if (fen != null) 'fen': fen,
       if (playedMove != null) 'played_move': playedMove,
       if (bestMove != null) 'best_move': bestMove,
+      if (acceptable != null) 'acceptable': acceptable,
       if (winChanceLoss != null) 'win_chance_loss': winChanceLoss,
       if (category != null) 'category': category,
     });
@@ -1660,6 +2178,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     Value<String>? fen,
     Value<String>? playedMove,
     Value<String>? bestMove,
+    Value<String>? acceptable,
     Value<double>? winChanceLoss,
     Value<String?>? category,
   }) {
@@ -1670,6 +2189,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
       fen: fen ?? this.fen,
       playedMove: playedMove ?? this.playedMove,
       bestMove: bestMove ?? this.bestMove,
+      acceptable: acceptable ?? this.acceptable,
       winChanceLoss: winChanceLoss ?? this.winChanceLoss,
       category: category ?? this.category,
     );
@@ -1696,6 +2216,9 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
     if (bestMove.present) {
       map['best_move'] = Variable<String>(bestMove.value);
     }
+    if (acceptable.present) {
+      map['acceptable'] = Variable<String>(acceptable.value);
+    }
     if (winChanceLoss.present) {
       map['win_chance_loss'] = Variable<double>(winChanceLoss.value);
     }
@@ -1714,6 +2237,7 @@ class MistakesCompanion extends UpdateCompanion<Mistake> {
           ..write('fen: $fen, ')
           ..write('playedMove: $playedMove, ')
           ..write('bestMove: $bestMove, ')
+          ..write('acceptable: $acceptable, ')
           ..write('winChanceLoss: $winChanceLoss, ')
           ..write('category: $category')
           ..write(')'))
@@ -2197,6 +2721,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AttemptsTable attempts = $AttemptsTable(this);
   late final $ReviewsTable reviews = $ReviewsTable(this);
   late final $GamesTable games = $GamesTable(this);
+  late final $EvaluationsTable evaluations = $EvaluationsTable(this);
   late final $MistakesTable mistakes = $MistakesTable(this);
   late final $SkillsTable skills = $SkillsTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
@@ -2208,12 +2733,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     attempts,
     reviews,
     games,
+    evaluations,
     mistakes,
     skills,
     settings,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'games',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('evaluations', kind: UpdateKind.delete)],
+    ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
         'games',
@@ -2674,6 +3207,8 @@ typedef $$GamesTableCreateCompanionBuilder = GamesCompanion Function({
   required DateTime addedAt,
   Value<DateTime?> playedAt,
   required bool playedInApp,
+  Value<String?> playerSide,
+  Value<DateTime?> analysedAt,
 });
 typedef $$GamesTableUpdateCompanionBuilder = GamesCompanion Function({
   Value<int> id,
@@ -2681,11 +3216,31 @@ typedef $$GamesTableUpdateCompanionBuilder = GamesCompanion Function({
   Value<DateTime> addedAt,
   Value<DateTime?> playedAt,
   Value<bool> playedInApp,
+  Value<String?> playerSide,
+  Value<DateTime?> analysedAt,
 });
 
 final class $$GamesTableReferences
     extends BaseReferences<_$AppDatabase, $GamesTable, Game> {
   $$GamesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$EvaluationsTable, List<Evaluation>>
+  _evaluationsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.evaluations,
+    aliasName: 'games__id__evaluations__game_id',
+  );
+
+  $$EvaluationsTableProcessedTableManager get evaluationsRefs {
+    final manager = $$EvaluationsTableTableManager(
+      $_db,
+      $_db.evaluations,
+    ).filter((f) => f.gameId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_evaluationsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 
   static MultiTypedResultKey<$MistakesTable, List<Mistake>> _mistakesRefsTable(
     _$AppDatabase db,
@@ -2739,6 +3294,41 @@ class $$GamesTableFilterComposer extends Composer<_$AppDatabase, $GamesTable> {
     column: $table.playedInApp,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<String> get playerSide => $composableBuilder(
+    column: $table.playerSide,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get analysedAt => $composableBuilder(
+    column: $table.analysedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> evaluationsRefs(
+    Expression<bool> Function($$EvaluationsTableFilterComposer f) f,
+  ) {
+    final $$EvaluationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.evaluations,
+      getReferencedColumn: (t) => t.gameId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EvaluationsTableFilterComposer(
+            $db: $db,
+            $table: $db.evaluations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 
   Expression<bool> mistakesRefs(
     Expression<bool> Function($$MistakesTableFilterComposer f) f,
@@ -2799,6 +3389,16 @@ class $$GamesTableOrderingComposer
     column: $table.playedInApp,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get playerSide => $composableBuilder(
+    column: $table.playerSide,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get analysedAt => $composableBuilder(
+    column: $table.analysedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$GamesTableAnnotationComposer
@@ -2826,6 +3426,41 @@ class $$GamesTableAnnotationComposer
     column: $table.playedInApp,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get playerSide => $composableBuilder(
+    column: $table.playerSide,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get analysedAt => $composableBuilder(
+    column: $table.analysedAt,
+    builder: (column) => column,
+  );
+
+  Expression<T> evaluationsRefs<T extends Object>(
+    Expression<T> Function($$EvaluationsTableAnnotationComposer a) f,
+  ) {
+    final $$EvaluationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.evaluations,
+      getReferencedColumn: (t) => t.gameId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EvaluationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.evaluations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 
   Expression<T> mistakesRefs<T extends Object>(
     Expression<T> Function($$MistakesTableAnnotationComposer a) f,
@@ -2866,7 +3501,7 @@ class $$GamesTableTableManager
           $$GamesTableUpdateCompanionBuilder,
           (Game, $$GamesTableReferences),
           Game,
-          PrefetchHooks Function({bool mistakesRefs})
+          PrefetchHooks Function({bool evaluationsRefs, bool mistakesRefs})
         > {
   $$GamesTableTableManager(_$AppDatabase db, $GamesTable table)
     : super(
@@ -2886,12 +3521,16 @@ class $$GamesTableTableManager
                 Value<DateTime> addedAt = const Value.absent(),
                 Value<DateTime?> playedAt = const Value.absent(),
                 Value<bool> playedInApp = const Value.absent(),
+                Value<String?> playerSide = const Value.absent(),
+                Value<DateTime?> analysedAt = const Value.absent(),
               }) => GamesCompanion(
                 id: id,
                 pgn: pgn,
                 addedAt: addedAt,
                 playedAt: playedAt,
                 playedInApp: playedInApp,
+                playerSide: playerSide,
+                analysedAt: analysedAt,
               ),
           createCompanionCallback:
               ({
@@ -2900,12 +3539,16 @@ class $$GamesTableTableManager
                 required DateTime addedAt,
                 Value<DateTime?> playedAt = const Value.absent(),
                 required bool playedInApp,
+                Value<String?> playerSide = const Value.absent(),
+                Value<DateTime?> analysedAt = const Value.absent(),
               }) => GamesCompanion.insert(
                 id: id,
                 pgn: pgn,
                 addedAt: addedAt,
                 playedAt: playedAt,
                 playedInApp: playedInApp,
+                playerSide: playerSide,
+                analysedAt: analysedAt,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -2915,33 +3558,61 @@ class $$GamesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({mistakesRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (mistakesRefs) db.mistakes],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (mistakesRefs)
-                    await $_getPrefetchedDataByColumns<
-                      Game,
-                      $GamesTable,
-                      Mistake,
-                      $MistakesTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$GamesTableReferences
-                          ._mistakesRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$GamesTableReferences(db, table, p0).mistakesRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'game_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({evaluationsRefs = false, mistakesRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (evaluationsRefs) db.evaluations,
+                    if (mistakesRefs) db.mistakes,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (evaluationsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Game,
+                          $GamesTable,
+                          Evaluation,
+                          $EvaluationsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GamesTableReferences
+                              ._evaluationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GamesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).evaluationsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'game_id',
+                          typedResults: items,
+                        ),
+                      if (mistakesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Game,
+                          $GamesTable,
+                          Mistake,
+                          $MistakesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GamesTableReferences
+                              ._mistakesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GamesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).mistakesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'game_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -2958,7 +3629,324 @@ typedef $$GamesTableProcessedTableManager =
       $$GamesTableUpdateCompanionBuilder,
       (Game, $$GamesTableReferences),
       Game,
-      PrefetchHooks Function({bool mistakesRefs})
+      PrefetchHooks Function({bool evaluationsRefs, bool mistakesRefs})
+    >;
+typedef $$EvaluationsTableCreateCompanionBuilder =
+    EvaluationsCompanion Function({
+      required int gameId,
+      required int ply,
+      Value<int?> centipawns,
+      Value<int?> mateIn,
+      required String line,
+      Value<int> rowid,
+    });
+typedef $$EvaluationsTableUpdateCompanionBuilder =
+    EvaluationsCompanion Function({
+      Value<int> gameId,
+      Value<int> ply,
+      Value<int?> centipawns,
+      Value<int?> mateIn,
+      Value<String> line,
+      Value<int> rowid,
+    });
+
+final class $$EvaluationsTableReferences
+    extends BaseReferences<_$AppDatabase, $EvaluationsTable, Evaluation> {
+  $$EvaluationsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $GamesTable _gameIdTable(_$AppDatabase db) =>
+      db.games.createAlias('evaluations__game_id__games__id');
+
+  $$GamesTableProcessedTableManager get gameId {
+    final $_column = $_itemColumn<int>('game_id')!;
+
+    final manager = $$GamesTableTableManager(
+      $_db,
+      $_db.games,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_gameIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$EvaluationsTableFilterComposer
+    extends Composer<_$AppDatabase, $EvaluationsTable> {
+  $$EvaluationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get ply => $composableBuilder(
+    column: $table.ply,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get centipawns => $composableBuilder(
+    column: $table.centipawns,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get mateIn => $composableBuilder(
+    column: $table.mateIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get line => $composableBuilder(
+    column: $table.line,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$GamesTableFilterComposer get gameId {
+    final $$GamesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.gameId,
+      referencedTable: $db.games,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GamesTableFilterComposer(
+            $db: $db,
+            $table: $db.games,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EvaluationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EvaluationsTable> {
+  $$EvaluationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get ply => $composableBuilder(
+    column: $table.ply,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get centipawns => $composableBuilder(
+    column: $table.centipawns,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get mateIn => $composableBuilder(
+    column: $table.mateIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get line => $composableBuilder(
+    column: $table.line,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$GamesTableOrderingComposer get gameId {
+    final $$GamesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.gameId,
+      referencedTable: $db.games,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GamesTableOrderingComposer(
+            $db: $db,
+            $table: $db.games,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EvaluationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EvaluationsTable> {
+  $$EvaluationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get ply =>
+      $composableBuilder(column: $table.ply, builder: (column) => column);
+
+  GeneratedColumn<int> get centipawns => $composableBuilder(
+    column: $table.centipawns,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get mateIn =>
+      $composableBuilder(column: $table.mateIn, builder: (column) => column);
+
+  GeneratedColumn<String> get line =>
+      $composableBuilder(column: $table.line, builder: (column) => column);
+
+  $$GamesTableAnnotationComposer get gameId {
+    final $$GamesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.gameId,
+      referencedTable: $db.games,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GamesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.games,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EvaluationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EvaluationsTable,
+          Evaluation,
+          $$EvaluationsTableFilterComposer,
+          $$EvaluationsTableOrderingComposer,
+          $$EvaluationsTableAnnotationComposer,
+          $$EvaluationsTableCreateCompanionBuilder,
+          $$EvaluationsTableUpdateCompanionBuilder,
+          (Evaluation, $$EvaluationsTableReferences),
+          Evaluation,
+          PrefetchHooks Function({bool gameId})
+        > {
+  $$EvaluationsTableTableManager(_$AppDatabase db, $EvaluationsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EvaluationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EvaluationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EvaluationsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> gameId = const Value.absent(),
+                Value<int> ply = const Value.absent(),
+                Value<int?> centipawns = const Value.absent(),
+                Value<int?> mateIn = const Value.absent(),
+                Value<String> line = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EvaluationsCompanion(
+                gameId: gameId,
+                ply: ply,
+                centipawns: centipawns,
+                mateIn: mateIn,
+                line: line,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int gameId,
+                required int ply,
+                Value<int?> centipawns = const Value.absent(),
+                Value<int?> mateIn = const Value.absent(),
+                required String line,
+                Value<int> rowid = const Value.absent(),
+              }) => EvaluationsCompanion.insert(
+                gameId: gameId,
+                ply: ply,
+                centipawns: centipawns,
+                mateIn: mateIn,
+                line: line,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EvaluationsTable, Evaluation>(table),
+                  $$EvaluationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({gameId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (gameId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.gameId,
+                        referencedTable: $$EvaluationsTableReferences
+                            ._gameIdTable(db),
+                        referencedColumn: $$EvaluationsTableReferences
+                            ._gameIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$EvaluationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EvaluationsTable,
+      Evaluation,
+      $$EvaluationsTableFilterComposer,
+      $$EvaluationsTableOrderingComposer,
+      $$EvaluationsTableAnnotationComposer,
+      $$EvaluationsTableCreateCompanionBuilder,
+      $$EvaluationsTableUpdateCompanionBuilder,
+      (Evaluation, $$EvaluationsTableReferences),
+      Evaluation,
+      PrefetchHooks Function({bool gameId})
     >;
 typedef $$MistakesTableCreateCompanionBuilder = MistakesCompanion Function({
   Value<int> id,
@@ -2967,6 +3955,7 @@ typedef $$MistakesTableCreateCompanionBuilder = MistakesCompanion Function({
   required String fen,
   required String playedMove,
   required String bestMove,
+  Value<String> acceptable,
   required double winChanceLoss,
   Value<String?> category,
 });
@@ -2977,6 +3966,7 @@ typedef $$MistakesTableUpdateCompanionBuilder = MistakesCompanion Function({
   Value<String> fen,
   Value<String> playedMove,
   Value<String> bestMove,
+  Value<String> acceptable,
   Value<double> winChanceLoss,
   Value<String?> category,
 });
@@ -3034,6 +4024,11 @@ class $$MistakesTableFilterComposer
 
   ColumnFilters<String> get bestMove => $composableBuilder(
     column: $table.bestMove,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get acceptable => $composableBuilder(
+    column: $table.acceptable,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3105,6 +4100,11 @@ class $$MistakesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get acceptable => $composableBuilder(
+    column: $table.acceptable,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<double> get winChanceLoss => $composableBuilder(
     column: $table.winChanceLoss,
     builder: (column) => ColumnOrderings(column),
@@ -3164,6 +4164,11 @@ class $$MistakesTableAnnotationComposer
 
   GeneratedColumn<String> get bestMove =>
       $composableBuilder(column: $table.bestMove, builder: (column) => column);
+
+  GeneratedColumn<String> get acceptable => $composableBuilder(
+    column: $table.acceptable,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<double> get winChanceLoss => $composableBuilder(
     column: $table.winChanceLoss,
@@ -3231,6 +4236,7 @@ class $$MistakesTableTableManager
                 Value<String> fen = const Value.absent(),
                 Value<String> playedMove = const Value.absent(),
                 Value<String> bestMove = const Value.absent(),
+                Value<String> acceptable = const Value.absent(),
                 Value<double> winChanceLoss = const Value.absent(),
                 Value<String?> category = const Value.absent(),
               }) => MistakesCompanion(
@@ -3240,6 +4246,7 @@ class $$MistakesTableTableManager
                 fen: fen,
                 playedMove: playedMove,
                 bestMove: bestMove,
+                acceptable: acceptable,
                 winChanceLoss: winChanceLoss,
                 category: category,
               ),
@@ -3251,6 +4258,7 @@ class $$MistakesTableTableManager
                 required String fen,
                 required String playedMove,
                 required String bestMove,
+                Value<String> acceptable = const Value.absent(),
                 required double winChanceLoss,
                 Value<String?> category = const Value.absent(),
               }) => MistakesCompanion.insert(
@@ -3260,6 +4268,7 @@ class $$MistakesTableTableManager
                 fen: fen,
                 playedMove: playedMove,
                 bestMove: bestMove,
+                acceptable: acceptable,
                 winChanceLoss: winChanceLoss,
                 category: category,
               ),
@@ -3638,6 +4647,8 @@ class $AppDatabaseManager {
       $$ReviewsTableTableManager(_db, _db.reviews);
   $$GamesTableTableManager get games =>
       $$GamesTableTableManager(_db, _db.games);
+  $$EvaluationsTableTableManager get evaluations =>
+      $$EvaluationsTableTableManager(_db, _db.evaluations);
   $$MistakesTableTableManager get mistakes =>
       $$MistakesTableTableManager(_db, _db.mistakes);
   $$SkillsTableTableManager get skills =>

@@ -5,6 +5,7 @@ import '../domain/scheduler.dart';
 import '../domain/training_rating.dart';
 import 'catalogue.dart';
 import 'database.dart';
+import 'game_repository.dart';
 
 /// Exercises that make up a normal day.
 const dailyGoal = 10;
@@ -31,13 +32,26 @@ class ProgressSummary {
 }
 
 class ProgressRepository {
-  ProgressRepository(this._db, this._now);
+  ProgressRepository(this._db, this._now) : _games = GameRepository(_db, _now);
 
   final AppDatabase _db;
+  final GameRepository _games;
   final DateTime Function() _now;
 
   static const _puzzlePrefix = 'puzzle:';
+  static const _mistakePrefix = 'mistake:';
   static const _lessonPrefix = 'lesson:';
+
+  /// Null if the card's puzzle or game no longer exists.
+  Future<Puzzle?> puzzleFor(String cardId, Catalogue catalogue) async {
+    if (cardId.startsWith(_puzzlePrefix)) {
+      return catalogue.puzzle(cardId.substring(_puzzlePrefix.length));
+    }
+    final mistake = cardId.startsWith(_mistakePrefix)
+        ? int.tryParse(cardId.substring(_mistakePrefix.length))
+        : null;
+    return mistake == null ? null : _games.mistakePuzzle(mistake);
+  }
 
   /// Saves an attempt and moves the card's review date, or does neither.
   Future<ReviewState> record({
@@ -143,11 +157,7 @@ class ProgressRepository {
     final result = <Puzzle>[];
     for (final card in await dueCards()) {
       if (result.length == maxReviewsPerSession) break;
-      if (!card.startsWith(_puzzlePrefix)) continue;
-      // A puzzle can disappear from the catalogue in an app update.
-      final puzzle = await catalogue.puzzle(
-        card.substring(_puzzlePrefix.length),
-      );
+      final puzzle = await puzzleFor(card, catalogue);
       if (puzzle != null) result.add(puzzle);
     }
     final room = dailyGoal - await doneToday() - result.length;

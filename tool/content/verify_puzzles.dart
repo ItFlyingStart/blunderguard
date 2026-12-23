@@ -29,7 +29,7 @@ Future<void> main(List<String> args) async {
   final [stockfish, source, target] = args;
   final cells = <(PuzzleTopic, int), List<PuzzleRow>>{};
   for (final row in readPuzzles(source)) {
-    cells.putIfAbsent((row.puzzle.topic, row.band), () => []).add(row);
+    cells.putIfAbsent((row.puzzle.topic!, row.band), () => []).add(row);
   }
 
   final engines = [

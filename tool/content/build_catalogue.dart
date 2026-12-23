@@ -25,7 +25,7 @@ Future<void> main() async {
       for (final (band: _, line: _, :puzzle) in rows)
         PuzzlesCompanion.insert(
           id: puzzle.id,
-          topic: puzzle.topic,
+          topic: puzzle.topic!,
           setupFen: puzzle.setupFen,
           moves: puzzle.moves.join(' '),
           rating: puzzle.rating,

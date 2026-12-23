@@ -9,14 +9,14 @@ import 'win_chance.dart';
 /// every move and a weaker one is picked at random: the higher [carelessness],
 /// the more winning chances the opponent tends to give away.
 enum OpponentLevel {
-  level1(carelessness: 0.35),
-  level2(carelessness: 0.16),
-  level3(carelessness: 0.08),
-  level4(carelessness: 0.04),
-  level5(elo: 1500),
-  level6(elo: 1800),
-  level7(elo: 2200),
-  level8(elo: 2700);
+  level1(carelessness: 0.5),
+  level2(carelessness: 0.2),
+  level3(carelessness: 0.09),
+  level4(carelessness: 0.045),
+  level5(elo: 1750),
+  level6(elo: 2050),
+  level7(elo: 2350),
+  level8(elo: 2800);
 
   const OpponentLevel({this.carelessness, this.elo});
 

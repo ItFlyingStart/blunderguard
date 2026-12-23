@@ -1,5 +1,7 @@
 import 'package:drift/drift.dart';
 
+import 'database.steps.dart';
+
 part 'database.g.dart';
 
 /// One try at a puzzle or a mistake from the player's own games.
@@ -36,6 +38,28 @@ class Games extends Table {
 
   /// True for games played in the app, false for imported ones.
   BoolColumn get playedInApp => boolean()();
+
+  /// `white` or `black`. Null when the player is unknown.
+  TextColumn get playerSide => text().nullable()();
+  DateTimeColumn get analysedAt => dateTime().nullable()();
+}
+
+/// The engine's opinion of each position in a game, so that an interrupted
+/// analysis can continue where it stopped.
+class Evaluations extends Table {
+  IntColumn get gameId =>
+      integer().references(Games, #id, onDelete: KeyAction.cascade)();
+  IntColumn get ply => integer()();
+
+  /// For the side to move, like [mateIn]. One of the two is set.
+  IntColumn get centipawns => integer().nullable()();
+  IntColumn get mateIn => integer().nullable()();
+
+  /// Space-separated best line.
+  TextColumn get line => text()();
+
+  @override
+  Set<Column> get primaryKey => {gameId, ply};
 }
 
 class Mistakes extends Table {
@@ -48,6 +72,9 @@ class Mistakes extends Table {
   TextColumn get fen => text()();
   TextColumn get playedMove => text()();
   TextColumn get bestMove => text()();
+
+  /// Space-separated moves that are about as good, including [bestMove].
+  TextColumn get acceptable => text().withDefault(const Constant(''))();
 
   /// Loss of winning chances, from 0 to 1.
   RealColumn get winChanceLoss => real()();
@@ -78,19 +105,29 @@ class Settings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-enum SettingKey { language, trainingRating, currentGame }
+enum SettingKey { language, trainingRating, currentGame, playerName }
 
-@DriftDatabase(tables: [Attempts, Reviews, Games, Mistakes, Skills, Settings])
+@DriftDatabase(
+  tables: [Attempts, Reviews, Games, Evaluations, Mistakes, Skills, Settings],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   /// After changing a table, raise this, run `dart run drift_dev
   /// make-migrations` and add the upgrade step.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) async {
+        await m.addColumn(schema.games, schema.games.playerSide);
+        await m.addColumn(schema.games, schema.games.analysedAt);
+        await m.createTable(schema.evaluations);
+        await m.addColumn(schema.mistakes, schema.mistakes.acceptable);
+      },
+    ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
 

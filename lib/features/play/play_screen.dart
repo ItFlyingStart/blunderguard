@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/async_view.dart';
+import '../../app/router.dart';
 import '../../domain/game.dart';
 import '../../domain/opponent.dart';
 import '../../l10n/app_localizations.dart';
@@ -156,11 +158,17 @@ class _GameView extends ConsumerWidget {
                 ),
               ],
             )
-          else
-            FilledButton(
+          else ...[
+            if (state.savedGameId case final id?)
+              FilledButton(
+                onPressed: () => unawaited(context.push(Routes.game(id))),
+                child: Text(l10n.reviewGame),
+              ),
+            OutlinedButton(
               onPressed: () => unawaited(controller.close()),
               child: Text(l10n.newGame),
             ),
+          ],
         ],
       ),
     );

@@ -445,4 +445,176 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get importGames => 'Import games';
+
+  @override
+  String get importHelp =>
+      'Paste a game in PGN format, open a PGN file, or share a game to BlunderGuard from another chess app.';
+
+  @override
+  String get pgnText => 'PGN text';
+
+  @override
+  String get openFile => 'Open file';
+
+  @override
+  String get readGames => 'Read games';
+
+  @override
+  String gamesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games found',
+      one: '1 game found',
+      zero: 'No games found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gamesSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games could not be read and will be skipped.',
+      one: '1 game could not be read and will be skipped.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pgnUnreadable =>
+      'This text contains no complete, legal chess game. Check that you copied the whole game.';
+
+  @override
+  String get fileUnreadable => 'This file could not be opened.';
+
+  @override
+  String get whoAreYou => 'Which player are you?';
+
+  @override
+  String get notSure => 'Not in this list';
+
+  @override
+  String get importAction => 'Import';
+
+  @override
+  String gamesAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count games added',
+      one: '1 game added',
+      zero: 'You already had these games',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gameAnalysed => 'Reviewed';
+
+  @override
+  String gameTitle(String white, String black) {
+    return '$white – $black';
+  }
+
+  @override
+  String get youPlayed => 'Which side did you play?';
+
+  @override
+  String get findMistakes => 'Find my mistakes';
+
+  @override
+  String analysing(int value) {
+    return 'Looking for mistakes… $value%';
+  }
+
+  @override
+  String get analysisNote =>
+      'You can leave this page. The analysis pauses when you leave the app.';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get analysisFailed =>
+      'The analysis stopped unexpectedly. Finished moves are kept.';
+
+  @override
+  String get noMistakes => 'No clear mistakes found. Well played!';
+
+  @override
+  String get keyMistakes => 'Key mistakes';
+
+  @override
+  String severity(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'inaccuracy': 'Inaccuracy',
+      'mistake': 'Mistake',
+      'other': 'Blunder',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chanceDrop(int before, int after) {
+    return 'Winning chances fell from $before% to $after%.';
+  }
+
+  @override
+  String betterMove(String move) {
+    return 'Better: $move';
+  }
+
+  @override
+  String strongestReply(String move) {
+    return 'Strongest reply: $move';
+  }
+
+  @override
+  String get showOnBoard => 'Show on the board';
+
+  @override
+  String whiteChance(int value) {
+    return 'White\'s winning chances: $value%';
+  }
+
+  @override
+  String get firstPosition => 'First position';
+
+  @override
+  String get previousMove => 'Previous move';
+
+  @override
+  String get lastPosition => 'Last position';
+
+  @override
+  String get startPosition => 'Starting position';
+
+  @override
+  String get deleteGame => 'Delete game';
+
+  @override
+  String get deleteGameConfirm =>
+      'Delete this game and the exercises made from it? This cannot be undone.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get gameGone => 'This game no longer exists.';
+
+  @override
+  String get reviewGame => 'Review this game';
+
+  @override
+  String get ownMistake => 'From your own game';
+
+  @override
+  String youPlayedInstead(String move) {
+    return 'In the game you played $move.';
+  }
 }

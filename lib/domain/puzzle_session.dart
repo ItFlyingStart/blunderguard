@@ -22,14 +22,14 @@ class PuzzleSession {
   HintLevel hint = HintLevel.none;
   bool solved = false;
 
-  /// Set when the player finished with a mate that is not in the solution.
-  Position? _otherMate;
-  Move? _otherMateMove;
+  /// Set when the player finished with a good move that is not in the solution.
+  Position? _otherEnd;
+  Move? _otherEndMove;
 
   Side get playerSide => _positions[1].turn;
   Position get setupPosition => _positions[0];
-  Position get position => _otherMate ?? _positions[_ply];
-  Move get lastMove => _otherMateMove ?? Move.parse(puzzle.moves[_ply - 1])!;
+  Position get position => _otherEnd ?? _positions[_ply];
+  Move get lastMove => _otherEndMove ?? Move.parse(puzzle.moves[_ply - 1])!;
 
   /// True while the opponent's answer still has to be shown.
   bool get replyPending => !solved && _ply.isEven;
@@ -46,14 +46,19 @@ class PuzzleSession {
     final after = position.play(move);
     // Compare positions, since castling can be written in two ways.
     final expected = after.fen == _positions[_ply + 1].fen;
-    if (!expected && !after.isCheckmate) {
+    final equallyGood =
+        _ply + 1 == puzzle.moves.length &&
+        puzzle.acceptable.any(
+          (uci) => position.play(Move.parse(uci)!).fen == after.fen,
+        );
+    if (!expected && !equallyGood && !after.isCheckmate) {
       mistakes++;
       return MoveOutcome.wrong;
     }
     hint = HintLevel.none;
     if (!expected) {
-      _otherMate = after;
-      _otherMateMove = move;
+      _otherEnd = after;
+      _otherEndMove = move;
       solved = true;
       return MoveOutcome.solved;
     }

@@ -658,6 +658,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{end, select, checkmate{By checkmate} stalemate{By stalemate} insufficientMaterial{Neither side can give mate} repetition{The same position occurred three times} fiftyMoves{Fifty moves without a capture or pawn move} other{By resignation}}'**
   String endReason(String end);
+
+  /// No description provided for @importGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Import games'**
+  String get importGames;
+
+  /// No description provided for @importHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a game in PGN format, open a PGN file, or share a game to BlunderGuard from another chess app.'**
+  String get importHelp;
+
+  /// No description provided for @pgnText.
+  ///
+  /// In en, this message translates to:
+  /// **'PGN text'**
+  String get pgnText;
+
+  /// No description provided for @openFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open file'**
+  String get openFile;
+
+  /// No description provided for @readGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Read games'**
+  String get readGames;
+
+  /// No description provided for @gamesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No games found} =1{1 game found} other{{count} games found}}'**
+  String gamesFound(int count);
+
+  /// No description provided for @gamesSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 game could not be read and will be skipped.} other{{count} games could not be read and will be skipped.}}'**
+  String gamesSkipped(int count);
+
+  /// No description provided for @pgnUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This text contains no complete, legal chess game. Check that you copied the whole game.'**
+  String get pgnUnreadable;
+
+  /// No description provided for @fileUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be opened.'**
+  String get fileUnreadable;
+
+  /// No description provided for @whoAreYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Which player are you?'**
+  String get whoAreYou;
+
+  /// No description provided for @notSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this list'**
+  String get notSure;
+
+  /// No description provided for @importAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importAction;
+
+  /// No description provided for @gamesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You already had these games} =1{1 game added} other{{count} games added}}'**
+  String gamesAdded(int count);
+
+  /// No description provided for @gameAnalysed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get gameAnalysed;
+
+  /// No description provided for @gameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{white} – {black}'**
+  String gameTitle(String white, String black);
+
+  /// No description provided for @youPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Which side did you play?'**
+  String get youPlayed;
+
+  /// No description provided for @findMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Find my mistakes'**
+  String get findMistakes;
+
+  /// No description provided for @analysing.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for mistakes… {value}%'**
+  String analysing(int value);
+
+  /// No description provided for @analysisNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this page. The analysis pauses when you leave the app.'**
+  String get analysisNote;
+
+  /// No description provided for @stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stop;
+
+  /// No description provided for @analysisFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The analysis stopped unexpectedly. Finished moves are kept.'**
+  String get analysisFailed;
+
+  /// No description provided for @noMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear mistakes found. Well played!'**
+  String get noMistakes;
+
+  /// No description provided for @keyMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Key mistakes'**
+  String get keyMistakes;
+
+  /// No description provided for @severity.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, inaccuracy{Inaccuracy} mistake{Mistake} other{Blunder}}'**
+  String severity(String level);
+
+  /// No description provided for @chanceDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Winning chances fell from {before}% to {after}%.'**
+  String chanceDrop(int before, int after);
+
+  /// No description provided for @betterMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Better: {move}'**
+  String betterMove(String move);
+
+  /// No description provided for @strongestReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest reply: {move}'**
+  String strongestReply(String move);
+
+  /// No description provided for @showOnBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on the board'**
+  String get showOnBoard;
+
+  /// No description provided for @whiteChance.
+  ///
+  /// In en, this message translates to:
+  /// **'White\'s winning chances: {value}%'**
+  String whiteChance(int value);
+
+  /// No description provided for @firstPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'First position'**
+  String get firstPosition;
+
+  /// No description provided for @previousMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous move'**
+  String get previousMove;
+
+  /// No description provided for @lastPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Last position'**
+  String get lastPosition;
+
+  /// No description provided for @startPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting position'**
+  String get startPosition;
+
+  /// No description provided for @deleteGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete game'**
+  String get deleteGame;
+
+  /// No description provided for @deleteGameConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this game and the exercises made from it? This cannot be undone.'**
+  String get deleteGameConfirm;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @gameGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This game no longer exists.'**
+  String get gameGone;
+
+  /// No description provided for @reviewGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Review this game'**
+  String get reviewGame;
+
+  /// No description provided for @ownMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'From your own game'**
+  String get ownMistake;
+
+  /// No description provided for @youPlayedInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'In the game you played {move}.'**
+  String youPlayedInstead(String move);
 }
 
 class _AppLocalizationsDelegate
