@@ -154,5 +154,20 @@
   "skillLevel": "{level, select, weak{Extra oefenen} strong{Sterk} other{In ontwikkeling}}",
   "achievementsTitle": "Prestaties",
   "achievement": "{goal, select, firstLesson{Rond je eerste les af} allLessons{Rond alle lessen af} tenMastered{Beheers 10 patronen} hundredMastered{Beheers 100 patronen} allTopics{Probeer elk soort puzzel} ownMistakesFixed{Verbeter 5 fouten uit je eigen partijen} comeback{Los 10 puzzels op die je eerder versloegen} weekStreak{Train 7 dagen op rij} other{Bekijk 5 van je partijen}}",
-  "earned": "Behaald"
+  "earned": "Behaald",
+  "backupTitle": "Reservekopie",
+  "backupHelp": "Je voortgang staat alleen op deze telefoon. Bewaar een kopie voor de zekerheid of om over te stappen op een andere telefoon.",
+  "backupSave": "Reservekopie maken",
+  "backupRestore": "Reservekopie terugzetten",
+  "backupSaved": "Reservekopie bewaard.",
+  "backupSaveFailed": "De reservekopie kon niet worden bewaard.",
+  "backupRestored": "Je voortgang is teruggezet.",
+  "backupInvalid": "Dit bestand is geen bruikbare reservekopie van BlunderGuard. Er is niets veranderd.",
+  "backupConfirm": "Alle voortgang en partijen op deze telefoon vervangen door de reservekopie? Dit kan niet ongedaan worden gemaakt.",
+  "replace": "Vervangen",
+  "privacyTitle": "Privacy",
+  "privacyText": "BlunderGuard werkt volledig offline. Er is geen account, geen reclame en geen tracking, en de app kan het internet niet gebruiken. Je partijen en voortgang blijven op deze telefoon, tenzij je ze zelf bewaart of deelt.",
+  "aboutTitle": "Over BlunderGuard",
+  "aboutText": "BlunderGuard is vrije software onder de GNU General Public License, versie 3. Schaakanalyse door Stockfish. Puzzels uit de database van Lichess.",
+  "sourceCode": "Broncode: {url}"
 }

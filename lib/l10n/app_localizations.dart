@@ -1024,6 +1024,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Earned'**
   String get earned;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is only stored on this phone. Save a copy to keep it safe or to move to another phone.'**
+  String get backupHelp;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a backup'**
+  String get backupSave;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get backupRestore;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved.'**
+  String get backupSaved;
+
+  /// No description provided for @backupSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be saved.'**
+  String get backupSaveFailed;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress has been restored.'**
+  String get backupRestored;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a usable BlunderGuard backup. Nothing was changed.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all progress and games on this phone with the backup? This cannot be undone.'**
+  String get backupConfirm;
+
+  /// No description provided for @replace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replace;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyText.
+  ///
+  /// In en, this message translates to:
+  /// **'BlunderGuard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.'**
+  String get privacyText;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About BlunderGuard'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutText.
+  ///
+  /// In en, this message translates to:
+  /// **'BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles from the Lichess database.'**
+  String get aboutText;
+
+  /// No description provided for @sourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code: {url}'**
+  String sourceCode(String url);
 }
 
 class _AppLocalizationsDelegate

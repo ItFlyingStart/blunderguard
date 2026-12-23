@@ -26,6 +26,12 @@ class AnalysisState {
   final bool failed;
 }
 
+/// Nodes to search per position. Fixed work keeps battery use predictable on any
+/// phone. Possible mistakes get a second, closer look with alternatives.
+final analysisEffortProvider = Provider<({int normal, int closer})>(
+  (ref) => (normal: 200000, closer: 500000),
+);
+
 /// Null when nothing is being analysed.
 final analysisProvider = NotifierProvider<AnalysisController, AnalysisState?>(
   AnalysisController.new,
@@ -34,12 +40,6 @@ final analysisProvider = NotifierProvider<AnalysisController, AnalysisState?>(
 /// Analyses one game at a time, and only while the app is on screen. Finished
 /// positions are stored, so stopping never loses work.
 class AnalysisController extends Notifier<AnalysisState?> {
-  /// Fixed work per position keeps battery use predictable on any phone.
-  static const _nodes = 200000;
-
-  /// Possible mistakes get a second, closer look with alternatives.
-  static const _closerNodes = 500000;
-
   /// Identifies the current analysis, so that a stopped one can tell.
   Object? _run;
   Game? _game;
@@ -106,7 +106,7 @@ class AnalysisController extends Notifier<AnalysisState?> {
     ParsedGame game,
     int ply,
     Object run, {
-    int nodes = _nodes,
+    required int nodes,
     int multiPv = 1,
   }) async {
     final search = _search = ref
@@ -128,6 +128,7 @@ class AnalysisController extends Notifier<AnalysisState?> {
   }
 
   Future<void> _analyse(Game game, Object run) async {
+    final effort = ref.read(analysisEffortProvider);
     final parsed = ParsedGame.fromPgn(game.pgn);
     final evaluations = await _repository.evaluations(game.id);
     _check(run);
@@ -136,7 +137,7 @@ class AnalysisController extends Notifier<AnalysisState?> {
       if (!evaluations.containsKey(ply)) {
         final line =
             knownEvaluation(parsed.positions[ply]) ??
-            (await _evaluate(parsed, ply, run)).first;
+            (await _evaluate(parsed, ply, run, nodes: effort.normal)).first;
         evaluations[ply] = line;
         await _repository.saveEvaluation(game.id, ply, line);
         _check(run);
@@ -157,7 +158,7 @@ class AnalysisController extends Notifier<AnalysisState?> {
         parsed,
         ply,
         run,
-        nodes: _closerNodes,
+        nodes: effort.closer,
         multiPv: 4,
       );
       final good = acceptableMoves(lines);

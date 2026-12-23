@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made from art/icon.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.8"
+        android:scaleY="0.8">
+        <path
+            android:strokeColor="#ffffff"
+            android:strokeWidth="16"
+            android:strokeLineJoin="round"
+            android:pathData="M256 92 386 138 374 282Q360 368 256 420 152 368 138 282L126 138Z" />
+        <path
+            android:fillColor="#ffffff"
+            android:fillType="evenOdd"
+            android:pathData="M190 344H326V324H190ZM200 314H316C322 262 318 208 284 178L262 148 250 172C222 182 206 206 198 232L176 262C172 272 176 282 186 284L200 288 218 276 244 266C240 284 208 292 200 314ZM230 212A8 8 0 1 0 246 212 8 8 0 1 0 230 212Z" />
+    </group>
+</vector>

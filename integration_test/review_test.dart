@@ -34,7 +34,14 @@ void main() {
   testWidgets('finds the known blunders with the real engine', (tester) async {
     final db = AppDatabase(NativeDatabase.memory());
     final container = ProviderContainer(
-      overrides: [databaseProvider.overrideWithValue(db)],
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        // The engine is about twenty times slower in debug builds.
+        analysisEffortProvider.overrideWithValue((
+          normal: 15000,
+          closer: 40000,
+        )),
+      ],
     );
     addTearDown(db.close);
     addTearDown(container.dispose);

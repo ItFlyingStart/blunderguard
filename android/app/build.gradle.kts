@@ -4,6 +4,10 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Set by the release workflow. Without it, release builds are signed with the
+// debug key: fine for testing, but Google Play refuses them.
+val keystorePath: String? = System.getenv("BLUNDERGUARD_KEYSTORE")
+
 android {
     namespace = "com.itflyingstart.blunderguard"
     compileSdk = flutter.compileSdkVersion
@@ -15,25 +19,51 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.itflyingstart.blunderguard"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("BLUNDERGUARD_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("BLUNDERGUARD_KEY_ALIAS")
+                keyPassword = System.getenv("BLUNDERGUARD_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (keystorePath != null) "release" else "debug")
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // Only the light Stockfish is used.
+            excludes += listOf(
+                "**/libmultistockfish_chess.so",
+                "**/libmultistockfish_variant.so",
+            )
+        }
+    }
+}
+
+// Chessground brings 41 piece sets and many board pictures. The app draws its
+// own board and uses one set, whose licence is recorded in docs/ASSETS.md.
+tasks.withType<Copy>().configureEach {
+    if (name.startsWith("copyFlutterAssets")) {
+        doLast {
+            val assets = destinationDir.resolve("flutter_assets/packages/chessground/assets")
+            assets.resolve("boards").deleteRecursively()
+            assets.resolve("piece_sets").listFiles()
+                ?.filter { it.name != "cburnett" }
+                ?.forEach { it.deleteRecursively() }
         }
     }
 }

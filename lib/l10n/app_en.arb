@@ -516,5 +516,27 @@
       }
     }
   },
-  "earned": "Earned"
+  "earned": "Earned",
+  "backupTitle": "Backup",
+  "backupHelp": "Your progress is only stored on this phone. Save a copy to keep it safe or to move to another phone.",
+  "backupSave": "Save a backup",
+  "backupRestore": "Restore a backup",
+  "backupSaved": "Backup saved.",
+  "backupSaveFailed": "The backup could not be saved.",
+  "backupRestored": "Your progress has been restored.",
+  "backupInvalid": "This file is not a usable BlunderGuard backup. Nothing was changed.",
+  "backupConfirm": "Replace all progress and games on this phone with the backup? This cannot be undone.",
+  "replace": "Replace",
+  "privacyTitle": "Privacy",
+  "privacyText": "BlunderGuard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.",
+  "aboutTitle": "About BlunderGuard",
+  "aboutText": "BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles from the Lichess database.",
+  "sourceCode": "Source code: {url}",
+  "@sourceCode": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -747,4 +747,56 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get earned => 'Behaald';
+
+  @override
+  String get backupTitle => 'Reservekopie';
+
+  @override
+  String get backupHelp =>
+      'Je voortgang staat alleen op deze telefoon. Bewaar een kopie voor de zekerheid of om over te stappen op een andere telefoon.';
+
+  @override
+  String get backupSave => 'Reservekopie maken';
+
+  @override
+  String get backupRestore => 'Reservekopie terugzetten';
+
+  @override
+  String get backupSaved => 'Reservekopie bewaard.';
+
+  @override
+  String get backupSaveFailed => 'De reservekopie kon niet worden bewaard.';
+
+  @override
+  String get backupRestored => 'Je voortgang is teruggezet.';
+
+  @override
+  String get backupInvalid =>
+      'Dit bestand is geen bruikbare reservekopie van BlunderGuard. Er is niets veranderd.';
+
+  @override
+  String get backupConfirm =>
+      'Alle voortgang en partijen op deze telefoon vervangen door de reservekopie? Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get replace => 'Vervangen';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacyText =>
+      'BlunderGuard werkt volledig offline. Er is geen account, geen reclame en geen tracking, en de app kan het internet niet gebruiken. Je partijen en voortgang blijven op deze telefoon, tenzij je ze zelf bewaart of deelt.';
+
+  @override
+  String get aboutTitle => 'Over BlunderGuard';
+
+  @override
+  String get aboutText =>
+      'BlunderGuard is vrije software onder de GNU General Public License, versie 3. Schaakanalyse door Stockfish. Puzzels uit de database van Lichess.';
+
+  @override
+  String sourceCode(String url) {
+    return 'Broncode: $url';
+  }
 }

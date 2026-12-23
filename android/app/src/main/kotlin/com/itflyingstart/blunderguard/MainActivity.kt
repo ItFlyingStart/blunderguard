@@ -1,5 +1,6 @@
 package com.itflyingstart.blunderguard
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -10,11 +11,12 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.Executors
 
-/** Receives games that other apps share as text or as a file. */
+/** Receives games from other apps, and saves files where the user wants them. */
 class MainActivity : FlutterActivity() {
-    private val reader = Executors.newSingleThreadExecutor()
+    private val worker = Executors.newSingleThreadExecutor()
     private var channel: MethodChannel? = null
     private var shared: ByteArray? = null
+    private var saving: Pair<ByteArray, MethodChannel.Result>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,12 +28,53 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "blunderguard/share").apply {
             setMethodCallHandler { call, result ->
-                if (call.method == "take") {
-                    result.success(shared)
-                    shared = null
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "take" -> {
+                        result.success(shared)
+                        shared = null
+                    }
+                    "save" -> save(call.argument("name")!!, call.argument("bytes")!!, result)
+                    else -> result.notImplemented()
                 }
+            }
+        }
+    }
+
+    private fun save(name: String, bytes: ByteArray, result: MethodChannel.Result) {
+        if (saving != null) return result.error("busy", null, null)
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("application/json")
+            .putExtra(Intent.EXTRA_TITLE, name)
+        saving = bytes to result
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, SAVE_REQUEST)
+        } catch (e: ActivityNotFoundException) {
+            saving = null
+            result.error("unavailable", e.message, null)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != SAVE_REQUEST) return
+        val (bytes, result) = saving ?: return
+        saving = null
+        val uri = data?.data
+        if (resultCode != RESULT_OK || uri == null) return result.success(false)
+        worker.execute {
+            val error = try {
+                // "wt" also shortens a longer file that is being replaced.
+                contentResolver.openOutputStream(uri, "wt")!!.use { it.write(bytes) }
+                null
+            } catch (e: Exception) {
+                e
+            }
+            runOnUiThread {
+                if (error == null) result.success(true) else result.error("failed", error.message, null)
             }
         }
     }
@@ -42,7 +85,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
-        reader.shutdown()
+        worker.shutdown()
         super.onDestroy()
     }
 
@@ -64,7 +107,7 @@ class MainActivity : FlutterActivity() {
         } ?: return
         // Other schemes could make the app open its own private files.
         if (uri.scheme != "content") return
-        reader.execute {
+        worker.execute {
             val bytes = try {
                 read(uri)
             } catch (_: Exception) {
@@ -95,5 +138,6 @@ class MainActivity : FlutterActivity() {
 
     private companion object {
         const val MAX_BYTES = 2 * 1024 * 1024
+        const val SAVE_REQUEST = 4711
     }
 }

@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
+import 'backup_section.dart';
+
+const sourceUrl = 'https://github.com/ItFlyingStart/blunderguard';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -32,6 +35,18 @@ class SettingsScreen extends ConsumerWidget {
                 title: Text('Nederlands'),
               ),
               const Divider(),
+              const BackupSection(),
+              const Divider(),
+              ListTile(
+                title: Text(l10n.privacyTitle),
+                subtitle: Text(l10n.privacyText),
+              ),
+              ListTile(
+                title: Text(l10n.aboutTitle),
+                subtitle: Text(
+                  '${l10n.aboutText}\n${l10n.sourceCode(sourceUrl)}',
+                ),
+              ),
               ListTile(
                 leading: const Icon(Icons.description_outlined),
                 title: Text(l10n.licencesTitle),

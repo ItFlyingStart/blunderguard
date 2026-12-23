@@ -742,4 +742,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get earned => 'Earned';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupHelp =>
+      'Your progress is only stored on this phone. Save a copy to keep it safe or to move to another phone.';
+
+  @override
+  String get backupSave => 'Save a backup';
+
+  @override
+  String get backupRestore => 'Restore a backup';
+
+  @override
+  String get backupSaved => 'Backup saved.';
+
+  @override
+  String get backupSaveFailed => 'The backup could not be saved.';
+
+  @override
+  String get backupRestored => 'Your progress has been restored.';
+
+  @override
+  String get backupInvalid =>
+      'This file is not a usable BlunderGuard backup. Nothing was changed.';
+
+  @override
+  String get backupConfirm =>
+      'Replace all progress and games on this phone with the backup? This cannot be undone.';
+
+  @override
+  String get replace => 'Replace';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacyText =>
+      'BlunderGuard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.';
+
+  @override
+  String get aboutTitle => 'About BlunderGuard';
+
+  @override
+  String get aboutText =>
+      'BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles from the Lichess database.';
+
+  @override
+  String sourceCode(String url) {
+    return 'Source code: $url';
+  }
 }
