@@ -1023,4 +1023,247 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get momentMissed => 'Not found yet';
+
+  @override
+  String get basics => 'Start here';
+
+  @override
+  String get notation => 'Read and write moves';
+
+  @override
+  String get notationHelp =>
+      'Learn to read and write moves such as Nf3 and O-O in seven short games.';
+
+  @override
+  String get notationIntro =>
+      'Chess notation is a secret code that anyone can learn. Every move is a tiny story: who moves, where to, and what happens.';
+
+  @override
+  String notationLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'squares': 'Find the address',
+      'pieces': 'Who is moving?',
+      'signs': 'Swords and prison bars',
+      'special': 'Special moves',
+      'name': 'Crack the code',
+      'write': 'Write it yourself',
+      'other': 'Read a whole game',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String notationLevelHelp(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'squares': 'Squares such as e4',
+      'pieces': 'Letters such as N and Q',
+      'signs': 'Signs such as x, + and #',
+      'special': 'Castling, promotion and more',
+      'name': 'See a move, choose its notation',
+      'write': 'See a move, write its notation',
+      'other': 'Play a famous game from its notation',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notationAnimals =>
+      '🐒 Ape, 🐻 Bear, 🐱 Cat, 🐶 Dog, 🐘 Elephant, 🦊 Fox, 🐐 Goat, 🐴 Horse';
+
+  @override
+  String get notationAnimalsHelp =>
+      'An animal lives in every street. Say the row aloud three times:';
+
+  @override
+  String notationAid(String sign) {
+    String _temp0 = intl.Intl.selectLogic(sign, {
+      'address': 'Every square has an address. First the street: a letter from a to h. Then the floor: a number from 1 to 8. So walk first, then climb the stairs.',
+      'king': 'King. The first letter of his name.',
+      'queen': 'Queen. The Q is a round crown with a ribbon.',
+      'rook': 'Rook. Think of a rock-solid tower.',
+      'bishop': 'Bishop. He makes a beeline along the diagonal.',
+      'knight': 'Knight. The king already took the K. So listen to the horse: Nnneigh!',
+      'pawn': 'Pawn. Too small to get a letter. If you see only an address, a pawn moves there.',
+      'takes': 'Takes. Two crossed swords: there is a fight.',
+      'check': 'Check. The cross of a first-aid kit: the king needs help now.',
+      'mate': 'Checkmate. The bars of a prison: the king is locked in.',
+      'good': 'A good move. Somebody shouts: wow! Two of them mean brilliant.',
+      'bad': 'A mistake. Huh, why? Two of them mean a blunder.',
+      'castleShort': 'Castling on the king’s side. Count the circles: the rook jumps two squares.',
+      'castleLong': 'Castling on the queen’s side. Three circles: the rook jumps three squares.',
+      'which': 'Two knights can go to d2. The extra letter tells you which: the one from b street.',
+      'promotion': 'A pawn reaches the last row. Read = as “becomes”: the pawn becomes a queen.',
+      'read': 'Read it with four words: Who? Whack! Where? Wow! Who: the knight. Whack: it takes something. Where: on f3. Wow: check!',
+      'write': 'Writing uses the same four words, in the same order: Who? Whack! Where? Wow! Skip what does not happen.',
+      'who': 'Who? Write the letter of the piece. A pawn has no letter.',
+      'whack': 'Whack! Write x, but only if something is taken.',
+      'where': 'Where? Write the square where the piece lands, never where it came from.',
+      'wow': 'Wow! End with + for check or # for mate. For a quiet move you are already done.',
+      'pawnTakes': 'A pawn that takes gives its own street first: the pawn from the e-file takes on d5.',
+      'other': 'One number holds two moves: first White, then Black. Like a dance: step, step.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notationStart => 'Let’s play';
+
+  @override
+  String notationTapSquare(String square) {
+    return 'Tap $square';
+  }
+
+  @override
+  String get notationNoEdge => 'Now without the letters and numbers!';
+
+  @override
+  String notationPlay(String move) {
+    return 'Play $move';
+  }
+
+  @override
+  String get notationWhich => 'Which notation fits this move?';
+
+  @override
+  String notationWrongSquare(String square) {
+    return 'That was $square. First the street, then the floor.';
+  }
+
+  @override
+  String notationWrongMove(String words) {
+    return 'Not that one. It means: $words.';
+  }
+
+  @override
+  String notationRight(String words) {
+    return 'Yes! $words.';
+  }
+
+  @override
+  String get notationAids => 'Memory pictures';
+
+  @override
+  String notationMistakes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mistakes. Look at the pictures and try again.',
+      one: '1 mistake. Almost perfect!',
+      zero: 'Not a single mistake!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notationOpera =>
+      'You have just read a whole game! Morphy played it in 1858, in a box at the Paris opera.';
+
+  @override
+  String starCount(int count) {
+    return '$count of 3 stars';
+  }
+
+  @override
+  String wordsPiece(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'K': 'King',
+      'Q': 'Queen',
+      'R': 'Rook',
+      'B': 'Bishop',
+      'N': 'Knight',
+      'other': 'Pawn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String wordsFromFile(String piece, String file) {
+    return '$piece from the $file-file';
+  }
+
+  @override
+  String wordsFromRank(String piece, String rank) {
+    return '$piece from row $rank';
+  }
+
+  @override
+  String wordsFromSquare(String piece, String square) {
+    return '$piece from $square';
+  }
+
+  @override
+  String wordsTo(String piece, String square) {
+    return '$piece to $square';
+  }
+
+  @override
+  String wordsTakes(String piece, String square) {
+    return '$piece takes on $square';
+  }
+
+  @override
+  String wordsBecomes(String move, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'Q': 'queen',
+      'R': 'rook',
+      'B': 'bishop',
+      'other': 'knight',
+    });
+    return '$move, becomes a $_temp0';
+  }
+
+  @override
+  String wordsCheck(String move) {
+    return '$move, check';
+  }
+
+  @override
+  String wordsMate(String move) {
+    return '$move, checkmate';
+  }
+
+  @override
+  String get wordsShort => 'Castles on the king’s side';
+
+  @override
+  String get wordsLong => 'Castles on the queen’s side';
+
+  @override
+  String get notationWrite => 'Write this move';
+
+  @override
+  String notationArrow(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get notationBecomesQueen => 'The pawn becomes a queen.';
+
+  @override
+  String get notationErase => 'Erase the last sign';
+
+  @override
+  String get notationCheck => 'Check your answer';
+
+  @override
+  String writingHint(String hint) {
+    String _temp0 = intl.Intl.selectLogic(hint, {
+      'piece': 'Who? Start with the letter of the piece.',
+      'pawn':
+          'Who? A pawn has no letter, so start with the square where it lands.',
+      'pawnTakes':
+          'Who? A pawn that takes starts with the street it comes from.',
+      'castle': 'The king and rook move together. Does the rook jump two squares or three?',
+      'which': 'Good so far! Two pieces can go there. Add the street or floor of the one that moves.',
+      'takes': 'Good so far! Whack! Something is taken.',
+      'square':
+          'Good so far! Where does it land? First the street, then the floor.',
+      'promotion':
+          'Good so far! What does the pawn become? Write = and the letter.',
+      'check': 'Good so far! Wow! The king is in check.',
+      'mate': 'Good so far! Wow! The king cannot escape.',
+      'other': 'This is already complete. Nothing has to be added.',
+    });
+    return '$_temp0';
+  }
 }

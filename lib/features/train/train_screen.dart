@@ -63,6 +63,18 @@ class TrainScreen extends ConsumerWidget {
         children: [
           PictureBanner(Artwork.train, l10n.careShort),
           const SizedBox(height: 16),
+          Text(l10n.basics, style: heading),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: const RoundIcon(Icons.abc, color: AppColors.emerald),
+              title: Text(l10n.notation),
+              subtitle: Text(l10n.notationHelp),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.notation),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text(l10n.lessons, style: heading),
           for (final section in LessonSection.values)
             Card(

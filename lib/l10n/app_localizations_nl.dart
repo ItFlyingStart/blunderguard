@@ -1028,4 +1028,247 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get momentMissed => 'Nog niet gevonden';
+
+  @override
+  String get basics => 'Begin hier';
+
+  @override
+  String get notation => 'Zetten lezen en schrijven';
+
+  @override
+  String get notationHelp =>
+      'Leer in zeven korte spelletjes zetten zoals Nf3 en O-O lezen en schrijven.';
+
+  @override
+  String get notationIntro =>
+      'Schaaknotatie is een geheime code die iedereen kan leren. Elke zet is een heel klein verhaal: wie, waarheen en wat gebeurt er.';
+
+  @override
+  String notationLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'squares': 'Zoek het adres',
+      'pieces': 'Wie zet er?',
+      'signs': 'Zwaarden en tralies',
+      'special': 'Bijzondere zetten',
+      'name': 'Kraak de code',
+      'write': 'Schrijf het zelf',
+      'other': 'Lees een hele partij',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String notationLevelHelp(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'squares': 'Velden zoals e4',
+      'pieces': 'Letters zoals N en Q',
+      'signs': 'Tekens zoals x, + en #',
+      'special': 'Rokade, promotie en meer',
+      'name': 'Zie een zet, kies de notatie',
+      'write': 'Zie een zet, schrijf de notatie',
+      'other': 'Speel een beroemde partij na vanaf de notatie',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notationAnimals =>
+      '🐒 Aap, 🐻 Beer, 🐹 Cavia, 🐬 Dolfijn, 🦆 Eend, 🐟 Forel, 🐐 Geit, 🐶 Hond';
+
+  @override
+  String get notationAnimalsHelp =>
+      'In elke straat woont een dier. Zeg het rijtje drie keer hardop:';
+
+  @override
+  String notationAid(String sign) {
+    String _temp0 = intl.Intl.selectLogic(sign, {
+      'address': 'Elk veld heeft een adres. Eerst de straat: een letter van a tot h. Dan de verdieping: een cijfer van 1 tot 8. Dus eerst lopen, dan de trap op.',
+      'king': 'Koning, in het Engels king. Ook in het Nederlands een K.',
+      'queen': 'Dame, in het Engels queen. De Q is een ronde kroon met een lint. In Nederlandse boeken: D.',
+      'rook': 'Toren, in het Engels rook. Denk aan een rots van een toren. In Nederlandse boeken: T.',
+      'bishop': 'Loper, in het Engels bishop. Denk aan een B van baan: hij glijdt over schuine banen. In Nederlandse boeken: L.',
+      'knight': 'Paard, in het Engels knight. Luister naar het paard: Nnnhihihi! In Nederlandse boeken: P.',
+      'pawn': 'Pion. Te klein voor een letter. Zie je alleen een adres, dan gaat er een pion heen.',
+      'takes': 'Slaan. Twee gekruiste zwaarden: er wordt gevochten.',
+      'check': 'Schaak. Het kruis van een verbanddoos: de koning heeft nu hulp nodig.',
+      'mate':
+          'Schaakmat. De tralies van een gevangenis: de koning zit opgesloten.',
+      'good': 'Een goede zet. Iemand roept: wauw! Twee betekent briljant.',
+      'bad': 'Een fout. Hè, waarom? Twee betekent een blunder.',
+      'castleShort':
+          'Korte rokade. Tel de rondjes: de toren springt twee velden.',
+      'castleLong': 'Lange rokade. Drie rondjes: de toren springt drie velden.',
+      'which': 'Twee paarden kunnen naar d2. De extra letter zegt welk: dat uit de b-straat.',
+      'promotion': 'Een pion bereikt de laatste rij. Lees = als “wordt”: de pion wordt een dame.',
+      'read': 'Lees in vier woorden: Wie? Wam! Waar? Wauw! Wie: het paard. Wam: het slaat iets. Waar: op f3. Wauw: schaak!',
+      'write': 'Schrijven gaat met dezelfde vier woorden, in dezelfde volgorde: Wie? Wam! Waar? Wauw! Sla over wat niet gebeurt.',
+      'who': 'Wie? Schrijf de letter van het stuk. Een pion heeft geen letter.',
+      'whack': 'Wam! Schrijf x, maar alleen als er iets geslagen wordt.',
+      'where': 'Waar? Schrijf het veld waar het stuk belandt, nooit waar het vandaan komt.',
+      'wow': 'Wauw! Eindig met + bij schaak of # bij mat. Bij een rustige zet ben je al klaar.',
+      'pawnTakes': 'Een pion die slaat noemt eerst zijn eigen straat: de pion van de e-lijn slaat op d5.',
+      'other': 'Eén nummer is twee zetten: eerst wit, dan zwart. Net als dansen: stap, stap.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notationStart => 'Spelen maar';
+
+  @override
+  String notationTapSquare(String square) {
+    return 'Tik op $square';
+  }
+
+  @override
+  String get notationNoEdge => 'Nu zonder de letters en cijfers!';
+
+  @override
+  String notationPlay(String move) {
+    return 'Speel $move';
+  }
+
+  @override
+  String get notationWhich => 'Welke notatie hoort bij deze zet?';
+
+  @override
+  String notationWrongSquare(String square) {
+    return 'Dat was $square. Eerst de straat, dan de verdieping.';
+  }
+
+  @override
+  String notationWrongMove(String words) {
+    return 'Die niet. Er staat: $words.';
+  }
+
+  @override
+  String notationRight(String words) {
+    return 'Ja! $words.';
+  }
+
+  @override
+  String get notationAids => 'Geheugenplaatjes';
+
+  @override
+  String notationMistakes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fouten. Bekijk de plaatjes en probeer het nog eens.',
+      one: '1 fout. Bijna perfect!',
+      zero: 'Geen enkele fout!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notationOpera =>
+      'Je hebt net een hele partij gelezen! Morphy speelde hem in 1858, in een loge van de opera in Parijs.';
+
+  @override
+  String starCount(int count) {
+    return '$count van 3 sterren';
+  }
+
+  @override
+  String wordsPiece(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'K': 'Koning',
+      'Q': 'Dame',
+      'R': 'Toren',
+      'B': 'Loper',
+      'N': 'Paard',
+      'other': 'Pion',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String wordsFromFile(String piece, String file) {
+    return '$piece van de $file-lijn';
+  }
+
+  @override
+  String wordsFromRank(String piece, String rank) {
+    return '$piece van rij $rank';
+  }
+
+  @override
+  String wordsFromSquare(String piece, String square) {
+    return '$piece van $square';
+  }
+
+  @override
+  String wordsTo(String piece, String square) {
+    return '$piece naar $square';
+  }
+
+  @override
+  String wordsTakes(String piece, String square) {
+    return '$piece slaat op $square';
+  }
+
+  @override
+  String wordsBecomes(String move, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'Q': 'dame',
+      'R': 'toren',
+      'B': 'loper',
+      'other': 'paard',
+    });
+    return '$move, wordt een $_temp0';
+  }
+
+  @override
+  String wordsCheck(String move) {
+    return '$move, schaak';
+  }
+
+  @override
+  String wordsMate(String move) {
+    return '$move, schaakmat';
+  }
+
+  @override
+  String get wordsShort => 'Korte rokade';
+
+  @override
+  String get wordsLong => 'Lange rokade';
+
+  @override
+  String get notationWrite => 'Schrijf deze zet';
+
+  @override
+  String notationArrow(String from, String to) {
+    return 'Van $from naar $to';
+  }
+
+  @override
+  String get notationBecomesQueen => 'De pion wordt een dame.';
+
+  @override
+  String get notationErase => 'Wis het laatste teken';
+
+  @override
+  String get notationCheck => 'Controleer je antwoord';
+
+  @override
+  String writingHint(String hint) {
+    String _temp0 = intl.Intl.selectLogic(hint, {
+      'piece': 'Wie? Begin met de letter van het stuk.',
+      'pawn': 'Wie? Een pion heeft geen letter, dus begin met het veld waar hij belandt.',
+      'pawnTakes':
+          'Wie? Een pion die slaat begint met de straat waar hij vandaan komt.',
+      'castle': 'De koning en toren gaan samen. Springt de toren twee velden of drie?',
+      'which': 'Goed zo ver! Twee stukken kunnen daarheen. Zet de straat of verdieping erbij van het stuk dat gaat.',
+      'takes': 'Goed zo ver! Wam! Er wordt iets geslagen.',
+      'square':
+          'Goed zo ver! Waar belandt het? Eerst de straat, dan de verdieping.',
+      'promotion': 'Goed zo ver! Wat wordt de pion? Schrijf = en de letter.',
+      'check': 'Goed zo ver! Wauw! De koning staat schaak.',
+      'mate': 'Goed zo ver! Wauw! De koning kan niet ontsnappen.',
+      'other': 'Dit is al compleet. Er hoeft niets bij.',
+    });
+    return '$_temp0';
+  }
 }

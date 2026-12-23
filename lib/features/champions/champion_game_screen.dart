@@ -12,6 +12,7 @@ import '../../domain/engine_rules.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/position_board.dart';
 import '../board/replay_controls.dart';
+import '../notation/move_words.dart';
 import 'matches_screen.dart';
 
 /// Replays a title game, and asks for its best moves.
@@ -179,6 +180,7 @@ class _GameViewerState extends ConsumerState<_GameViewer> {
             ? l10n.startPosition
             : _numbered(_ply - 1, game.sans[_ply - 1]),
         children: [
+          if (_ply > 0) Text(moveInWords(l10n, game.sans[_ply - 1])),
           Text(l10n.whiteChance(game.whiteChances[_ply])),
           Text(
             l10n.gameAndResult(

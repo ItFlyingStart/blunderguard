@@ -4,8 +4,8 @@ import 'database.steps.dart';
 
 part 'database.g.dart';
 
-/// One try at a puzzle, a mistake from the player's own games, a lesson or a
-/// key moment of a title game.
+/// One try at a puzzle, a mistake from the player's own games, a lesson, a
+/// key moment of a title game or a level of the notation course.
 class Attempts extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get cardId => text()();

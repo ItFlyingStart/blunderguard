@@ -20,6 +20,7 @@ import '../../engine/search.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/position_board.dart';
 import '../board/replay_controls.dart';
+import '../notation/move_words.dart';
 import 'analysis_controller.dart';
 import 'tactic_text.dart';
 
@@ -161,6 +162,7 @@ class _GameReviewState extends ConsumerState<_GameReview> {
           CoachCard(
             title: _ply == 0 ? l10n.startPosition : _parsed.moveLabel(_ply - 1),
             children: [
+              if (_ply > 0) Text(moveInWords(l10n, _parsed.sans[_ply - 1])),
               if (evaluations[_ply] case final line?)
                 Text(l10n.whiteChance(_percent(whiteChance(position, line)))),
               Text(

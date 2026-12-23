@@ -2,11 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/notation.dart';
 import '../domain/puzzle.dart';
 import '../features/champions/champion_game_screen.dart';
 import '../features/champions/matches_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/lesson/lesson_screen.dart';
+import '../features/notation/notation_level_screen.dart';
+import '../features/notation/notation_screen.dart';
 import '../features/play/play_screen.dart';
 import '../features/progress/progress_screen.dart';
 import '../features/review/game_screen.dart';
@@ -32,6 +35,8 @@ abstract final class Routes {
   static String topic(PuzzleTopic topic) => '/training/${topic.name}';
   static String calculate(int moves) => '/calculate/$moves';
   static const patterns = '/patterns';
+  static const notation = '/notation';
+  static String notationLevel(NotationLevel level) => '/notation/${level.name}';
   static const champions = '/champions';
   static String match(String id) => '/champions/$id';
   static String championGame(String match, int index) =>
@@ -76,6 +81,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.patterns,
         builder: (_, _) => const PatternQuizScreen(),
+      ),
+      GoRoute(path: Routes.notation, builder: (_, _) => const NotationScreen()),
+      GoRoute(
+        path: '/notation/:level',
+        builder: (_, state) => NotationLevelScreen(
+          level:
+              NotationLevel.values.asNameMap()[state.pathParameters['level']] ??
+              NotationLevel.squares,
+        ),
       ),
       GoRoute(path: Routes.champions, builder: (_, _) => const MatchesScreen()),
       GoRoute(

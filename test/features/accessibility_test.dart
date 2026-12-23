@@ -50,6 +50,17 @@ Future<void> _visitAll(
     await check(name);
   }
   await open(navigation(1));
+  await open(find.byIcon(Icons.abc));
+  await check('notation');
+  // Finding squares, choosing a notation and writing one.
+  for (final number in ['1', '5', '6']) {
+    await open(find.text(number));
+    await check('memory pictures');
+    await open(find.byType(FilledButton));
+    await check('puzzle');
+    await back();
+  }
+  await back();
   for (final finder in [
     find.byKey(const ValueKey(2)),
     find.byIcon(Icons.lightbulb),

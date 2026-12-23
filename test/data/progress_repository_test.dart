@@ -2,6 +2,7 @@ import 'package:blunderguard/data/catalogue.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/data/progress_repository.dart';
 import 'package:blunderguard/domain/achievement.dart';
+import 'package:blunderguard/domain/notation.dart';
 import 'package:blunderguard/domain/puzzle.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -194,5 +195,16 @@ void main() {
     expect((summary.attempts, summary.dayStreak), (5, 1));
     expect(await progress.dueCards(), isEmpty);
     expect(await progress.watchCompletedLessons().first, isEmpty);
+  });
+
+  test('notation levels keep the most stars', () async {
+    expect(await progress.watchNotationStars().first, isEmpty);
+    await progress.completeNotation(NotationLevel.signs, mistakes: 1);
+    await progress.completeNotation(NotationLevel.signs, mistakes: 5);
+    await progress.completeNotation(NotationLevel.write, mistakes: 0);
+    expect(await progress.watchNotationStars().first, {
+      NotationLevel.signs: 2,
+      NotationLevel.write: 3,
+    });
   });
 }

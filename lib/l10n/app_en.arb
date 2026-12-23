@@ -777,5 +777,211 @@
     }
   },
   "momentFound": "Found",
-  "momentMissed": "Not found yet"
+  "momentMissed": "Not found yet",
+  "basics": "Start here",
+  "notation": "Read and write moves",
+  "notationHelp": "Learn to read and write moves such as Nf3 and O-O in seven short games.",
+  "notationIntro": "Chess notation is a secret code that anyone can learn. Every move is a tiny story: who moves, where to, and what happens.",
+  "notationLevel": "{level, select, squares{Find the address} pieces{Who is moving?} signs{Swords and prison bars} special{Special moves} name{Crack the code} write{Write it yourself} other{Read a whole game}}",
+  "@notationLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "notationLevelHelp": "{level, select, squares{Squares such as e4} pieces{Letters such as N and Q} signs{Signs such as x, + and #} special{Castling, promotion and more} name{See a move, choose its notation} write{See a move, write its notation} other{Play a famous game from its notation}}",
+  "@notationLevelHelp": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "notationAnimals": "🐒 Ape, 🐻 Bear, 🐱 Cat, 🐶 Dog, 🐘 Elephant, 🦊 Fox, 🐐 Goat, 🐴 Horse",
+  "notationAnimalsHelp": "An animal lives in every street. Say the row aloud three times:",
+  "notationAid": "{sign, select, address{Every square has an address. First the street: a letter from a to h. Then the floor: a number from 1 to 8. So walk first, then climb the stairs.} king{King. The first letter of his name.} queen{Queen. The Q is a round crown with a ribbon.} rook{Rook. Think of a rock-solid tower.} bishop{Bishop. He makes a beeline along the diagonal.} knight{Knight. The king already took the K. So listen to the horse: Nnneigh!} pawn{Pawn. Too small to get a letter. If you see only an address, a pawn moves there.} takes{Takes. Two crossed swords: there is a fight.} check{Check. The cross of a first-aid kit: the king needs help now.} mate{Checkmate. The bars of a prison: the king is locked in.} good{A good move. Somebody shouts: wow! Two of them mean brilliant.} bad{A mistake. Huh, why? Two of them mean a blunder.} castleShort{Castling on the king’s side. Count the circles: the rook jumps two squares.} castleLong{Castling on the queen’s side. Three circles: the rook jumps three squares.} which{Two knights can go to d2. The extra letter tells you which: the one from b street.} promotion{A pawn reaches the last row. Read = as “becomes”: the pawn becomes a queen.} read{Read it with four words: Who? Whack! Where? Wow! Who: the knight. Whack: it takes something. Where: on f3. Wow: check!} write{Writing uses the same four words, in the same order: Who? Whack! Where? Wow! Skip what does not happen.} who{Who? Write the letter of the piece. A pawn has no letter.} whack{Whack! Write x, but only if something is taken.} where{Where? Write the square where the piece lands, never where it came from.} wow{Wow! End with + for check or # for mate. For a quiet move you are already done.} pawnTakes{A pawn that takes gives its own street first: the pawn from the e-file takes on d5.} other{One number holds two moves: first White, then Black. Like a dance: step, step.}}",
+  "@notationAid": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "notationStart": "Let’s play",
+  "notationTapSquare": "Tap {square}",
+  "@notationTapSquare": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "notationNoEdge": "Now without the letters and numbers!",
+  "notationPlay": "Play {move}",
+  "@notationPlay": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "notationWhich": "Which notation fits this move?",
+  "notationWrongSquare": "That was {square}. First the street, then the floor.",
+  "@notationWrongSquare": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "notationWrongMove": "Not that one. It means: {words}.",
+  "@notationWrongMove": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "notationRight": "Yes! {words}.",
+  "@notationRight": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "notationAids": "Memory pictures",
+  "notationMistakes": "{count, plural, =0{Not a single mistake!} =1{1 mistake. Almost perfect!} other{{count} mistakes. Look at the pictures and try again.}}",
+  "@notationMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notationOpera": "You have just read a whole game! Morphy played it in 1858, in a box at the Paris opera.",
+  "starCount": "{count} of 3 stars",
+  "@starCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordsPiece": "{role, select, K{King} Q{Queen} R{Rook} B{Bishop} N{Knight} other{Pawn}}",
+  "@wordsPiece": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsFromFile": "{piece} from the {file}-file",
+  "@wordsFromFile": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsFromRank": "{piece} from row {rank}",
+  "@wordsFromRank": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsFromSquare": "{piece} from {square}",
+  "@wordsFromSquare": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsTo": "{piece} to {square}",
+  "@wordsTo": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsTakes": "{piece} takes on {square}",
+  "@wordsTakes": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsBecomes": "{move}, becomes a {role, select, Q{queen} R{rook} B{bishop} other{knight}}",
+  "@wordsBecomes": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsCheck": "{move}, check",
+  "@wordsCheck": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsMate": "{move}, checkmate",
+  "@wordsMate": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsShort": "Castles on the king’s side",
+  "wordsLong": "Castles on the queen’s side",
+  "notationWrite": "Write this move",
+  "notationArrow": "From {from} to {to}",
+  "@notationArrow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "notationBecomesQueen": "The pawn becomes a queen.",
+  "notationErase": "Erase the last sign",
+  "notationCheck": "Check your answer",
+  "writingHint": "{hint, select, piece{Who? Start with the letter of the piece.} pawn{Who? A pawn has no letter, so start with the square where it lands.} pawnTakes{Who? A pawn that takes starts with the street it comes from.} castle{The king and rook move together. Does the rook jump two squares or three?} which{Good so far! Two pieces can go there. Add the street or floor of the one that moves.} takes{Good so far! Whack! Something is taken.} square{Good so far! Where does it land? First the street, then the floor.} promotion{Good so far! What does the pawn become? Write = and the letter.} check{Good so far! Wow! The king is in check.} mate{Good so far! Wow! The king cannot escape.} other{This is already complete. Nothing has to be added.}}",
+  "@writingHint": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  }
 }

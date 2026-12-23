@@ -20,6 +20,8 @@ class PositionBoard extends StatefulWidget {
     this.onMove,
     this.shapes = const {},
     this.playFrom,
+    this.onSquare,
+    this.coordinates = true,
     super.key,
   });
 
@@ -33,6 +35,12 @@ class PositionBoard extends StatefulWidget {
   /// Where the game really stands, when the player has to imagine it. The board
   /// keeps showing [position], and any two squares can be tapped for a move.
   final Position? playFrom;
+
+  /// Asks for a single square instead of a move.
+  final void Function(Square square)? onSquare;
+
+  /// Shows the letters and numbers along the edge.
+  final bool coordinates;
 
   @override
   State<PositionBoard> createState() => _PositionBoardState();
@@ -87,6 +95,7 @@ class _PositionBoardState extends State<PositionBoard> {
   }
 
   void _onSpokenTap(Square square) {
+    if (widget.onSquare case final onSquare?) return onSquare(square);
     final position = widget.playFrom ?? widget.position;
     final from = _spokenSelection;
     final promotes =
@@ -124,15 +133,17 @@ class _PositionBoardState extends State<PositionBoard> {
             size: widget.size,
             orientation: widget.orientation,
             shapes: widget.shapes,
-            settings: const ChessboardSettings(
+            settings: ChessboardSettings(
+              enableCoordinates: widget.coordinates,
               enablePremoves: false,
-              drawShape: DrawShapeOptions(enable: false),
+              drawShape: const DrawShapeOptions(enable: false),
               colorScheme: _colors,
             ),
             onMove: (move, {viaDragAndDrop}) => _onMove(move),
           ),
         ),
-        // Without playFrom these have no hit area, so touches reach the board.
+        // Without playFrom or onSquare these have no hit area, so touches
+        // reach the board.
         Positioned.fill(child: _spokenSquares(AppLocalizations.of(context))),
       ],
     ),
@@ -165,9 +176,10 @@ class _PositionBoardState extends State<PositionBoard> {
 
   Widget _spokenSquare(AppLocalizations l10n, Square square) {
     final piece = widget.position.board.pieceAt(square);
+    final asked = widget.onMove != null || widget.onSquare != null;
     return Semantics(
       container: true,
-      button: widget.onMove != null,
+      button: asked,
       selected: _spokenSelection == square,
       label: piece == null
           ? l10n.squareEmpty(square.name)
@@ -175,8 +187,8 @@ class _PositionBoardState extends State<PositionBoard> {
               square.name,
               l10n.pieceName(piece.color.name, piece.role.name),
             ),
-      onTap: widget.onMove == null ? null : () => _onSpokenTap(square),
-      child: widget.playFrom == null || widget.onMove == null
+      onTap: asked ? () => _onSpokenTap(square) : null,
+      child: !asked || (widget.playFrom == null && widget.onSquare == null)
           ? const SizedBox.expand()
           : GestureDetector(
               behavior: HitTestBehavior.opaque,

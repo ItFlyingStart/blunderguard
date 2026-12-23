@@ -1,7 +1,10 @@
+import 'dart:math' show max;
+
 import 'package:drift/drift.dart';
 
 import '../domain/achievement.dart';
 import '../domain/coach.dart';
+import '../domain/notation.dart';
 import '../domain/puzzle.dart';
 import '../domain/scheduler.dart';
 import '../domain/skill.dart';
@@ -45,6 +48,7 @@ class ProgressRepository {
   static const _mistakePrefix = 'mistake:';
   static const _lessonPrefix = 'lesson:';
   static const _momentPrefix = 'champion:';
+  static const _notationPrefix = 'notation:';
 
   /// Null if the card's puzzle or game no longer exists.
   Future<Puzzle?> puzzleFor(String cardId, Catalogue catalogue) async {
@@ -407,6 +411,35 @@ class ProgressRepository {
           );
         }
         return found;
+      });
+
+  Future<void> completeNotation(NotationLevel level, {required int mistakes}) =>
+      _db
+          .into(_db.attempts)
+          .insert(
+            AttemptsCompanion.insert(
+              cardId: '$_notationPrefix${level.name}',
+              attemptedAt: _now(),
+              correctFirstTry: mistakes == 0,
+              hintsUsed: Value(mistakes),
+              durationMs: 0,
+              scheduled: false,
+            ),
+          );
+
+  /// The most stars earned for each finished level.
+  Stream<Map<NotationLevel, int>> watchNotationStars() =>
+      (_db.select(
+        _db.attempts,
+      )..where((a) => a.cardId.like('$_notationPrefix%'))).watch().map((rows) {
+        final stars = <NotationLevel, int>{};
+        for (final row in rows) {
+          final name = row.cardId.substring(_notationPrefix.length);
+          final level = NotationLevel.values.asNameMap()[name];
+          if (level == null) continue;
+          stars[level] = max(stars[level] ?? 0, starsFor(row.hintsUsed));
+        }
+        return stars;
       });
 
   /// Emits whenever something that [skills] or [achievements] use changes.

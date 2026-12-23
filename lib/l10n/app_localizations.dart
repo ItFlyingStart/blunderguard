@@ -1384,6 +1384,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not found yet'**
   String get momentMissed;
+
+  /// No description provided for @basics.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get basics;
+
+  /// No description provided for @notation.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and write moves'**
+  String get notation;
+
+  /// No description provided for @notationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn to read and write moves such as Nf3 and O-O in seven short games.'**
+  String get notationHelp;
+
+  /// No description provided for @notationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess notation is a secret code that anyone can learn. Every move is a tiny story: who moves, where to, and what happens.'**
+  String get notationIntro;
+
+  /// No description provided for @notationLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, squares{Find the address} pieces{Who is moving?} signs{Swords and prison bars} special{Special moves} name{Crack the code} write{Write it yourself} other{Read a whole game}}'**
+  String notationLevel(String level);
+
+  /// No description provided for @notationLevelHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, squares{Squares such as e4} pieces{Letters such as N and Q} signs{Signs such as x, + and #} special{Castling, promotion and more} name{See a move, choose its notation} write{See a move, write its notation} other{Play a famous game from its notation}}'**
+  String notationLevelHelp(String level);
+
+  /// No description provided for @notationAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'🐒 Ape, 🐻 Bear, 🐱 Cat, 🐶 Dog, 🐘 Elephant, 🦊 Fox, 🐐 Goat, 🐴 Horse'**
+  String get notationAnimals;
+
+  /// No description provided for @notationAnimalsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'An animal lives in every street. Say the row aloud three times:'**
+  String get notationAnimalsHelp;
+
+  /// No description provided for @notationAid.
+  ///
+  /// In en, this message translates to:
+  /// **'{sign, select, address{Every square has an address. First the street: a letter from a to h. Then the floor: a number from 1 to 8. So walk first, then climb the stairs.} king{King. The first letter of his name.} queen{Queen. The Q is a round crown with a ribbon.} rook{Rook. Think of a rock-solid tower.} bishop{Bishop. He makes a beeline along the diagonal.} knight{Knight. The king already took the K. So listen to the horse: Nnneigh!} pawn{Pawn. Too small to get a letter. If you see only an address, a pawn moves there.} takes{Takes. Two crossed swords: there is a fight.} check{Check. The cross of a first-aid kit: the king needs help now.} mate{Checkmate. The bars of a prison: the king is locked in.} good{A good move. Somebody shouts: wow! Two of them mean brilliant.} bad{A mistake. Huh, why? Two of them mean a blunder.} castleShort{Castling on the king’s side. Count the circles: the rook jumps two squares.} castleLong{Castling on the queen’s side. Three circles: the rook jumps three squares.} which{Two knights can go to d2. The extra letter tells you which: the one from b street.} promotion{A pawn reaches the last row. Read = as “becomes”: the pawn becomes a queen.} read{Read it with four words: Who? Whack! Where? Wow! Who: the knight. Whack: it takes something. Where: on f3. Wow: check!} write{Writing uses the same four words, in the same order: Who? Whack! Where? Wow! Skip what does not happen.} who{Who? Write the letter of the piece. A pawn has no letter.} whack{Whack! Write x, but only if something is taken.} where{Where? Write the square where the piece lands, never where it came from.} wow{Wow! End with + for check or # for mate. For a quiet move you are already done.} pawnTakes{A pawn that takes gives its own street first: the pawn from the e-file takes on d5.} other{One number holds two moves: first White, then Black. Like a dance: step, step.}}'**
+  String notationAid(String sign);
+
+  /// No description provided for @notationStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s play'**
+  String get notationStart;
+
+  /// No description provided for @notationTapSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap {square}'**
+  String notationTapSquare(String square);
+
+  /// No description provided for @notationNoEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'Now without the letters and numbers!'**
+  String get notationNoEdge;
+
+  /// No description provided for @notationPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {move}'**
+  String notationPlay(String move);
+
+  /// No description provided for @notationWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which notation fits this move?'**
+  String get notationWhich;
+
+  /// No description provided for @notationWrongSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'That was {square}. First the street, then the floor.'**
+  String notationWrongSquare(String square);
+
+  /// No description provided for @notationWrongMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Not that one. It means: {words}.'**
+  String notationWrongMove(String words);
+
+  /// No description provided for @notationRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes! {words}.'**
+  String notationRight(String words);
+
+  /// No description provided for @notationAids.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory pictures'**
+  String get notationAids;
+
+  /// No description provided for @notationMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Not a single mistake!} =1{1 mistake. Almost perfect!} other{{count} mistakes. Look at the pictures and try again.}}'**
+  String notationMistakes(int count);
+
+  /// No description provided for @notationOpera.
+  ///
+  /// In en, this message translates to:
+  /// **'You have just read a whole game! Morphy played it in 1858, in a box at the Paris opera.'**
+  String get notationOpera;
+
+  /// No description provided for @starCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 3 stars'**
+  String starCount(int count);
+
+  /// No description provided for @wordsPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, K{King} Q{Queen} R{Rook} B{Bishop} N{Knight} other{Pawn}}'**
+  String wordsPiece(String role);
+
+  /// No description provided for @wordsFromFile.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} from the {file}-file'**
+  String wordsFromFile(String piece, String file);
+
+  /// No description provided for @wordsFromRank.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} from row {rank}'**
+  String wordsFromRank(String piece, String rank);
+
+  /// No description provided for @wordsFromSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} from {square}'**
+  String wordsFromSquare(String piece, String square);
+
+  /// No description provided for @wordsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} to {square}'**
+  String wordsTo(String piece, String square);
+
+  /// No description provided for @wordsTakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece} takes on {square}'**
+  String wordsTakes(String piece, String square);
+
+  /// No description provided for @wordsBecomes.
+  ///
+  /// In en, this message translates to:
+  /// **'{move}, becomes a {role, select, Q{queen} R{rook} B{bishop} other{knight}}'**
+  String wordsBecomes(String move, String role);
+
+  /// No description provided for @wordsCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{move}, check'**
+  String wordsCheck(String move);
+
+  /// No description provided for @wordsMate.
+  ///
+  /// In en, this message translates to:
+  /// **'{move}, checkmate'**
+  String wordsMate(String move);
+
+  /// No description provided for @wordsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Castles on the king’s side'**
+  String get wordsShort;
+
+  /// No description provided for @wordsLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Castles on the queen’s side'**
+  String get wordsLong;
+
+  /// No description provided for @notationWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write this move'**
+  String get notationWrite;
+
+  /// No description provided for @notationArrow.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String notationArrow(String from, String to);
+
+  /// No description provided for @notationBecomesQueen.
+  ///
+  /// In en, this message translates to:
+  /// **'The pawn becomes a queen.'**
+  String get notationBecomesQueen;
+
+  /// No description provided for @notationErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase the last sign'**
+  String get notationErase;
+
+  /// No description provided for @notationCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your answer'**
+  String get notationCheck;
+
+  /// No description provided for @writingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{hint, select, piece{Who? Start with the letter of the piece.} pawn{Who? A pawn has no letter, so start with the square where it lands.} pawnTakes{Who? A pawn that takes starts with the street it comes from.} castle{The king and rook move together. Does the rook jump two squares or three?} which{Good so far! Two pieces can go there. Add the street or floor of the one that moves.} takes{Good so far! Whack! Something is taken.} square{Good so far! Where does it land? First the street, then the floor.} promotion{Good so far! What does the pawn become? Write = and the letter.} check{Good so far! Wow! The king is in check.} mate{Good so far! Wow! The king cannot escape.} other{This is already complete. Nothing has to be added.}}'**
+  String writingHint(String hint);
 }
 
 class _AppLocalizationsDelegate

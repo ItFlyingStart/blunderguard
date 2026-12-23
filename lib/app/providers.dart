@@ -14,6 +14,7 @@ import '../data/progress_repository.dart';
 import '../domain/achievement.dart';
 import '../domain/champions.dart';
 import '../domain/lesson.dart';
+import '../domain/notation.dart';
 import '../domain/pattern_quiz.dart';
 import '../domain/puzzle.dart';
 import '../domain/skill.dart';
@@ -204,3 +205,19 @@ final patternQuizProvider = FutureProvider.autoDispose<List<PatternQuestion>>((
     count: 8,
   );
 });
+
+final notationStarsProvider = StreamProvider<Map<NotationLevel, int>>(
+  (ref) => ref.watch(progressProvider).watchNotationStars(),
+);
+
+final notationProvider = FutureProvider.autoDispose
+    .family<List<NotationQuestion>, NotationLevel>((ref, level) async {
+      final matches = await ref.read(championsProvider.future);
+      final catalogue = await ref.read(catalogueProvider.future);
+      return notationQuestions(
+        level,
+        games: [for (final match in matches) ...match.games],
+        mates: await catalogue.byTopic(PuzzleTopic.mateIn1, maxRating: 1000),
+        random: ref.read(randomProvider),
+      );
+    });
