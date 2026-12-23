@@ -5,12 +5,33 @@ import 'package:path_provider/path_provider.dart';
 import '../data/catalogue.dart';
 import '../data/catalogue_loader.dart';
 import '../data/database.dart';
+import '../data/open_database.dart';
+import '../data/progress_repository.dart';
 import '../domain/lesson.dart';
+import '../domain/puzzle.dart';
 import '../engine/engine_service.dart';
 import '../engine/stockfish_transport.dart';
 
+/// Where a damaged database was moved to, if that happened at this start.
+final damagedDataProvider = NotifierProvider<DamagedData, String?>(
+  DamagedData.new,
+);
+
+class DamagedData extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void report(String path) => state = path;
+  void dismiss() => state = null;
+}
+
 final databaseProvider = Provider<AppDatabase>((ref) {
-  final database = AppDatabase();
+  final database = AppDatabase(
+    openUserDatabase(
+      getApplicationSupportDirectory,
+      onDamaged: (path) => ref.read(damagedDataProvider.notifier).report(path),
+    ),
+  );
   ref.onDispose(database.close);
   return database;
 });
@@ -39,3 +60,58 @@ final lessonsProvider = FutureProvider<List<Lesson>>(
     await rootBundle.loadString('assets/content/lessons.json'),
   ),
 );
+
+/// Replaced in tests.
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+final progressProvider = Provider<ProgressRepository>(
+  (ref) =>
+      ProgressRepository(ref.watch(databaseProvider), ref.watch(clockProvider)),
+);
+
+/// Changes after every exercise, and so refreshes what depends on it.
+final _progressChangesProvider = StreamProvider<int>((ref) {
+  var count = 0;
+  return ref.watch(progressProvider).watchChanges().map((_) => ++count);
+});
+
+final summaryProvider = FutureProvider<ProgressSummary>((ref) {
+  ref.watch(_progressChangesProvider);
+  return ref.watch(progressProvider).summary();
+});
+
+typedef DailyPlan = ({List<Puzzle> puzzles, int reviews});
+
+final dailyPlanProvider = FutureProvider<DailyPlan>((ref) async {
+  ref.watch(_progressChangesProvider);
+  final progress = ref.watch(progressProvider);
+  final puzzles = await progress.dailyPuzzles(
+    await ref.watch(catalogueProvider.future),
+  );
+  final seen = await progress.seenCards();
+  return (
+    puzzles: puzzles,
+    reviews: puzzles.where((p) => seen.contains(p.cardId)).length,
+  );
+});
+
+final completedLessonsProvider = StreamProvider<Set<String>>(
+  (ref) => ref.watch(progressProvider).watchCompletedLessons(),
+);
+
+/// What a training session consists of: a topic, or null for the daily plan.
+final sessionProvider = FutureProvider.autoDispose
+    .family<List<Puzzle>, PuzzleTopic?>((ref, topic) async {
+      // Read once: the list must not change while it is being solved.
+      final catalogue = await ref.read(catalogueProvider.future);
+      final progress = ref.read(progressProvider);
+      if (topic == null) {
+        final daily = await progress.dailyPuzzles(catalogue);
+        if (daily.isNotEmpty) return daily;
+      }
+      return progress.newPuzzles(
+        catalogue,
+        topics: topic == null ? PuzzleTopic.values : [topic],
+        count: dailyGoal,
+      );
+    });

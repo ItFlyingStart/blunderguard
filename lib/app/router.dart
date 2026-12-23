@@ -2,11 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/puzzle.dart';
 import '../features/home/home_screen.dart';
+import '../features/lesson/lesson_screen.dart';
 import '../features/play/play_screen.dart';
 import '../features/progress/progress_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/train/puzzle_screen.dart';
 import '../features/train/train_screen.dart';
 import 'shell.dart';
 
@@ -17,6 +20,9 @@ abstract final class Routes {
   static const review = '/review';
   static const progress = '/progress';
   static const settings = '/settings';
+  static const daily = '/training';
+  static String topic(PuzzleTopic topic) => '/training/${topic.name}';
+  static String lesson(String id) => '/lesson/$id';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -36,6 +42,20 @@ final routerProvider = Provider<GoRouter>((ref) {
           branch(Routes.review, const ReviewScreen()),
           branch(Routes.progress, const ProgressScreen()),
         ],
+      ),
+      GoRoute(
+        path: Routes.daily,
+        builder: (_, _) => const PuzzleScreen(topic: null),
+      ),
+      GoRoute(
+        path: '/training/:topic',
+        builder: (_, state) => PuzzleScreen(
+          topic: PuzzleTopic.values.asNameMap()[state.pathParameters['topic']],
+        ),
+      ),
+      GoRoute(
+        path: '/lesson/:id',
+        builder: (_, state) => LessonScreen(id: state.pathParameters['id']!),
       ),
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
     ],

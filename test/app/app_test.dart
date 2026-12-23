@@ -1,34 +1,14 @@
-import 'package:blunderguard/app/app.dart';
-import 'package:blunderguard/app/providers.dart';
 import 'package:blunderguard/data/database.dart';
-import 'package:drift/drift.dart' show DatabaseConnection;
-import 'package:drift/native.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  late AppDatabase db;
-  setUp(
-    () => db = AppDatabase(
-      DatabaseConnection(
-        NativeDatabase.memory(),
-        // Otherwise drift keeps a timer alive after the widget test ends.
-        closeStreamsSynchronously: true,
-      ),
-    ),
-  );
-  tearDown(() => db.close());
+import '../support.dart';
 
-  Future<void> pumpApp(WidgetTester tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [databaseProvider.overrideWithValue(db)],
-        child: const BlunderGuardApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+void main() {
+  late TestApp app;
+  setUp(() => app = TestApp());
+  AppDatabase db() => app.db;
+  Future<void> pumpApp(WidgetTester tester) => app.pump(tester);
 
   Future<void> openEverySection(WidgetTester tester) async {
     for (var i = 0; i < 5; i++) {
@@ -43,7 +23,9 @@ void main() {
     expect(find.text('Your daily practice'), findsOneWidget);
     await openEverySection(tester);
     expect(
-      find.text('Your results will appear here after your first exercise.'),
+      find.text(
+        'No results yet. Finish your first exercise to see your progress.',
+      ),
       findsOneWidget,
     );
   });
@@ -65,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Instellingen'), findsOneWidget);
     // A plain query: awaiting a stream never completes on the fake clock.
-    expect((await db.select(db.settings).get()).single.value, 'nl');
+    expect((await db().select(db().settings).get()).single.value, 'nl');
   });
 
   testWidgets('fits a small screen with double-size text in both languages', (
@@ -78,7 +60,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpApp(tester);
     await openEverySection(tester);
-    await db.setSetting(SettingKey.language, 'nl');
+    await db().setSetting(SettingKey.language, 'nl');
     await tester.pumpAndSettle();
     await openEverySection(tester);
   });

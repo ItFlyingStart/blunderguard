@@ -1,5 +1,4 @@
 import 'package:drift/drift.dart';
-import 'package:drift_flutter/drift_flutter.dart';
 
 part 'database.g.dart';
 
@@ -79,12 +78,11 @@ class Settings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-enum SettingKey { language }
+enum SettingKey { language, trainingRating }
 
 @DriftDatabase(tables: [Attempts, Reviews, Games, Mistakes, Skills, Settings])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase([QueryExecutor? executor])
-    : super(executor ?? driftDatabase(name: 'blunderguard'));
+  AppDatabase(super.e);
 
   /// After changing a table, raise this, run `dart run drift_dev
   /// make-migrations` and add the upgrade step.
@@ -100,6 +98,10 @@ class AppDatabase extends _$AppDatabase {
       (select(settings)..where((s) => s.key.equals(key.name)))
           .watchSingleOrNull()
           .map((s) => s?.value);
+
+  Future<String?> readSetting(SettingKey key) async => (await (select(
+    settings,
+  )..where((s) => s.key.equals(key.name))).getSingleOrNull())?.value;
 
   /// Stores [value], or clears the setting when it is null.
   Future<void> setSetting(SettingKey key, String? value) async {

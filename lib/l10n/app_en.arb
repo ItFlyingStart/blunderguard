@@ -12,12 +12,190 @@
   "careAttacks": "Attacks: find the pieces under attack.",
   "careReplies": "Replies: consider your opponent's best reply.",
   "careEvaluate": "Evaluate: compare the resulting position.",
-  "trainEmpty": "Puzzles and lessons will appear here.",
   "playEmpty": "Games against the computer will appear here.",
   "reviewEmpty": "Your imported and played games will appear here.",
-  "progressEmpty": "Your results will appear here after your first exercise.",
+  "progressEmpty": "No results yet. Finish your first exercise to see your progress.",
   "settingsTitle": "Settings",
   "languageTitle": "Language",
   "languageSystem": "Use device language",
-  "licencesTitle": "Open-source licences"
+  "licencesTitle": "Open-source licences",
+  "startTraining": "Start training",
+  "extraPractice": "Practise more",
+  "dailyDone": "You have finished today's training.",
+  "dailyReviews": "{count, plural, =0{No reviews due} =1{1 review due} other{{count} reviews due}}",
+  "@dailyReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyNew": "{count, plural, =0{No new puzzles} =1{1 new puzzle} other{{count} new puzzles}}",
+  "@dailyNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayStreak": "{count, plural, =0{Start a streak today} =1{1 day in a row} other{{count} days in a row}}",
+  "@dayStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loadFailed": "Something went wrong while loading this page.",
+  "tryAgain": "Try again",
+  "damagedData": "Your saved progress was damaged, so BlunderGuard started fresh. The old file has been kept.",
+  "lessons": "Lessons",
+  "puzzlesByTopic": "Puzzles by topic",
+  "completed": "Completed",
+  "sectionThreats": "Threat awareness",
+  "sectionMiddlegame": "Middlegame",
+  "sectionEndgame": "Endgame",
+  "sectionReview": "Think ahead",
+  "puzzleProgress": "Puzzle {current} of {total}",
+  "@puzzleProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "whiteToMove": "White to move",
+  "blackToMove": "Black to move",
+  "coach": "Coach",
+  "findBestMove": "Find the best move.",
+  "findMateIn": "{count, plural, =1{Find checkmate in one move.} other{Find checkmate in {count} moves.}}",
+  "@findMateIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goodKeepGoing": "Good move. Now find the next one.",
+  "notBest": "That is not the best move. Look again.",
+  "solvedUnaided": "Correct, without any help!",
+  "solvedAided": "Solved. You will see this one again tomorrow.",
+  "solvedPractice": "Solved.",
+  "nextReview": "{days, plural, =1{Next review tomorrow.} other{Next review in {days} days.}}",
+  "@nextReview": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "hint": "Hint",
+  "hintPiece": "Hint: which piece?",
+  "hintMove": "Show the move",
+  "next": "Next",
+  "finish": "Finish",
+  "sessionDone": "Training finished",
+  "sessionResult": "{unaided} of {total} solved without help",
+  "@sessionResult": {
+    "placeholders": {
+      "unaided": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "backHome": "Back",
+  "careShort": "Checks • Attacks • Replies • Evaluate",
+  "noPuzzlesLeft": "You have seen every puzzle on this topic. They will return as reviews.",
+  "lessonStep": "Step {current} of {total}",
+  "@lessonStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonWrong": "Not this move. Try again.",
+  "lessonAlsoWorks": "That move works too. Can you also find the idea of this lesson?",
+  "nextMove": "Next move",
+  "rememberRule": "Remember",
+  "statRating": "Training level",
+  "statSolved": "Exercises done",
+  "statUnaided": "Solved without help",
+  "statMastered": "Patterns mastered",
+  "statMasteredHelp": "Mastered means recalled without help in three spaced reviews.",
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "ofTotal": "{value} of {total}",
+  "@ofTotal": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "squareEmpty": "{square}, empty",
+  "@squareEmpty": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "squarePiece": "{square}, {piece}",
+  "@squarePiece": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      },
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "pieceName": "{side, select, white{white} other{black}} {role, select, king{king} queen{queen} rook{rook} bishop{bishop} knight{knight} other{pawn}}",
+  "@pieceName": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "selected": "selected",
+  "topicName": "{topic, select, hangingPiece{Hanging pieces} trappedPiece{Trapped pieces} defensiveMove{Defence} mateIn1{Mate in one} mateIn2{Mate in two} backRankMate{Back-rank mate} fork{Forks} pin{Pins} skewer{Skewers} discoveredAttack{Discovered attacks} capturingDefender{Removing the defender} deflection{Deflection} attraction{Attraction} exposedKing{Exposed king} kingsideAttack{Kingside attack} promotion{Promotion} pawnEndgame{Pawn endgames} rookEndgame{Rook endgames} queenEndgame{Queen endgames} minorPieceEndgame{Bishop and knight endgames} other{}}",
+  "@topicName": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "topicRule": "{topic, select, hangingPiece{A piece without enough protection can simply be taken.} trappedPiece{Attack a piece that has no safe square to go to.} defensiveMove{When you are under attack, look for the one move that holds.} mateIn1{Look at every check before anything else.} mateIn2{Find the check that leaves only one reply, then finish.} backRankMate{A king shut in by its own pawns is weak on the last rank.} fork{One move attacks two targets, and only one can be saved.} pin{A pinned piece cannot move without exposing what is behind it.} skewer{Attack the valuable piece in front to win the one behind it.} discoveredAttack{Move one piece to open the line of another.} capturingDefender{Take the piece that protects your real target.} deflection{Force a defender away from its job.} attraction{Lure a piece to a square where it can be hit.} exposedKing{A king without cover cannot answer every check.} kingsideAttack{Bring more attackers to the king than there are defenders.} promotion{Clear the way and turn the pawn into a queen.} pawnEndgame{Count the moves and use your king.} rookEndgame{Keep your rook active.} queenEndgame{Use checks to improve your queen with every move.} minorPieceEndgame{Place your minor piece where it stops pawns and helps your king.} other{}}",
+  "@topicRule": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  }
 }

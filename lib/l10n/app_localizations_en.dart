@@ -46,9 +46,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careEvaluate => 'Evaluate: compare the resulting position.';
 
   @override
-  String get trainEmpty => 'Puzzles and lessons will appear here.';
-
-  @override
   String get playEmpty => 'Games against the computer will appear here.';
 
   @override
@@ -56,7 +53,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressEmpty =>
-      'Your results will appear here after your first exercise.';
+      'No results yet. Finish your first exercise to see your progress.';
 
   @override
   String get settingsTitle => 'Settings';
@@ -69,4 +66,301 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licencesTitle => 'Open-source licences';
+
+  @override
+  String get startTraining => 'Start training';
+
+  @override
+  String get extraPractice => 'Practise more';
+
+  @override
+  String get dailyDone => 'You have finished today\'s training.';
+
+  @override
+  String dailyReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews due',
+      one: '1 review due',
+      zero: 'No reviews due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new puzzles',
+      one: '1 new puzzle',
+      zero: 'No new puzzles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in a row',
+      one: '1 day in a row',
+      zero: 'Start a streak today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loadFailed => 'Something went wrong while loading this page.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get damagedData =>
+      'Your saved progress was damaged, so BlunderGuard started fresh. The old file has been kept.';
+
+  @override
+  String get lessons => 'Lessons';
+
+  @override
+  String get puzzlesByTopic => 'Puzzles by topic';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get sectionThreats => 'Threat awareness';
+
+  @override
+  String get sectionMiddlegame => 'Middlegame';
+
+  @override
+  String get sectionEndgame => 'Endgame';
+
+  @override
+  String get sectionReview => 'Think ahead';
+
+  @override
+  String puzzleProgress(int current, int total) {
+    return 'Puzzle $current of $total';
+  }
+
+  @override
+  String get whiteToMove => 'White to move';
+
+  @override
+  String get blackToMove => 'Black to move';
+
+  @override
+  String get coach => 'Coach';
+
+  @override
+  String get findBestMove => 'Find the best move.';
+
+  @override
+  String findMateIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Find checkmate in $count moves.',
+      one: 'Find checkmate in one move.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goodKeepGoing => 'Good move. Now find the next one.';
+
+  @override
+  String get notBest => 'That is not the best move. Look again.';
+
+  @override
+  String get solvedUnaided => 'Correct, without any help!';
+
+  @override
+  String get solvedAided => 'Solved. You will see this one again tomorrow.';
+
+  @override
+  String get solvedPractice => 'Solved.';
+
+  @override
+  String nextReview(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Next review in $days days.',
+      one: 'Next review tomorrow.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hint => 'Hint';
+
+  @override
+  String get hintPiece => 'Hint: which piece?';
+
+  @override
+  String get hintMove => 'Show the move';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get finish => 'Finish';
+
+  @override
+  String get sessionDone => 'Training finished';
+
+  @override
+  String sessionResult(int unaided, int total) {
+    return '$unaided of $total solved without help';
+  }
+
+  @override
+  String get backHome => 'Back';
+
+  @override
+  String get careShort => 'Checks • Attacks • Replies • Evaluate';
+
+  @override
+  String get noPuzzlesLeft =>
+      'You have seen every puzzle on this topic. They will return as reviews.';
+
+  @override
+  String lessonStep(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get lessonWrong => 'Not this move. Try again.';
+
+  @override
+  String get lessonAlsoWorks =>
+      'That move works too. Can you also find the idea of this lesson?';
+
+  @override
+  String get nextMove => 'Next move';
+
+  @override
+  String get rememberRule => 'Remember';
+
+  @override
+  String get statRating => 'Training level';
+
+  @override
+  String get statSolved => 'Exercises done';
+
+  @override
+  String get statUnaided => 'Solved without help';
+
+  @override
+  String get statMastered => 'Patterns mastered';
+
+  @override
+  String get statMasteredHelp =>
+      'Mastered means recalled without help in three spaced reviews.';
+
+  @override
+  String percent(int value) {
+    return '$value%';
+  }
+
+  @override
+  String ofTotal(int value, int total) {
+    return '$value of $total';
+  }
+
+  @override
+  String squareEmpty(String square) {
+    return '$square, empty';
+  }
+
+  @override
+  String squarePiece(String square, String piece) {
+    return '$square, $piece';
+  }
+
+  @override
+  String pieceName(String side, String role) {
+    String _temp0 = intl.Intl.selectLogic(side, {
+      'white': 'white',
+      'other': 'black',
+    });
+    String _temp1 = intl.Intl.selectLogic(role, {
+      'king': 'king',
+      'queen': 'queen',
+      'rook': 'rook',
+      'bishop': 'bishop',
+      'knight': 'knight',
+      'other': 'pawn',
+    });
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get selected => 'selected';
+
+  @override
+  String topicName(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'hangingPiece': 'Hanging pieces',
+      'trappedPiece': 'Trapped pieces',
+      'defensiveMove': 'Defence',
+      'mateIn1': 'Mate in one',
+      'mateIn2': 'Mate in two',
+      'backRankMate': 'Back-rank mate',
+      'fork': 'Forks',
+      'pin': 'Pins',
+      'skewer': 'Skewers',
+      'discoveredAttack': 'Discovered attacks',
+      'capturingDefender': 'Removing the defender',
+      'deflection': 'Deflection',
+      'attraction': 'Attraction',
+      'exposedKing': 'Exposed king',
+      'kingsideAttack': 'Kingside attack',
+      'promotion': 'Promotion',
+      'pawnEndgame': 'Pawn endgames',
+      'rookEndgame': 'Rook endgames',
+      'queenEndgame': 'Queen endgames',
+      'minorPieceEndgame': 'Bishop and knight endgames',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String topicRule(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'hangingPiece': 'A piece without enough protection can simply be taken.',
+      'trappedPiece': 'Attack a piece that has no safe square to go to.',
+      'defensiveMove':
+          'When you are under attack, look for the one move that holds.',
+      'mateIn1': 'Look at every check before anything else.',
+      'mateIn2': 'Find the check that leaves only one reply, then finish.',
+      'backRankMate':
+          'A king shut in by its own pawns is weak on the last rank.',
+      'fork': 'One move attacks two targets, and only one can be saved.',
+      'pin': 'A pinned piece cannot move without exposing what is behind it.',
+      'skewer': 'Attack the valuable piece in front to win the one behind it.',
+      'discoveredAttack': 'Move one piece to open the line of another.',
+      'capturingDefender': 'Take the piece that protects your real target.',
+      'deflection': 'Force a defender away from its job.',
+      'attraction': 'Lure a piece to a square where it can be hit.',
+      'exposedKing': 'A king without cover cannot answer every check.',
+      'kingsideAttack':
+          'Bring more attackers to the king than there are defenders.',
+      'promotion': 'Clear the way and turn the pawn into a queen.',
+      'pawnEndgame': 'Count the moves and use your king.',
+      'rookEndgame': 'Keep your rook active.',
+      'queenEndgame': 'Use checks to improve your queen with every move.',
+      'minorPieceEndgame':
+          'Place your minor piece where it stops pawns and helps your king.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

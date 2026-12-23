@@ -167,12 +167,6 @@ abstract class AppLocalizations {
   /// **'Evaluate: compare the resulting position.'**
   String get careEvaluate;
 
-  /// No description provided for @trainEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Puzzles and lessons will appear here.'**
-  String get trainEmpty;
-
   /// No description provided for @playEmpty.
   ///
   /// In en, this message translates to:
@@ -188,7 +182,7 @@ abstract class AppLocalizations {
   /// No description provided for @progressEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Your results will appear here after your first exercise.'**
+  /// **'No results yet. Finish your first exercise to see your progress.'**
   String get progressEmpty;
 
   /// No description provided for @settingsTitle.
@@ -214,6 +208,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open-source licences'**
   String get licencesTitle;
+
+  /// No description provided for @startTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Start training'**
+  String get startTraining;
+
+  /// No description provided for @extraPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise more'**
+  String get extraPractice;
+
+  /// No description provided for @dailyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have finished today\'s training.'**
+  String get dailyDone;
+
+  /// No description provided for @dailyReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No reviews due} =1{1 review due} other{{count} reviews due}}'**
+  String dailyReviews(int count);
+
+  /// No description provided for @dailyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new puzzles} =1{1 new puzzle} other{{count} new puzzles}}'**
+  String dailyNew(int count);
+
+  /// No description provided for @dayStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Start a streak today} =1{1 day in a row} other{{count} days in a row}}'**
+  String dayStreak(int count);
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while loading this page.'**
+  String get loadFailed;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @damagedData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved progress was damaged, so BlunderGuard started fresh. The old file has been kept.'**
+  String get damagedData;
+
+  /// No description provided for @lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get lessons;
+
+  /// No description provided for @puzzlesByTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles by topic'**
+  String get puzzlesByTopic;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @sectionThreats.
+  ///
+  /// In en, this message translates to:
+  /// **'Threat awareness'**
+  String get sectionThreats;
+
+  /// No description provided for @sectionMiddlegame.
+  ///
+  /// In en, this message translates to:
+  /// **'Middlegame'**
+  String get sectionMiddlegame;
+
+  /// No description provided for @sectionEndgame.
+  ///
+  /// In en, this message translates to:
+  /// **'Endgame'**
+  String get sectionEndgame;
+
+  /// No description provided for @sectionReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Think ahead'**
+  String get sectionReview;
+
+  /// No description provided for @puzzleProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle {current} of {total}'**
+  String puzzleProgress(int current, int total);
+
+  /// No description provided for @whiteToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'White to move'**
+  String get whiteToMove;
+
+  /// No description provided for @blackToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Black to move'**
+  String get blackToMove;
+
+  /// No description provided for @coach.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach'**
+  String get coach;
+
+  /// No description provided for @findBestMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the best move.'**
+  String get findBestMove;
+
+  /// No description provided for @findMateIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Find checkmate in one move.} other{Find checkmate in {count} moves.}}'**
+  String findMateIn(int count);
+
+  /// No description provided for @goodKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Good move. Now find the next one.'**
+  String get goodKeepGoing;
+
+  /// No description provided for @notBest.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not the best move. Look again.'**
+  String get notBest;
+
+  /// No description provided for @solvedUnaided.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct, without any help!'**
+  String get solvedUnaided;
+
+  /// No description provided for @solvedAided.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved. You will see this one again tomorrow.'**
+  String get solvedAided;
+
+  /// No description provided for @solvedPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved.'**
+  String get solvedPractice;
+
+  /// No description provided for @nextReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Next review tomorrow.} other{Next review in {days} days.}}'**
+  String nextReview(int days);
+
+  /// No description provided for @hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get hint;
+
+  /// No description provided for @hintPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint: which piece?'**
+  String get hintPiece;
+
+  /// No description provided for @hintMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the move'**
+  String get hintMove;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finish;
+
+  /// No description provided for @sessionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Training finished'**
+  String get sessionDone;
+
+  /// No description provided for @sessionResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{unaided} of {total} solved without help'**
+  String sessionResult(int unaided, int total);
+
+  /// No description provided for @backHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backHome;
+
+  /// No description provided for @careShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks • Attacks • Replies • Evaluate'**
+  String get careShort;
+
+  /// No description provided for @noPuzzlesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You have seen every puzzle on this topic. They will return as reviews.'**
+  String get noPuzzlesLeft;
+
+  /// No description provided for @lessonStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String lessonStep(int current, int total);
+
+  /// No description provided for @lessonWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this move. Try again.'**
+  String get lessonWrong;
+
+  /// No description provided for @lessonAlsoWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'That move works too. Can you also find the idea of this lesson?'**
+  String get lessonAlsoWorks;
+
+  /// No description provided for @nextMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Next move'**
+  String get nextMove;
+
+  /// No description provided for @rememberRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember'**
+  String get rememberRule;
+
+  /// No description provided for @statRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Training level'**
+  String get statRating;
+
+  /// No description provided for @statSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises done'**
+  String get statSolved;
+
+  /// No description provided for @statUnaided.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved without help'**
+  String get statUnaided;
+
+  /// No description provided for @statMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns mastered'**
+  String get statMastered;
+
+  /// No description provided for @statMasteredHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered means recalled without help in three spaced reviews.'**
+  String get statMasteredHelp;
+
+  /// No description provided for @percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String percent(int value);
+
+  /// No description provided for @ofTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {total}'**
+  String ofTotal(int value, int total);
+
+  /// No description provided for @squareEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}, empty'**
+  String squareEmpty(String square);
+
+  /// No description provided for @squarePiece.
+  ///
+  /// In en, this message translates to:
+  /// **'{square}, {piece}'**
+  String squarePiece(String square, String piece);
+
+  /// No description provided for @pieceName.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, white{white} other{black}} {role, select, king{king} queen{queen} rook{rook} bishop{bishop} knight{knight} other{pawn}}'**
+  String pieceName(String side, String role);
+
+  /// No description provided for @selected.
+  ///
+  /// In en, this message translates to:
+  /// **'selected'**
+  String get selected;
+
+  /// No description provided for @topicName.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, hangingPiece{Hanging pieces} trappedPiece{Trapped pieces} defensiveMove{Defence} mateIn1{Mate in one} mateIn2{Mate in two} backRankMate{Back-rank mate} fork{Forks} pin{Pins} skewer{Skewers} discoveredAttack{Discovered attacks} capturingDefender{Removing the defender} deflection{Deflection} attraction{Attraction} exposedKing{Exposed king} kingsideAttack{Kingside attack} promotion{Promotion} pawnEndgame{Pawn endgames} rookEndgame{Rook endgames} queenEndgame{Queen endgames} minorPieceEndgame{Bishop and knight endgames} other{}}'**
+  String topicName(String topic);
+
+  /// No description provided for @topicRule.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, hangingPiece{A piece without enough protection can simply be taken.} trappedPiece{Attack a piece that has no safe square to go to.} defensiveMove{When you are under attack, look for the one move that holds.} mateIn1{Look at every check before anything else.} mateIn2{Find the check that leaves only one reply, then finish.} backRankMate{A king shut in by its own pawns is weak on the last rank.} fork{One move attacks two targets, and only one can be saved.} pin{A pinned piece cannot move without exposing what is behind it.} skewer{Attack the valuable piece in front to win the one behind it.} discoveredAttack{Move one piece to open the line of another.} capturingDefender{Take the piece that protects your real target.} deflection{Force a defender away from its job.} attraction{Lure a piece to a square where it can be hit.} exposedKing{A king without cover cannot answer every check.} kingsideAttack{Bring more attackers to the king than there are defenders.} promotion{Clear the way and turn the pawn into a queen.} pawnEndgame{Count the moves and use your king.} rookEndgame{Keep your rook active.} queenEndgame{Use checks to improve your queen with every move.} minorPieceEndgame{Place your minor piece where it stops pawns and helps your king.} other{}}'**
+  String topicRule(String topic);
 }
 
 class _AppLocalizationsDelegate

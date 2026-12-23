@@ -1,0 +1,123 @@
+import 'package:blunderguard/data/catalogue.dart';
+import 'package:blunderguard/data/database.dart';
+import 'package:blunderguard/data/progress_repository.dart';
+import 'package:blunderguard/domain/puzzle.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support.dart';
+
+Puzzle numbered(int i, PuzzleTopic topic) => Puzzle(
+  id: '${topic.name}$i',
+  topic: topic,
+  setupFen: forkPuzzle.setupFen,
+  moves: forkPuzzle.moves,
+  rating: 700 + 25 * i,
+  themes: const ['x'],
+);
+
+void main() {
+  late AppDatabase db;
+  late Catalogue catalogue;
+  late ProgressRepository progress;
+  var now = DateTime(2026, 5, 1, 12);
+
+  setUp(() async {
+    now = DateTime(2026, 5, 1, 12);
+    db = AppDatabase(memoryDatabase());
+    catalogue = await memoryCatalogue([
+      for (final topic in [PuzzleTopic.fork, PuzzleTopic.pin])
+        for (var i = 0; i < 20; i++) numbered(i, topic),
+    ]);
+    progress = ProgressRepository(db, () => now);
+  });
+  tearDown(() async {
+    await db.close();
+    await catalogue.close();
+  });
+
+  Future<void> solve(Puzzle p, {bool clean = true, int hints = 0}) =>
+      progress.record(
+        cardId: p.cardId,
+        correctFirstTry: clean,
+        hintsUsed: hints,
+        duration: const Duration(seconds: 5),
+        puzzleRating: p.rating,
+      );
+
+  test(
+    'a new player gets ten new puzzles, mixed and near their level',
+    () async {
+      final plan = await progress.dailyPuzzles(catalogue);
+      expect(plan, hasLength(dailyGoal));
+      expect(plan.map((p) => p.id).toSet(), hasLength(dailyGoal));
+      expect(plan.where((p) => p.topic == PuzzleTopic.pin), hasLength(5));
+      for (final puzzle in plan) {
+        expect((puzzle.rating - 800).abs(), lessThanOrEqualTo(50));
+      }
+    },
+  );
+
+  test('the plan shrinks through the day and returns with reviews', () async {
+    final plan = await progress.dailyPuzzles(catalogue);
+    for (final puzzle in plan.take(4)) {
+      await solve(puzzle);
+    }
+    expect(await progress.dailyPuzzles(catalogue), hasLength(6));
+    for (final puzzle in plan.skip(4)) {
+      await solve(puzzle);
+    }
+    expect(await progress.dailyPuzzles(catalogue), isEmpty);
+
+    now = now.add(const Duration(days: 1));
+    final tomorrow = await progress.dailyPuzzles(catalogue);
+    expect(tomorrow.map((p) => p.id).toSet(), plan.map((p) => p.id).toSet());
+  });
+
+  test('ignores a review whose puzzle no longer exists', () async {
+    await solve(numbered(999, PuzzleTopic.fork));
+    now = now.add(const Duration(days: 2));
+    expect(await progress.dailyPuzzles(catalogue), hasLength(dailyGoal));
+  });
+
+  test('hints and mistakes reset the streak and lower the level', () async {
+    final card = numbered(3, PuzzleTopic.fork);
+    await solve(card, hints: 1);
+    expect((await progress.review(card.cardId))!.streak, 0);
+    final other = numbered(4, PuzzleTopic.fork);
+    await solve(other, clean: false);
+    expect((await progress.review(other.cardId))!.streak, 0);
+    expect(await progress.trainingRating(), lessThan(800));
+  });
+
+  test('only the first encounter changes the training level', () async {
+    final card = numbered(3, PuzzleTopic.fork);
+    await solve(card);
+    final level = await progress.trainingRating();
+    now = now.add(const Duration(days: 1));
+    await solve(card);
+    expect(await progress.trainingRating(), level);
+    final attempts = await db.select(db.attempts).get();
+    expect(attempts.map((a) => a.scheduled), [true, true]);
+  });
+
+  test('summarises results and counts days in a row', () async {
+    final cards = [for (var i = 0; i < 3; i++) numbered(i, PuzzleTopic.pin)];
+    await solve(cards[0]);
+    now = now.add(const Duration(days: 1));
+    await solve(cards[1], clean: false);
+    now = now.add(const Duration(days: 1));
+    var summary = await progress.summary();
+    expect(summary.dayStreak, 2, reason: 'today is not over yet');
+    expect((summary.attempts, summary.unaided), (2, 1));
+    now = now.add(const Duration(days: 1));
+    summary = await progress.summary();
+    expect(summary.dayStreak, 0);
+  });
+
+  test('a lesson is remembered but is not an exercise', () async {
+    await progress.completeLesson('fork');
+    expect(await progress.watchCompletedLessons().first, {'fork'});
+    expect((await progress.summary()).attempts, 0);
+    expect(await progress.doneToday(), 0);
+  });
+}
