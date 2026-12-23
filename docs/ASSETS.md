@@ -12,7 +12,8 @@ Everything in the app that is not our own code.
 | Stockfish, light build | multistockfish 0.7.1 | GPL-3.0 | Native library |
 
 The other 40 piece sets and the board pictures in chessground are removed when
-the app is built (`android/app/build.gradle.kts`), because the app does not use
+the app is built (`android/app/build.gradle.kts`, checked by
+`tool/release/check_apk.dart`), because the app does not use
 them and one of the sets has a licence of its own.
 
 The licences of all Dart and Flutter packages are shown in the app under

@@ -1,3 +1,5 @@
+import com.flutter.gradle.tasks.CopyFlutterAssetsTask
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -56,15 +58,15 @@ android {
 
 // Chessground brings 41 piece sets and many board pictures. The app draws its
 // own board and uses one set, whose licence is recorded in docs/ASSETS.md.
-tasks.withType<Copy>().configureEach {
-    if (name.startsWith("copyFlutterAssets")) {
-        doLast {
-            val assets = destinationDir.resolve("flutter_assets/packages/chessground/assets")
-            assets.resolve("boards").deleteRecursively()
-            assets.resolve("piece_sets").listFiles()
-                ?.filter { it.name != "cburnett" }
-                ?.forEach { it.deleteRecursively() }
-        }
+// tool/release/check_apk.dart checks the result.
+tasks.withType<CopyFlutterAssetsTask>().configureEach {
+    doLast {
+        val assets = destinationDir.get().asFile
+            .resolve("flutter_assets/packages/chessground/assets")
+        assets.resolve("boards").deleteRecursively()
+        assets.resolve("piece_sets").listFiles()
+            ?.filter { it.name != "cburnett" }
+            ?.forEach { it.deleteRecursively() }
     }
 }
 

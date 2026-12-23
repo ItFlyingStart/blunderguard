@@ -1,0 +1,26 @@
+BlunderGuard helps you stop giving pieces away. Play or import a game, see where it went wrong, and practise exactly those positions until they stick.
+
+LEARN FROM YOUR OWN GAMES
+• Import games by pasting, opening a PGN file, or sharing from another chess app
+• Stockfish finds the moves that really cost you winning chances
+• See the reason: a fork, a pin, a hanging piece. If no reason can be proved, the coach does not make one up
+• Your mistakes come back as exercises
+
+TRAIN EVERY DAY
+• Almost 5,000 puzzles on 20 topics, each checked by computer
+• A short daily plan that gives your weak patterns extra attention
+• Spaced repetition: patterns return after 1, 3, 7, 14 and 30 days
+• Hints in steps, so you never get stuck
+
+LESSONS AND PLAY
+• 17 short interactive lessons on threats, tactics and endgames
+• Play the computer at 8 levels, from beginner to very strong
+
+PRIVATE AND FREE
+• Works completely offline
+• No account, no ads, no tracking, no purchases
+• Save and restore your progress yourself
+• Works with TalkBack and large text
+• English and Dutch
+
+BlunderGuard is free software under the GPL-3.0 licence. Puzzles come from the Lichess database. BlunderGuard is not affiliated with Lichess or Stockfish.

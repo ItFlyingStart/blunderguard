@@ -1,0 +1,26 @@
+BlunderGuard helpt je om geen stukken meer weg te geven. Speel of importeer een partij, zie waar het misging en oefen precies die stellingen tot je ze herkent.
+
+LEER VAN JE EIGEN PARTIJEN
+• Importeer partijen door te plakken, een PGN-bestand te openen of te delen vanuit een andere schaakapp
+• Stockfish vindt de zetten die je echt winstkansen kostten
+• Zie de reden: een vork, een penning, een ongedekt stuk. Is er geen reden te bewijzen, dan verzint de coach er geen
+• Je fouten komen terug als oefening
+
+TRAIN ELKE DAG
+• Bijna 5.000 puzzels over 20 onderwerpen, allemaal door de computer gecontroleerd
+• Een kort dagplan met extra aandacht voor je zwakke patronen
+• Gespreide herhaling: patronen komen terug na 1, 3, 7, 14 en 30 dagen
+• Hints in stappen, zodat je nooit vastloopt
+
+LESSEN EN SPELEN
+• 17 korte interactieve lessen over dreigingen, tactiek en eindspelen
+• Speel tegen de computer op 8 niveaus, van beginner tot zeer sterk
+
+PRIVÉ EN GRATIS
+• Werkt volledig offline
+• Geen account, geen reclame, geen tracking, geen aankopen
+• Bewaar je voortgang zelf en zet die weer terug
+• Werkt met TalkBack en grote tekst
+• Nederlands en Engels
+
+BlunderGuard is vrije software onder de GPL-3.0-licentie. De puzzels komen uit de database van Lichess. BlunderGuard is niet verbonden aan Lichess of Stockfish.

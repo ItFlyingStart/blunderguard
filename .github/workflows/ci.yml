@@ -50,4 +50,5 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
-      - run: flutter build apk --debug
+      - run: flutter build apk --release --split-per-abi
+      - run: dart run tool/release/check_apk.dart build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
