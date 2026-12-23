@@ -2,12 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/artwork.dart';
 import '../../app/async_view.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
-import 'home_hero.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -30,7 +30,7 @@ class HomeScreen extends ConsumerWidget {
       builder: (plan) => ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const HomeHero(),
+          PictureBanner(Artwork.home, l10n.tagline),
           const SizedBox(height: 16),
           if (ref.watch(damagedDataProvider) != null) ...[
             MaterialBanner(

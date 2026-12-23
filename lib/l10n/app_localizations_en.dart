@@ -794,4 +794,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String sourceCode(String url) {
     return 'Source code: $url';
   }
+
+  @override
+  String get playHeading => 'Your • move';
 }

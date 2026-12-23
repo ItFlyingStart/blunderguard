@@ -799,4 +799,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String sourceCode(String url) {
     return 'Broncode: $url';
   }
+
+  @override
+  String get playHeading => 'Jij bent • aan zet';
 }

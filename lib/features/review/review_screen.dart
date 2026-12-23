@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/artwork.dart';
 import '../../app/async_view.dart';
 import '../../app/empty_state.dart';
 import '../../app/providers.dart';
@@ -26,10 +27,7 @@ class ReviewScreen extends ConsumerWidget {
             value: ref.watch(gameListProvider),
             onRetry: () => ref.invalidate(gameListProvider),
             builder: (games) => games.isEmpty
-                ? EmptyState(
-                    icon: Icons.manage_search,
-                    message: l10n.reviewEmpty,
-                  )
+                ? EmptyState(artwork: Artwork.review, message: l10n.reviewEmpty)
                 : ListView.builder(
                     itemCount: games.length,
                     itemBuilder: (_, index) => _GameTile(game: games[index]),

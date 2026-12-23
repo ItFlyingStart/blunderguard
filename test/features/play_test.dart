@@ -19,9 +19,9 @@ void main() {
   Future<void> start(WidgetTester tester, {String side = 'White'}) async {
     await tester.tap(navigation(2));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(side));
+    await tapText(tester, side);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Start game'));
+    await tapText(tester, 'Start game');
     await tester.pumpAndSettle();
   }
 
@@ -41,7 +41,7 @@ void main() {
     expect(await app.db.readSetting(SettingKey.currentGame), isNull);
     await tester.tap(find.text('New game'));
     await tester.pumpAndSettle();
-    expect(find.text('Start game'), findsOneWidget);
+    expect(find.text('Your colour'), findsOneWidget);
   });
 
   testWidgets('the computer opens when you play Black', (tester) async {
@@ -99,7 +99,7 @@ void main() {
     await app.pump(tester);
     await tester.tap(navigation(2));
     await tester.pumpAndSettle();
-    expect(find.text('Start game'), findsOneWidget);
+    expect(find.text('Your colour'), findsOneWidget);
   });
 
   testWidgets('a broken engine can be retried', (tester) async {

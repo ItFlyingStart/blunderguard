@@ -102,6 +102,20 @@ class TestApp {
   }
 }
 
+/// Scrolls to [text] on the current screen and taps it.
+Future<void> tapText(WidgetTester tester, String text) async {
+  if (find.text(text).evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      find.text(text),
+      200,
+      scrollable: find.byType(Scrollable).hitTestable().first,
+    );
+  }
+  await tester.ensureVisible(find.text(text));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(text));
+}
+
 /// Taps [square] on the only board on screen.
 Future<void> tapSquare(
   WidgetTester tester,

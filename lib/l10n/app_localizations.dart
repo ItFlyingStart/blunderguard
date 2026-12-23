@@ -1114,6 +1114,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Source code: {url}'**
   String sourceCode(String url);
+
+  /// No description provided for @playHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your • move'**
+  String get playHeading;
 }
 
 class _AppLocalizationsDelegate

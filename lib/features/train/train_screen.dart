@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/artwork.dart';
 import '../../app/async_view.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
@@ -12,6 +13,41 @@ import '../../l10n/app_localizations.dart';
 
 class TrainScreen extends ConsumerWidget {
   const TrainScreen({super.key});
+
+  static Widget _symbol(PuzzleTopic topic) => switch (topic) {
+    PuzzleTopic.hangingPiece ||
+    PuzzleTopic.trappedPiece ||
+    PuzzleTopic.defensiveMove => const RoundIcon(
+      Icons.shield,
+      color: AppColors.emerald,
+    ),
+    PuzzleTopic.mateIn1 ||
+    PuzzleTopic.mateIn2 ||
+    PuzzleTopic.backRankMate ||
+    PuzzleTopic.exposedKing ||
+    PuzzleTopic.kingsideAttack => const RoundIcon(
+      Icons.gps_fixed,
+      color: AppColors.flame,
+    ),
+    PuzzleTopic.fork ||
+    PuzzleTopic.pin ||
+    PuzzleTopic.skewer ||
+    PuzzleTopic.discoveredAttack ||
+    PuzzleTopic.capturingDefender ||
+    PuzzleTopic.deflection ||
+    PuzzleTopic.attraction => const RoundIcon(
+      Icons.bolt,
+      color: AppColors.gold,
+    ),
+    PuzzleTopic.promotion ||
+    PuzzleTopic.pawnEndgame ||
+    PuzzleTopic.rookEndgame ||
+    PuzzleTopic.queenEndgame ||
+    PuzzleTopic.minorPieceEndgame => const RoundIcon(
+      Icons.flag,
+      color: AppColors.sky,
+    ),
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,6 +61,8 @@ class TrainScreen extends ConsumerWidget {
       builder: (lessons) => ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          PictureBanner(Artwork.train, l10n.careShort),
+          const SizedBox(height: 16),
           Text(l10n.lessons, style: heading),
           for (final section in LessonSection.values)
             Card(
@@ -32,6 +70,24 @@ class TrainScreen extends ConsumerWidget {
               child: ExpansionTile(
                 key: ValueKey(section),
                 shape: const Border(),
+                leading: switch (section) {
+                  LessonSection.threats => const RoundIcon(
+                    Icons.visibility,
+                    color: AppColors.flame,
+                  ),
+                  LessonSection.middlegame => const RoundIcon(
+                    Icons.bolt,
+                    color: AppColors.gold,
+                  ),
+                  LessonSection.endgame => const RoundIcon(
+                    Icons.flag,
+                    color: AppColors.emerald,
+                  ),
+                  LessonSection.review => const RoundIcon(
+                    Icons.psychology,
+                    color: AppColors.sky,
+                  ),
+                },
                 title: Text(switch (section) {
                   LessonSection.threats => l10n.sectionThreats,
                   LessonSection.middlegame => l10n.sectionMiddlegame,
@@ -61,6 +117,7 @@ class TrainScreen extends ConsumerWidget {
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
+                leading: _symbol(topic),
                 title: Text(l10n.topicName(topic.name)),
                 subtitle: Text(l10n.topicRule(topic.name)),
                 trailing: const Icon(Icons.chevron_right),

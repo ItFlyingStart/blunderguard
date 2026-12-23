@@ -12,7 +12,7 @@ const _required = [
   'assets/flutter_assets/LICENSE',
   'assets/flutter_assets/assets/content/catalogue.db',
   'assets/flutter_assets/assets/content/lessons.json',
-  'assets/flutter_assets/assets/images/home_hero.webp',
+  'assets/flutter_assets/assets/images/home.webp',
   'libmultistockfish_light.so',
   'piece_sets/cburnett/',
 ];

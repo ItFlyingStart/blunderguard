@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/artwork.dart';
 import '../../app/async_view.dart';
 import '../../app/router.dart';
 import '../../domain/game.dart';
@@ -52,6 +53,8 @@ class _NewGameState extends ConsumerState<_NewGame> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        PictureBanner(Artwork.play, l10n.yourMove),
+        const SizedBox(height: 16),
         Text(l10n.playIntro),
         const SizedBox(height: 16),
         CoachCard(

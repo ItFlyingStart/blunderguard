@@ -2,17 +2,29 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../l10n/app_localizations.dart';
+/// Pictures made by `art/render_art.py`.
+enum Artwork {
+  home,
+  train,
+  play,
+  review,
+  progress,
+  badge;
 
-/// The picture at the top of the home screen, with the tagline on it.
-/// The picture is made by `art/render_hero.py`.
-class HomeHero extends StatelessWidget {
-  const HomeHero({super.key});
+  String get asset => 'assets/images/$name.webp';
+}
+
+/// A wide picture at the top of a screen, with a few large [words] on it.
+/// Every ` • ` in them starts a new line.
+class PictureBanner extends StatelessWidget {
+  const PictureBanner(this.artwork, this.words, {super.key});
+
+  final Artwork artwork;
+  final String words;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tagline = AppLocalizations.of(context).tagline;
     return LayoutBuilder(
       builder: (context, constraints) => ClipRRect(
         borderRadius: BorderRadius.circular(16),
@@ -42,7 +54,7 @@ class HomeHero extends StatelessWidget {
                       ),
                     ),
                     child: Image.asset(
-                      'assets/images/home_hero.webp',
+                      artwork.asset,
                       fit: BoxFit.cover,
                       excludeFromSemantics: true,
                     ),
@@ -59,8 +71,8 @@ class HomeHero extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      tagline.replaceAll(' • ', '\n'),
-                      semanticsLabel: tagline,
+                      words.replaceAll(' • ', '\n'),
+                      semanticsLabel: words,
                       style: theme.textTheme.headlineMedium?.copyWith(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,
@@ -77,6 +89,72 @@ class HomeHero extends StatelessWidget {
   }
 }
 
+/// A square picture that fades into the background.
+class Vignette extends StatelessWidget {
+  const Vignette(this.artwork, {super.key});
+
+  final Artwork artwork;
+
+  @override
+  Widget build(BuildContext context) => ShaderMask(
+    blendMode: BlendMode.dstIn,
+    shaderCallback: const RadialGradient(
+      colors: [Colors.white, Colors.white, Colors.transparent],
+      stops: [0, 0.6, 1],
+    ).createShader,
+    child: Image.asset(artwork.asset, excludeFromSemantics: true),
+  );
+}
+
+/// A shield with a symbol on it; grey until it is [earned].
+class ShieldBadge extends StatelessWidget {
+  const ShieldBadge(this.icon, {required this.earned, super.key});
+
+  final IconData icon;
+  final bool earned;
+
+  @override
+  Widget build(BuildContext context) {
+    final shield = SizedBox.square(
+      dimension: 56,
+      child: Stack(
+        alignment: const Alignment(0, -0.1),
+        children: [
+          Image.asset(Artwork.badge.asset, excludeFromSemantics: true),
+          Icon(icon, size: 24, color: Colors.white),
+        ],
+      ),
+    );
+    if (earned) return shield;
+    return Opacity(
+      opacity: 0.45,
+      child: ColorFiltered(
+        colorFilter: const ColorFilter.mode(Colors.grey, BlendMode.saturation),
+        child: shield,
+      ),
+    );
+  }
+}
+
+class RoundIcon extends StatelessWidget {
+  const RoundIcon(this.icon, {required this.color, super.key});
+
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: color.withValues(alpha: 0.16),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(8),
+      child: Icon(icon, color: color, size: 20),
+    ),
+  );
+}
+
 /// A line of text behind a coloured icon. The words up to a colon are bold.
 class IconLine extends StatelessWidget {
   const IconLine(this.icon, this.text, {required this.color, super.key});
@@ -91,16 +169,7 @@ class IconLine extends StatelessWidget {
     return Row(
       spacing: 12,
       children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: color.withValues(alpha: 0.16),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Icon(icon, color: color, size: 20),
-          ),
-        ),
+        RoundIcon(icon, color: color),
         Expanded(
           child: Text.rich(
             TextSpan(

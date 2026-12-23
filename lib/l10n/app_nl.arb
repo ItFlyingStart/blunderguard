@@ -169,5 +169,6 @@
   "privacyText": "BlunderGuard werkt volledig offline. Er is geen account, geen reclame en geen tracking, en de app kan het internet niet gebruiken. Je partijen en voortgang blijven op deze telefoon, tenzij je ze zelf bewaart of deelt.",
   "aboutTitle": "Over BlunderGuard",
   "aboutText": "BlunderGuard is vrije software onder de GNU General Public License, versie 3. Schaakanalyse door Stockfish. Puzzels uit de database van Lichess.",
-  "sourceCode": "Broncode: {url}"
+  "sourceCode": "Broncode: {url}",
+  "playHeading": "Jij bent • aan zet"
 }

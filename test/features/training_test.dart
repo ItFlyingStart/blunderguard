@@ -12,14 +12,7 @@ void main() {
   Future<void> openTopic(WidgetTester tester, String name) async {
     await tester.tap(navigation(1));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text(name),
-      200,
-      scrollable: find.byType(Scrollable).hitTestable().first,
-    );
-    await tester.ensureVisible(find.text(name));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(name));
+    await tapText(tester, name);
     await tester.pumpAndSettle(const Duration(milliseconds: 700));
   }
 
@@ -142,11 +135,9 @@ void main() {
     await app.pump(tester);
     await tester.tap(navigation(1));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Endgame'));
+    await tapText(tester, 'Endgame');
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Philidor: hold the draw'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Philidor: hold the draw'));
+    await tapText(tester, 'Philidor: hold the draw');
     await tester.pumpAndSettle();
     await playMove(tester, 'a3h3', orientation: Side.black);
     expect(find.text('Not this move. Try again.'), findsOneWidget);

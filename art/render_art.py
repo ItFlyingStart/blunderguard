@@ -1,6 +1,7 @@
-"""Models and renders the knight on the home screen.
+"""Models and renders the pictures in the app.
 
-Usage: blender -b --factory-startup -P art/render_hero.py -- out.png [samples] [percent]
+Usage: blender -b --factory-startup -P art/render_art.py -- SCENE out.png [samples] [percent]
+where SCENE is home, train, play, review, progress or badge.
 """
 
 import math
@@ -11,9 +12,9 @@ import numpy as np
 from mathutils import Vector
 
 args = sys.argv[sys.argv.index("--") + 1 :]
-out = args[0]
-samples = int(args[1]) if len(args) > 1 else 256
-percent = int(args[2]) if len(args) > 2 else 100
+scene_name, out = args[:2]
+samples = int(args[2]) if len(args) > 2 else 256
+percent = int(args[3]) if len(args) > 3 else 100
 
 
 def linear(hex_colour):
@@ -196,46 +197,13 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 gold = material("gold", linear("e6b85a"), 1, .27)
 dark = material("dark", linear("16293d"), .3, .3, .5)
+steel = material("steel", linear("6f93b8"), .9, .25)
 
 FOOT = [(.98, 0), (1.0, .06), (1.0, .2), (.93, .27), (.84, .30), (.84, .38), (.78, .46), (.74, .5)]
-knight = [knight_head(), turned("base", [*FOOT, (.74, .56), (.80, .60), (.80, .68), (.72, .72)], gold)]
-knight[0].data.materials.append(gold)
-knight[0].location = (-.02, 0, .74)
-pivot = bpy.data.objects.new("pivot", None)
-scene.collection.objects.link(pivot)
-for part in knight:
-    part.parent = pivot
-pivot.rotation_euler.z = math.radians(24)
-
 PAWN = [*FOOT, (.5, .62), (.36, .95), (.30, 1.25), (.30, 1.32), (.48, 1.36), (.48, 1.43), (.28, 1.48), *arc(.40, 1.78, -50, 88)]
 ROOK = [*FOOT, (.60, .62), (.52, 1.0), (.49, 1.45), (.64, 1.55), (.66, 1.62), (.66, 2.05), (.48, 2.05), (.48, 1.9), (.01, 1.9)]
+QUEEN = [*FOOT, (.58, .7), (.40, 1.2), (.33, 1.75), (.33, 1.9), (.54, 1.95), (.54, 2.03), (.36, 2.1), (.40, 2.3), (.62, 2.75), (.50, 2.72), (.30, 2.86), (.12, 2.92), *arc(.15, 3.04, -40, 88)]
 KING = [*FOOT, (.58, .7), (.42, 1.2), (.35, 1.8), (.35, 1.95), (.56, 2.0), (.56, 2.08), (.38, 2.14), (.42, 2.3), (.56, 2.72), (.44, 2.82), (.12, 2.95), (.12, 3.05), (.05, 3.2), (.05, 3.4), (.01, 3.41)]
-turned("king", KING, dark, (-1.1, 5.6, 0))
-turned("rook", ROOK, dark, (-4.4, 6.6, 0))
-turned("pawn", PAWN, dark, (3.0, 4.4, 0))
-turned("pawn", PAWN, dark, (-6.9, 5.2, 0))
-
-# The board, softly reflecting.
-bpy.ops.mesh.primitive_plane_add(size=80)
-floor = bpy.context.object
-board = material("board", NAVY, 0, .16, .3)
-nodes, links = board.node_tree.nodes, board.node_tree.links
-checker, where, turn = (nodes.new(f"ShaderNode{n}") for n in ("TexChecker", "TexCoord", "Mapping"))
-checker.inputs["Color1"].default_value = linear("4a5866")
-checker.inputs["Color2"].default_value = linear("0a1420")
-checker.inputs["Scale"].default_value = 1 / 2.3
-turn.inputs["Rotation"].default_value[2] = math.radians(24)
-turn.inputs["Location"].default_value = (1.15, 1.15, .5)
-links.new(where.outputs["Object"], turn.inputs["Vector"])
-links.new(turn.outputs["Vector"], checker.inputs["Vector"])
-links.new(checker.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
-floor.data.materials.append(board)
-
-world = bpy.data.worlds.new("night")
-scene.world = world
-world.use_nodes = True
-world.node_tree.nodes["Background"].inputs[0].default_value = NAVY
-world.node_tree.nodes["Background"].inputs[1].default_value = 1.0
 
 
 def light(place, target, size, power, colour):
@@ -247,22 +215,167 @@ def light(place, target, size, power, colour):
     lamp.rotation_euler = (Vector(target) - Vector(place)).to_track_quat("-Z", "Y").to_euler()
 
 
-light((-4.5, -5, 5.5), (0, 0, 1.6), 3.0, 620, linear("ffe2b0"))
-light((4, 3.2, 4.2), (0, 0, 1.8), 1.6, 620, linear("ffc266"))
-light((-3.2, 3.5, 3.0), (0, 0, 1.9), 1.6, 90, EMERALD)
-light((1.5, -8, 3.5), (0, 0, 1.4), 6.0, 330, linear("ffd9a0"))
-light((-3, 12, 5), (-2, 6, 1.5), 5.0, 520, linear("4d86c0"))
+def camera(place, target, focus, fstop, size, lens=62):
+    data = bpy.data.cameras.new("camera")
+    scene.camera = bpy.data.objects.new("camera", data)
+    scene.collection.objects.link(scene.camera)
+    scene.camera.location = place
+    scene.camera.rotation_euler = (Vector(target) - Vector(place)).to_track_quat("-Z", "Y").to_euler()
+    data.lens = lens
+    data.dof.use_dof, data.dof.focus_distance, data.dof.aperture_fstop = True, focus, fstop
+    scene.render.resolution_x, scene.render.resolution_y = size
 
-camera_data = bpy.data.cameras.new("camera")
-camera = bpy.data.objects.new("camera", camera_data)
-scene.collection.objects.link(camera)
-scene.camera = camera
-camera.location = (-1.55, -9.6, 2.05)
-camera.rotation_euler = (Vector((-1.55, 0, 1.56)) - camera.location).to_track_quat("-Z", "Y").to_euler()
-camera_data.lens = 62
-camera_data.dof.use_dof = True
-camera_data.dof.focus_distance = 9.45
-camera_data.dof.aperture_fstop = .24
+
+def board():
+    """A chessboard as far as the eye can see, softly reflecting."""
+    bpy.ops.mesh.primitive_plane_add(size=80)
+    floor = bpy.context.object
+    look = material("board", NAVY, 0, .16, .3)
+    nodes, links = look.node_tree.nodes, look.node_tree.links
+    checker, where, turn = (nodes.new(f"ShaderNode{n}") for n in ("TexChecker", "TexCoord", "Mapping"))
+    checker.inputs["Color1"].default_value = linear("4a5866")
+    checker.inputs["Color2"].default_value = linear("0a1420")
+    checker.inputs["Scale"].default_value = 1 / 2.3
+    turn.inputs["Rotation"].default_value[2] = math.radians(24)
+    turn.inputs["Location"].default_value = (1.15, 1.15, .5)
+    links.new(where.outputs["Object"], turn.inputs["Vector"])
+    links.new(turn.outputs["Vector"], checker.inputs["Vector"])
+    links.new(checker.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+    floor.data.materials.append(look)
+
+
+def studio():
+    light((-4.5, -5, 5.5), (0, 0, 1.6), 3.0, 620, linear("ffe2b0"))
+    light((4, 3.2, 4.2), (0, 0, 1.8), 1.6, 620, linear("ffc266"))
+    light((-3.2, 3.5, 3.0), (0, 0, 1.9), 1.6, 90, EMERALD)
+    light((1.5, -8, 3.5), (0, 0, 1.4), 6.0, 330, linear("ffd9a0"))
+    light((-3, 12, 5), (-2, 6, 1.5), 5.0, 520, linear("4d86c0"))
+
+
+def banner():
+    """The subject stands on the right; the left is for words."""
+    camera((-1.55, -9.6, 2.05), (-1.55, 0, 1.56), 9.45, .24, (1440, 810))
+
+
+def square():
+    camera((0, -10.5, 3.6), (0, 0, 1.55), 10.4, .5, (720, 720))
+
+
+def home():
+    knight = [knight_head(), turned("base", [*FOOT, (.74, .56), (.80, .60), (.80, .68), (.72, .72)], gold)]
+    knight[0].data.materials.append(gold)
+    knight[0].location = (-.02, 0, .74)
+    pivot = bpy.data.objects.new("pivot", None)
+    scene.collection.objects.link(pivot)
+    for part in knight:
+        part.parent = pivot
+    pivot.rotation_euler.z = math.radians(24)
+    turned("king", KING, dark, (-1.1, 5.6, 0))
+    turned("rook", ROOK, dark, (-4.4, 6.6, 0))
+    turned("pawn", PAWN, dark, (3.0, 4.4, 0))
+    turned("pawn", PAWN, dark, (-6.9, 5.2, 0))
+    board(), studio(), banner()
+
+
+def train():
+    """A pawn, and the queen it can become."""
+    turned("pawn", PAWN, gold, (.25, 0, 0), 1.08)
+    turned("queen", QUEEN, gold, (-1.35, 5.4, 0), 1.0)
+    turned("rook", ROOK, dark, (-5.0, 6.6, 0))
+    turned("rook", ROOK, dark, (3.4, 5.0, 0))
+    board(), studio(), banner()
+
+
+def play():
+    """Two kings face to face."""
+    turned("king", KING, gold, (.45, 0, 0), .88)
+    turned("king", KING, steel, (-1.5, 1.7, 0), .88)
+    turned("pawn", PAWN, dark, (-4.6, 5.4, 0))
+    turned("pawn", PAWN, dark, (3.4, 4.6, 0))
+    board(), studio(), banner()
+
+
+def review():
+    """A fallen king under a magnifying glass."""
+    king = turned("king", KING, steel, (-1.9, .5, .99))
+    king.rotation_euler = (0, math.radians(99.7), math.radians(-12))
+    frame = bpy.data.objects.new("glass", None)
+    scene.collection.objects.link(frame)
+    bpy.ops.mesh.primitive_torus_add(major_radius=.98, minor_radius=.1, major_segments=96, minor_segments=24)
+    ring = bpy.context.object
+    bpy.ops.mesh.primitive_cylinder_add(radius=.94, depth=.05, vertices=96)
+    lens = bpy.context.object
+    clear = material("lens", (1, 1, 1, 1), 0, 0)
+    clear.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 1
+    clear.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.12
+    clear.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0
+    lens.data.materials.append(clear)
+    handle = turned("handle", [(.08, 0), (.08, .22), (.13, .26), (.15, .5), (.17, 1.3), (.14, 1.42), (.01, 1.45)], gold)
+    handle.rotation_euler = (math.radians(90), 0, math.radians(62))
+    handle.location = (1.02 * math.sin(math.radians(62)), -1.02 * math.cos(math.radians(62)), 0)
+    for part in (ring, lens, handle):
+        part.parent = frame
+    ring.data.materials.append(gold)
+    ring.data.shade_smooth()
+    frame.location, frame.rotation_euler = (.62, -1.1, 1.22), (math.radians(80), 0, math.radians(-8))
+    board(), studio(), square()
+
+
+def progress():
+    """Ever stronger pieces on ever higher steps."""
+    for x, height, profile in ((-1.65, .5, PAWN), (0, 1.1, ROOK), (1.65, 1.7, KING)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0, height / 2), scale=(1.5, 1.5, height))
+        step = bpy.context.object
+        step.data.materials.append(dark)
+        bevel = step.modifiers.new("bevel", "BEVEL")
+        bevel.width, bevel.segments = .05, 4
+        turned("piece", profile, gold, (x, 0, height), .62)
+    board(), studio(), square()
+
+
+def badge():
+    """An empty shield; the app puts a symbol on it."""
+    def curve(a, b, c, n=24):
+        return [tuple((1 - t) ** 2 * p + 2 * t * (1 - t) * q + t * t * r for p, q, r in zip(a, b, c))
+                for t in np.linspace(0, 1, n, endpoint=False)]
+
+    line = [(256, 92), (386, 138), *curve((374, 282), (360, 368), (256, 420)),
+            *curve((256, 420), (152, 368), (138, 282)), (138, 282), (126, 138)]
+    outer = [((x - 256) / 160, (256 - y) / 160) for x, y in line]
+    inner = [(x * .82, y * .82) for x, y in outer]
+    n = len(outer)
+    verts = [(x, d, z) for ring, d in ((outer, -.16), (inner, -.16), (outer, .16), (inner, .16)) for x, z in ring]
+    faces = []
+    for i in range(n):
+        j = (i + 1) % n
+        for a, b in ((0, n), (n, 3 * n), (3 * n, 2 * n), (2 * n, 0)):
+            faces.append((a + i, b + i, b + j, a + j))
+    for name, points, sides, look in (
+        ("rim", verts, faces, gold),
+        ("enamel", [(x, -.06, z) for x, z in inner], [tuple(range(n))], material("enamel", linear("1f5a96"), 0, .75)),
+    ):
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(points, [], sides)
+        mesh.materials.append(look)
+        part = bpy.data.objects.new(name, mesh)
+        scene.collection.objects.link(part)
+        if name == "rim":
+            bevel = part.modifiers.new("bevel", "BEVEL")
+            bevel.width, bevel.segments = .06, 5
+            bevel.angle_limit = math.radians(40)
+            mesh.shade_smooth()
+    light((-3, -5, 4), (0, 0, 0), 2.5, 300, linear("fff0d0"))
+    light((3, -4, -2), (0, 0, 0), 2.5, 160, linear("ffc266"))
+    light((0, -9, 1), (0, 0, 0), 6.0, 60, linear("ffd9a0"))
+    camera((0, -9, 0), (0, 0, 0), 9, 16, (256, 256), 145)
+    scene.render.film_transparent = True
+
+
+world = bpy.data.worlds.new("night")
+scene.world = world
+world.use_nodes = True
+world.node_tree.nodes["Background"].inputs[0].default_value = NAVY
+{"home": home, "train": train, "play": play, "review": review, "progress": progress, "badge": badge}[scene_name]()
 
 scene.render.engine = "CYCLES"
 preferences = bpy.context.preferences.addons["cycles"].preferences
@@ -282,7 +395,6 @@ scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 scene.view_settings.exposure = .35
-scene.render.resolution_x, scene.render.resolution_y = 1440, 810
 scene.render.resolution_percentage = percent
 scene.render.filepath = out
 scene.render.image_settings.file_format = "PNG"

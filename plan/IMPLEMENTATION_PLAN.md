@@ -136,7 +136,7 @@ Each milestone is a branch and pull request, and is finished only when its check
 
 **Done when:** accessibility and screenshot tests pass, every asset is in the register, and the arm64 download is under 40 MB.
 
-**Result:** every screen passes label, touch-target and contrast checks on four screen sizes, and fits with double-size text. The arm64 APK is 24.8 MB. The home screen picture is modelled and rendered by a Blender script; the badges use Material icons.
+**Result:** every screen passes label, touch-target and contrast checks on four screen sizes, and fits with double-size text. The arm64 APK is 24.8 MB. The pictures and the achievement shield are modelled and rendered by a Blender script (`art/render_art.py`).
 
 ### M7. Release
 1. Signed app bundle built by a tagged CI run.

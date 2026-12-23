@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/artwork.dart';
 import '../../app/async_view.dart';
 import '../../app/empty_state.dart';
 import '../../app/providers.dart';
+import '../../app/theme.dart';
+import '../../domain/achievement.dart';
 import '../../l10n/app_localizations.dart';
 
 class ProgressScreen extends ConsumerWidget {
@@ -17,7 +20,10 @@ class ProgressScreen extends ConsumerWidget {
       onRetry: () => ref.invalidate(summaryProvider),
       builder: (summary) {
         if (summary.attempts == 0) {
-          return EmptyState(icon: Icons.bar_chart, message: l10n.progressEmpty);
+          return EmptyState(
+            artwork: Artwork.progress,
+            message: l10n.progressEmpty,
+          );
         }
         return ListView(
           padding: const EdgeInsets.all(16),
@@ -35,7 +41,10 @@ class ProgressScreen extends ConsumerWidget {
             ),
             Card(
               child: ListTile(
-                leading: const Icon(Icons.local_fire_department_outlined),
+                leading: const RoundIcon(
+                  Icons.local_fire_department,
+                  color: AppColors.flame,
+                ),
                 title: Text(l10n.dayStreak(summary.dayStreak)),
               ),
             ),
@@ -88,6 +97,18 @@ class _Patterns extends ConsumerWidget {
 class _Achievements extends ConsumerWidget {
   const _Achievements();
 
+  static IconData _symbol(AchievementGoal goal) => switch (goal) {
+    AchievementGoal.firstLesson => Icons.school,
+    AchievementGoal.allLessons => Icons.menu_book,
+    AchievementGoal.tenMastered => Icons.star,
+    AchievementGoal.hundredMastered => Icons.workspace_premium,
+    AchievementGoal.allTopics => Icons.extension,
+    AchievementGoal.ownMistakesFixed => Icons.build,
+    AchievementGoal.comeback => Icons.replay,
+    AchievementGoal.weekStreak => Icons.local_fire_department,
+    AchievementGoal.gamesReviewed => Icons.search,
+  };
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -98,12 +119,26 @@ class _Achievements extends ConsumerWidget {
         title: l10n.achievementsTitle,
         children: [
           for (final achievement in achievements)
-            _Bar(
-              label: l10n.achievement(achievement.goal.name),
-              detail: achievement.earned
-                  ? l10n.earned
-                  : l10n.ofTotal(achievement.value, achievement.goal.target),
-              value: achievement.value / achievement.goal.target,
+            Row(
+              spacing: 12,
+              children: [
+                ShieldBadge(
+                  _symbol(achievement.goal),
+                  earned: achievement.earned,
+                ),
+                Expanded(
+                  child: _Bar(
+                    label: l10n.achievement(achievement.goal.name),
+                    detail: achievement.earned
+                        ? l10n.earned
+                        : l10n.ofTotal(
+                            achievement.value,
+                            achievement.goal.target,
+                          ),
+                    value: achievement.value / achievement.goal.target,
+                  ),
+                ),
+              ],
             ),
         ],
       ),
