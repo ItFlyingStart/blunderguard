@@ -35,6 +35,7 @@ with at least 12 testers for 14 days in a row before production.
 ## Store listing
 
 Texts are in `store/en-US` and `store/nl-NL`, the icon is `store/icon-512.png`,
+the banner is `store/feature-graphic.png`,
 and the screenshots are in the same language folders.
 
 - Category: Games > Board. Tags: chess, puzzle.
