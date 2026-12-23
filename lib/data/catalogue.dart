@@ -57,6 +57,17 @@ class Catalogue extends _$Catalogue {
     return (await query.get()).map(_toPuzzle).toList();
   }
 
+  /// Puzzles in which the player has to find [moves] moves.
+  Future<List<Puzzle>> byLength(int moves) async {
+    final spaces = CustomExpression<int>(
+      "length(moves) - length(replace(moves, ' ', ''))",
+    );
+    final query = select(puzzles)
+      ..where((p) => spaces.equals(2 * moves - 1))
+      ..orderBy([(p) => OrderingTerm(expression: p.id)]);
+    return (await query.get()).map(_toPuzzle).toList();
+  }
+
   Future<Map<String, PuzzleTopic>> topicsById() async {
     final query = selectOnly(puzzles)..addColumns([puzzles.id, puzzles.topic]);
     return {

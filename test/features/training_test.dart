@@ -1,4 +1,5 @@
 import 'package:blunderguard/data/progress_repository.dart';
+import 'package:blunderguard/features/board/position_board.dart';
 import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -175,5 +176,63 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: '$size');
     }
+  });
+
+  testWidgets('calculating keeps the pieces still until it is solved', (
+    tester,
+  ) async {
+    await app.pump(tester);
+    await openTopic(tester, 'Calculate 2 moves ahead');
+    PositionBoard board() => tester.widget(find.byType(PositionBoard));
+    final start = board().position.fen;
+    await playMove(tester, 'd5e7');
+    expect(board().position.fen, start);
+    expect(find.text('2. Ne7+ Kf8'), findsOneWidget);
+    // The knight is still drawn on d5, but has to be moved from e7.
+    await playMove(tester, 'e7c8');
+    expect(board().position.fen, isNot(start));
+    expect(find.text('2. Ne7+ Kf8 3. Nxc8'), findsOneWidget);
+    expect(find.textContaining('dinner fork'), findsOneWidget);
+    expect(await streakOf('puzzle:fork'), 1);
+    expect((await app.db.select(app.db.attempts).get()), hasLength(1));
+  });
+
+  testWidgets('showing the pieces while calculating counts as help', (
+    tester,
+  ) async {
+    await app.pump(tester);
+    await openTopic(tester, 'Calculate 2 moves ahead');
+    await playMove(tester, 'd5e7');
+    await tapText(tester, 'Show the pieces');
+    await tester.pumpAndSettle();
+    await playMove(tester, 'e7c8');
+    expect(await streakOf('puzzle:fork'), 0);
+  });
+
+  testWidgets('calculating works with TalkBack', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await app.pump(tester);
+    await openTopic(tester, 'Calculate 2 moves ahead');
+    for (final square in ['d5, white knight', 'e7, empty', 'e7, empty']) {
+      tester.semantics.tap(find.semantics.byLabel(square));
+      await tester.pumpAndSettle();
+    }
+    tester.semantics.tap(find.semantics.byLabel('c8, black queen'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 700));
+    expect(await streakOf('puzzle:fork'), 1);
+    semantics.dispose();
+  });
+
+  testWidgets('the pattern quiz explains the answer', (tester) async {
+    await app.pump(tester);
+    await openTopic(tester, 'Recognise the pattern');
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tapText(tester, 'Forks');
+    await tester.pumpAndSettle();
+    expect(find.text('Right!'), findsOneWidget);
+    expect(find.textContaining('dinner fork'), findsOneWidget);
+    await tapText(tester, 'Finish');
+    await tester.pumpAndSettle();
+    expect(find.text('You recognised 1 of 1.'), findsOneWidget);
   });
 }

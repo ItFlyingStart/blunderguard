@@ -802,4 +802,92 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get playHeading => 'Jij bent • aan zet';
+
+  @override
+  String get sectionTraps => 'Vallen voor je tegenstander';
+
+  @override
+  String get thinkAhead => 'Rekenen en onthouden';
+
+  @override
+  String calculate(int moves) {
+    return 'Reken $moves zetten vooruit';
+  }
+
+  @override
+  String get calculateHelp =>
+      'De stukken blijven staan terwijl je de zetten invoert.';
+
+  @override
+  String get calculateTask =>
+      'Speel de zetten in je hoofd. Tik op het veld waar het stuk nu staat en dan waar het heen gaat.';
+
+  @override
+  String get calculateNext =>
+      'Goed. Stel je ook het antwoord voor en voer je volgende zet in.';
+
+  @override
+  String get showPieces => 'Toon de stukken';
+
+  @override
+  String get patternQuiz => 'Herken het patroon';
+
+  @override
+  String get patternQuizHelp => 'Bekijk de zetten en benoem het idee erachter.';
+
+  @override
+  String get patternQuestion => 'Welk patroon was dit?';
+
+  @override
+  String get patternRight => 'Goed!';
+
+  @override
+  String patternWrong(String name) {
+    return 'Dit was: $name';
+  }
+
+  @override
+  String get playAgain => 'Nog eens tonen';
+
+  @override
+  String quizResult(int right, int total) {
+    return 'Je herkende er $right van de $total.';
+  }
+
+  @override
+  String topicMemory(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'hangingPiece': 'Denk aan een jas die van de kapstok valt. Losse stukken vallen eraf.',
+      'trappedPiece':
+          'Denk aan een vogel in een kooi. Sluit het deurtje voor je hem pakt.',
+      'defensiveMove': 'Denk aan een paraplu. Open hem voordat het regent.',
+      'mateIn1':
+          'Denk aan kloppen op de deur van de koning. Probeer eerst elke klop.',
+      'mateIn2':
+          'Denk aan duwen en vangen. Het eerste schaak duwt, het tweede vangt.',
+      'backRankMate': 'Denk aan een koning die in zijn kelder zit opgesloten. Geef de jouwe een raam.',
+      'fork': 'Denk aan een vork met twee erwten eraan. Eén prik, twee doelen.',
+      'pin': 'Denk aan een vlinder op een prikbord. Hij kan niet meer weg.',
+      'skewer': 'Denk aan vlees aan een spies. Het grote stuk zit vooraan, het kleine erachter.',
+      'discoveredAttack':
+          'Denk aan een gordijn dat opengaat. Het gevaar stond er al achter.',
+      'capturingDefender': 'Denk aan een kasteel zonder wachter. Haal de wachter weg en loop naar binnen.',
+      'deflection':
+          'Denk aan een keeper die wordt weggeroepen. Het doel is leeg.',
+      'attraction':
+          'Denk aan kaas in een muizenval. Bied hem aan en klap dicht.',
+      'exposedKing': 'Denk aan een koning zonder jas in de sneeuw. Laat de wind blijven waaien.',
+      'kingsideAttack': 'Denk aan een menigte voor één deur. Breng er één meer dan ze aankunnen.',
+      'promotion':
+          'Denk aan een hardloper vlak voor de finish. Maak de baan vrij.',
+      'pawnEndgame': 'Denk aan een wedstrijd. Tel de stappen voor je begint.',
+      'rookEndgame':
+          'Denk aan een waakhond. Die werkt buiten, niet in zijn hok.',
+      'queenEndgame':
+          'Denk aan een herdershond. Ze drijft de koning op met schaaks.',
+      'minorPieceEndgame': 'Denk aan een poortwachter. Eén stuk op het juiste veld stopt elke pion.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

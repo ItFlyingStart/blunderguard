@@ -49,6 +49,15 @@ Future<void> _visitAll(
     await open(navigation(index));
     await check(name);
   }
+  await open(navigation(1));
+  for (final finder in [
+    find.byKey(const ValueKey(2)),
+    find.byIcon(Icons.lightbulb),
+  ]) {
+    await open(finder);
+    await check('puzzle');
+    await back();
+  }
   await open(find.byIcon(Icons.settings_outlined));
   await check('settings');
   await back();

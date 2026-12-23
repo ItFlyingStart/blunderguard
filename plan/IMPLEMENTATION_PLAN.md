@@ -84,7 +84,7 @@ Each milestone is a branch and pull request, and is finished only when its check
 3. Write the result to a compact SQLite asset with source and licence recorded.
 4. Write short lessons for the curriculum. Verify every lesson position, including Lucena and Philidor, by engine or tablebase.
 
-**Result:** 4,958 puzzles over 20 topics and 4 rating bands, and 17 lessons in English and Dutch. Only easy trapped-piece puzzles (600–900) fell short: 21 instead of 63 met the quality limits.
+**Result:** 4,958 puzzles over 20 topics and 4 rating bands, and 17 lessons (now 21) in English and Dutch. Only easy trapped-piece puzzles (600–900) fell short: 21 instead of 63 met the quality limits.
 
 **Done when:** 100% of bundled puzzles replay legally, claimed mates are mate, and a rebuild from the same input gives the same content.
 
@@ -146,6 +146,11 @@ Each milestone is a branch and pull request, and is finished only when its check
 **Done when:** the Play build installs offline, has no unexpected permissions, and its exact source is public.
 
 **Status:** the store texts, screenshots, privacy policy and signed-build workflow are ready. Sharing a game, analysis, resuming, backup and restore were tried in the release build on an emulator in flight mode. The signing key, the Play tests and publishing the source are still open; see [the release guide](../docs/RELEASE.md).
+
+### Added after M7
+- **Calculate ahead:** puzzles of 2, 3 or 4 moves, entered while the pieces stay where they are. Seeing the pieces counts as help. The results join the normal reviews, but do not change the training rating.
+- **Memory aids:** an image to remember for each of the 20 patterns, and a quiz that shows moves and asks for the pattern.
+- **Traps:** four lessons. `tool/content/verify_lessons.dart` checks with Stockfish that setting the trap costs nothing when the opponent sees it.
 
 ### Order
 

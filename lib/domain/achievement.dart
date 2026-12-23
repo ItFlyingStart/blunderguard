@@ -2,7 +2,7 @@
 /// results, so nothing can be lost or awarded twice.
 enum AchievementGoal {
   firstLesson(1),
-  allLessons(17),
+  allLessons(21),
   tenMastered(10),
   hundredMastered(100),
   allTopics(20),

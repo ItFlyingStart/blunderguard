@@ -26,6 +26,30 @@ class PuzzleSession {
   Position? _otherEnd;
   Move? _otherEndMove;
 
+  /// Where the player starts to think.
+  Position get startPosition => _positions[1];
+
+  /// The moves since [startPosition], in normal notation.
+  String get line {
+    final buffer = StringBuffer();
+    final moves = [
+      for (final uci in puzzle.moves.sublist(1, _ply)) Move.parse(uci)!,
+      ?_otherEndMove,
+    ];
+    var current = startPosition;
+    for (final (i, move) in moves.indexed) {
+      final (next, san) = current.makeSan(move);
+      if (current.turn == Side.white) {
+        buffer.write('${current.fullmoves}. ');
+      } else if (i == 0) {
+        buffer.write('${current.fullmoves}… ');
+      }
+      buffer.write('$san ');
+      current = next;
+    }
+    return buffer.toString().trimRight();
+  }
+
   Side get playerSide => _positions[1].turn;
   Position get setupPosition => _positions[0];
   Position get position => _otherEnd ?? _positions[_ply];
@@ -70,6 +94,9 @@ class PuzzleSession {
   void playReply() {
     if (replyPending) _ply++;
   }
+
+  /// Counts help that was given outside the hints.
+  void addHelp() => hintsUsed++;
 
   /// Reveals the next, stronger hint.
   void showHint() {

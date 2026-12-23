@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:dartchess/dartchess.dart';
 
-enum LessonSection { threats, middlegame, endgame, review }
+enum LessonSection { threats, middlegame, endgame, review, traps }
 
 /// A text in every app language.
 class LocalizedText {
@@ -35,7 +35,14 @@ enum LessonGoal {
 enum LessonAnswer { solved, alsoWorks, wrong }
 
 /// What a step teaches as fact. Checked by tool/content/verify_lessons.dart.
-enum LessonClaim { win, draw, best }
+enum LessonClaim {
+  win,
+  draw,
+  best,
+
+  /// About as good as any other move, even against the best reply.
+  sound,
+}
 
 class LessonStep {
   LessonStep.fromJson(Map<String, dynamic> json)

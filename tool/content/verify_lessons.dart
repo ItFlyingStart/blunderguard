@@ -68,20 +68,44 @@ Future<void> main(List<String> args) async {
     for (final step in lesson.steps) {
       final claim = step.claim;
       if (claim == null) continue;
+      if (claim == LessonClaim.sound) {
+        Future<double> chance(List<String> moves) async => winChance(
+          (await engine
+                  .search(
+                    SearchRequest(fen: step.fen, moves: moves, nodes: 5000000),
+                  )
+                  .result)
+              .lines
+              .first,
+        );
+        final best = await chance(const []);
+        for (final move in step.accept) {
+          final after = 1 - await chance([move]);
+          stdout.writeln(
+            '${lesson.id}: $move ${after.toStringAsFixed(2)}, '
+            'best ${best.toStringAsFixed(2)}',
+          );
+          if (after < best - 0.05 || after < 0.4) {
+            report(lesson, step.fen, '$move is not sound');
+          }
+        }
+        continue;
+      }
       if (claim == LessonClaim.best) {
+        final good = {...step.accept, ...step.alsoWorks};
         final result = await engine
             .search(
               SearchRequest(
                 fen: step.fen,
                 nodes: 3000000,
-                multiPv: step.accept.length + 1,
+                multiPv: good.length + 1,
               ),
             )
             .result;
-        final top = result.lines.take(step.accept.length);
+        final top = result.lines.take(good.length);
         final gap = winChance(top.last) - winChance(result.lines.last);
         final same = top.map((l) => l.moves.first).toSet();
-        if (!same.containsAll(step.accept) || gap < 0.15) {
+        if (!same.containsAll(good) || gap < 0.15) {
           report(lesson, step.fen, 'Stockfish: $same, gap $gap');
         } else if (winChance(top.last) < 0.65) {
           report(lesson, step.fen, 'the solution gives no clear advantage');

@@ -330,6 +330,25 @@ class ProgressRepository {
     return result;
   }
 
+  /// Unseen puzzles of [moves] moves, closest to the training rating first.
+  Future<List<Puzzle>> calculationPuzzles(
+    Catalogue catalogue, {
+    required int moves,
+    required int count,
+  }) async {
+    final rating = await trainingRating();
+    final seen = await seenCards();
+    final fresh =
+        (await catalogue.byLength(moves))
+            .where((p) => !seen.contains(p.cardId))
+            .toList()
+          ..sort(
+            (a, b) =>
+                (a.rating - rating).abs().compareTo((b.rating - rating).abs()),
+          );
+    return fresh.take(count).toList();
+  }
+
   Future<void> completeLesson(String id) => _db
       .into(_db.attempts)
       .insert(

@@ -11,6 +11,7 @@ import '../features/review/game_screen.dart';
 import '../features/review/import_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/train/pattern_quiz_screen.dart';
 import '../features/train/puzzle_screen.dart';
 import '../features/train/train_screen.dart';
 import 'shell.dart';
@@ -27,6 +28,8 @@ abstract final class Routes {
   static String game(int id) => '/game/$id';
   static String mistake(int id) => '/mistake/$id';
   static String topic(PuzzleTopic topic) => '/training/${topic.name}';
+  static String calculate(int moves) => '/calculate/$moves';
+  static const patterns = '/patterns';
   static String lesson(String id) => '/lesson/$id';
 }
 
@@ -57,6 +60,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => PuzzleScreen(
           topic: PuzzleTopic.values.asNameMap()[state.pathParameters['topic']],
         ),
+      ),
+      GoRoute(
+        path: '/calculate/:moves',
+        builder: (_, state) => PuzzleScreen.calculate(
+          int.tryParse(state.pathParameters['moves']!) ?? 2,
+        ),
+      ),
+      GoRoute(
+        path: Routes.patterns,
+        builder: (_, _) => const PatternQuizScreen(),
       ),
       GoRoute(
         path: '/lesson/:id',

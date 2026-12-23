@@ -1120,6 +1120,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your • move'**
   String get playHeading;
+
+  /// No description provided for @sectionTraps.
+  ///
+  /// In en, this message translates to:
+  /// **'Traps for your opponent'**
+  String get sectionTraps;
+
+  /// No description provided for @thinkAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate and remember'**
+  String get thinkAhead;
+
+  /// No description provided for @calculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate {moves} moves ahead'**
+  String calculate(int moves);
+
+  /// No description provided for @calculateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The pieces stay where they are while you enter the moves.'**
+  String get calculateHelp;
+
+  /// No description provided for @calculateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture the moves in your head. Tap where the piece stands now, then where it goes.'**
+  String get calculateTask;
+
+  /// No description provided for @calculateNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Good. Picture the reply too, then enter your next move.'**
+  String get calculateNext;
+
+  /// No description provided for @showPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the pieces'**
+  String get showPieces;
+
+  /// No description provided for @patternQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognise the pattern'**
+  String get patternQuiz;
+
+  /// No description provided for @patternQuizHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the moves and name the idea behind them.'**
+  String get patternQuizHelp;
+
+  /// No description provided for @patternQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which pattern was this?'**
+  String get patternQuestion;
+
+  /// No description provided for @patternRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right!'**
+  String get patternRight;
+
+  /// No description provided for @patternWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'This was: {name}'**
+  String patternWrong(String name);
+
+  /// No description provided for @playAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get playAgain;
+
+  /// No description provided for @quizResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You recognised {right} of {total}.'**
+  String quizResult(int right, int total);
+
+  /// No description provided for @topicMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, hangingPiece{Picture a coat falling off its hook. Loose pieces drop off.} trappedPiece{Picture a bird in a cage. Close the door before you grab it.} defensiveMove{Picture an umbrella. Open it before the rain starts.} mateIn1{Picture a knock on the king’s door. Try every knock first.} mateIn2{Picture two steps, push and catch. The first check pushes, the second catches.} backRankMate{Picture a king locked in his own cellar. Give yours a window.} fork{Picture a dinner fork with two peas on it. One stab, two targets.} pin{Picture a butterfly pinned to a board. It cannot fly away.} skewer{Picture meat on a skewer. The big piece is in front, the small one behind.} discoveredAttack{Picture a curtain opening. The danger was behind it all along.} capturingDefender{Picture a castle without its guard. Remove the guard and walk in.} deflection{Picture a goalkeeper called away. The goal is empty.} attraction{Picture cheese in a mousetrap. Offer it and snap shut.} exposedKing{Picture a king without a coat in the snow. Keep the cold wind blowing.} kingsideAttack{Picture a crowd at one door. Bring one more than they can hold.} promotion{Picture a runner near the finish. Clear the track.} pawnEndgame{Picture a race. Count the steps before you run.} rookEndgame{Picture a watchdog. It works on open ground, not in its kennel.} queenEndgame{Picture a sheepdog. She drives the king with checks.} minorPieceEndgame{Picture a gatekeeper. One piece on the right square stops every pawn.} other{}}'**
+  String topicMemory(String topic);
 }
 
 class _AppLocalizationsDelegate

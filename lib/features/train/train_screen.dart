@@ -87,12 +87,17 @@ class TrainScreen extends ConsumerWidget {
                     Icons.psychology,
                     color: AppColors.sky,
                   ),
+                  LessonSection.traps => const RoundIcon(
+                    Icons.pest_control_rodent,
+                    color: AppColors.gold,
+                  ),
                 },
                 title: Text(switch (section) {
                   LessonSection.threats => l10n.sectionThreats,
                   LessonSection.middlegame => l10n.sectionMiddlegame,
                   LessonSection.endgame => l10n.sectionEndgame,
                   LessonSection.review => l10n.sectionReview,
+                  LessonSection.traps => l10n.sectionTraps,
                 }),
                 children: [
                   for (final lesson in lessons)
@@ -111,6 +116,33 @@ class TrainScreen extends ConsumerWidget {
                 ],
               ),
             ),
+          const SizedBox(height: 24),
+          Text(l10n.thinkAhead, style: heading),
+          for (final moves in [2, 3, 4])
+            Card(
+              key: ValueKey(moves),
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: const RoundIcon(
+                  Icons.visibility_off,
+                  color: AppColors.sky,
+                ),
+                title: Text(l10n.calculate(moves)),
+                subtitle: moves == 2 ? Text(l10n.calculateHelp) : null,
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(Routes.calculate(moves)),
+              ),
+            ),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: const RoundIcon(Icons.lightbulb, color: AppColors.gold),
+              title: Text(l10n.patternQuiz),
+              subtitle: Text(l10n.patternQuizHelp),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.patterns),
+            ),
+          ),
           const SizedBox(height: 24),
           Text(l10n.puzzlesByTopic, style: heading),
           for (final topic in PuzzleTopic.values)

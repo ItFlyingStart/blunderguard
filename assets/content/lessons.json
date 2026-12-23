@@ -637,5 +637,239 @@
         }
       }
     ]
+  },
+  {
+    "id": "trap-legal",
+    "section": "traps",
+    "title": {
+      "en": "Offer the queen: Légal's mate",
+      "nl": "Bied de dame aan: mat van Légal"
+    },
+    "rule": {
+      "en": "Set a trap only with a move that is good even when it is spotted.",
+      "nl": "Zet alleen een val met een zet die ook goed is als je tegenstander hem doorziet."
+    },
+    "steps": [
+      {
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+        "goal": "move",
+        "accept": [
+          "f3e5"
+        ],
+        "claim": "sound",
+        "text": {
+          "en": "Black's bishop pins your knight to the queen, but nothing protects that bishop. Take the pawn on e5 anyway.",
+          "nl": "De loper van zwart pent je paard aan de dame, maar niemand dekt die loper. Sla toch de pion op e5."
+        },
+        "success": {
+          "en": "This is sound. If Black takes your knight, you take the bishop and are a pawn ahead.",
+          "nl": "Dit klopt. Slaat zwart je paard, dan sla je de loper en sta je een pion voor."
+        }
+      },
+      {
+        "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+        "goal": "move",
+        "accept": [
+          "c4f7"
+        ],
+        "claim": "best",
+        "text": {
+          "en": "Black grabbed the queen. Start the mating attack with a check.",
+          "nl": "Zwart heeft de dame gepakt. Begin de mataanval met een schaak."
+        },
+        "success": {
+          "en": "The king has only one square left.",
+          "nl": "De koning heeft nog maar één veld."
+        }
+      },
+      {
+        "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7",
+        "goal": "mate",
+        "text": {
+          "en": "Three small pieces beat a queen. Give checkmate.",
+          "nl": "Drie lichte stukken verslaan een dame. Geef mat."
+        },
+        "success": {
+          "en": "Mate! Greed for the queen cost Black the game.",
+          "nl": "Mat! De honger naar de dame kostte zwart de partij."
+        }
+      }
+    ]
+  },
+  {
+    "id": "trap-elephant",
+    "section": "traps",
+    "title": {
+      "en": "The pin that is not a pin",
+      "nl": "De penning die er geen is"
+    },
+    "rule": {
+      "en": "A pin on the queen fails when moving the piece wins something bigger.",
+      "nl": "Een penning op de dame werkt niet als het gepende stuk iets groters wint."
+    },
+    "steps": [
+      {
+        "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+        "goal": "move",
+        "accept": [
+          "b8d7"
+        ],
+        "claim": "sound",
+        "text": {
+          "en": "White pins your knight on f6. Develop the knight from b8 so that it supports f6. It seems to leave d5 weak.",
+          "nl": "Wit pent je paard op f6. Ontwikkel het paard van b8 zodat het f6 steunt. Het lijkt d5 te verzwakken."
+        },
+        "success": {
+          "en": "A normal, healthy move, and a trap as well.",
+          "nl": "Een gewone, gezonde zet, en meteen een val."
+        }
+      },
+      {
+        "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+        "goal": "move",
+        "accept": [
+          "f6d5"
+        ],
+        "claim": "best",
+        "text": {
+          "en": "White thought the f6 knight could not move and took on d5. Prove them wrong.",
+          "nl": "Wit dacht dat het paard op f6 niet weg kon en sloeg op d5. Bewijs het tegendeel."
+        },
+        "success": {
+          "en": "You give up the queen, but only for a moment.",
+          "nl": "Je geeft de dame weg, maar slechts even."
+        }
+      },
+      {
+        "fen": "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7",
+        "goal": "move",
+        "accept": [
+          "f8b4"
+        ],
+        "claim": "best",
+        "text": {
+          "en": "Now win the queen back with a check.",
+          "nl": "Win nu de dame terug met een schaak."
+        },
+        "success": {
+          "en": "White can only block with the queen. You end up a piece ahead.",
+          "nl": "Wit kan alleen de dame ertussen zetten. Je houdt een stuk meer over."
+        }
+      }
+    ]
+  },
+  {
+    "id": "trap-noah",
+    "section": "traps",
+    "title": {
+      "en": "Lock in the bishop: Noah's Ark",
+      "nl": "Sluit de loper op: de ark van Noach"
+    },
+    "rule": {
+      "en": "Pawns that gain time by attacking can lock a piece in.",
+      "nl": "Pionnen die met tempo aanvallen kunnen een stuk opsluiten."
+    },
+    "steps": [
+      {
+        "fen": "r1bqkbnr/1pp2ppp/p1np4/4p3/B2PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 5",
+        "goal": "move",
+        "accept": [
+          "b7b5"
+        ],
+        "claim": "sound",
+        "text": {
+          "en": "Chase the bishop with a pawn. It will have fewer squares left.",
+          "nl": "Jaag de loper weg met een pion. Hij houdt minder velden over."
+        },
+        "success": {
+          "en": "The bishop must go to b3, close to your pawns.",
+          "nl": "De loper moet naar b3, dicht bij je pionnen."
+        }
+      },
+      {
+        "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8",
+        "goal": "move",
+        "accept": [
+          "c7c5"
+        ],
+        "claim": "best",
+        "text": {
+          "en": "White took back with the queen, which looks natural. Gain time on her.",
+          "nl": "Wit sloeg terug met de dame, wat logisch lijkt. Win tijd door haar aan te vallen."
+        },
+        "success": {
+          "en": "The queen has to move, and the pawns march on.",
+          "nl": "De dame moet weg en de pionnen lopen door."
+        }
+      },
+      {
+        "fen": "r2qkbnr/3b1ppp/p2p4/1ppQ4/4P3/1B6/PPP2PPP/RNB1K2R b KQkq - 5 11",
+        "goal": "move",
+        "accept": [
+          "c5c4"
+        ],
+        "claim": "best",
+        "text": {
+          "en": "The queen cannot help the bishop in time. Close the cage.",
+          "nl": "De dame van wit komt te laat. Sluit de kooi."
+        },
+        "success": {
+          "en": "The bishop on b3 has no way out.",
+          "nl": "De loper op b3 kan geen kant meer op."
+        },
+        "alsoWorks": [
+          "d7e6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trap-petrov",
+    "section": "traps",
+    "title": {
+      "en": "The copycat trap",
+      "nl": "De na-aapval"
+    },
+    "rule": {
+      "en": "When your opponent copies you, look for the check that breaks the symmetry.",
+      "nl": "Doet je tegenstander je na, zoek dan het schaak dat de symmetrie breekt."
+    },
+    "steps": [
+      {
+        "fen": "rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+        "goal": "move",
+        "accept": [
+          "d1e2"
+        ],
+        "claim": "sound",
+        "text": {
+          "en": "Black copied your capture. Attack the knight on e4 with your queen, on the same file as Black's king.",
+          "nl": "Zwart deed je slagzet na. Val het paard op e4 aan met je dame, op dezelfde lijn als de koning van zwart."
+        },
+        "success": {
+          "en": "A strong move whatever Black does. The natural retreat is a blunder.",
+          "nl": "Een sterke zet, wat zwart ook doet. Het logische terugtrekken is een blunder."
+        }
+      },
+      {
+        "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+        "goal": "move",
+        "accept": [
+          "e5c6"
+        ],
+        "claim": "best",
+        "text": {
+          "en": "The knight went back. Move your own knight so that two things happen at once.",
+          "nl": "Het paard ging terug. Speel je eigen paard zo dat er twee dingen tegelijk gebeuren."
+        },
+        "success": {
+          "en": "Check from the queen, while the knight attacks Black's queen. She is lost.",
+          "nl": "Schaak door de dame, terwijl het paard de zwarte dame aanvalt. Die gaat verloren."
+        },
+        "alsoWorks": [
+          "e5g6"
+        ]
+      }
+    ]
   }
 ]

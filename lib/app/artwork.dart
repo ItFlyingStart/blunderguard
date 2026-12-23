@@ -72,7 +72,7 @@ class PictureBanner extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       words.replaceAll(' • ', '\n'),
-                      semanticsLabel: words,
+                      semanticsLabel: words.replaceAll(' •', ''),
                       style: theme.textTheme.headlineMedium?.copyWith(
                         color: theme.colorScheme.primary,
                         fontWeight: FontWeight.bold,
@@ -129,7 +129,12 @@ class ShieldBadge extends StatelessWidget {
     return Opacity(
       opacity: 0.45,
       child: ColorFiltered(
-        colorFilter: const ColorFilter.mode(Colors.grey, BlendMode.saturation),
+        colorFilter: const ColorFilter.matrix([
+          0.3, 0.6, 0.1, 0, 0, //
+          0.3, 0.6, 0.1, 0, 0, //
+          0.3, 0.6, 0.1, 0, 0, //
+          0, 0, 0, 1, 0, //
+        ]),
         child: shield,
       ),
     );

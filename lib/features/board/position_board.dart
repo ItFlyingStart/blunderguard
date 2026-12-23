@@ -19,6 +19,7 @@ class PositionBoard extends StatefulWidget {
     this.lastMove,
     this.onMove,
     this.shapes = const {},
+    this.playFrom,
     super.key,
   });
 
@@ -28,6 +29,10 @@ class PositionBoard extends StatefulWidget {
   final Move? lastMove;
   final void Function(Move move)? onMove;
   final Set<Shape> shapes;
+
+  /// Where the game really stands, when the player has to imagine it. The board
+  /// keeps showing [position], and any two squares can be tapped for a move.
+  final Position? playFrom;
 
   @override
   State<PositionBoard> createState() => _PositionBoardState();
@@ -44,7 +49,7 @@ class _PositionBoardState extends State<PositionBoard> {
     return GameData(
       fen: position.fen,
       lastMove: widget.lastMove,
-      playerSide: widget.onMove == null
+      playerSide: widget.onMove == null || widget.playFrom != null
           ? PlayerSide.none
           : position.turn == Side.white
           ? PlayerSide.white
@@ -60,7 +65,10 @@ class _PositionBoardState extends State<PositionBoard> {
   @override
   void didUpdateWidget(PositionBoard old) {
     super.didUpdateWidget(old);
-    if (old.position.fen != widget.position.fen) _spokenSelection = null;
+    if (old.position.fen != widget.position.fen ||
+        old.playFrom?.fen != widget.playFrom?.fen) {
+      _spokenSelection = null;
+    }
     _controller.updatePosition(_game());
   }
 
@@ -79,22 +87,27 @@ class _PositionBoardState extends State<PositionBoard> {
   }
 
   void _onSpokenTap(Square square) {
-    final position = widget.position;
+    final position = widget.playFrom ?? widget.position;
     final from = _spokenSelection;
-    if (from != null && position.legalMovesOf(from).has(square)) {
-      final promotes =
-          position.board.roleAt(from) == Role.pawn &&
-          (square.rank == Rank.first || square.rank == Rank.eighth);
+    final promotes =
+        from != null &&
+        position.board.roleAt(from) == Role.pawn &&
+        (square.rank == Rank.first || square.rank == Rank.eighth);
+    final move = from == null
+        ? null
+        : NormalMove(
+            from: from,
+            to: square,
+            promotion: promotes ? Role.queen : null,
+          );
+    if (move != null && position.isLegal(move)) {
       setState(() => _spokenSelection = null);
-      _onMove(
-        NormalMove(
-          from: from,
-          to: square,
-          promotion: promotes ? Role.queen : null,
-        ),
-      );
+      _onMove(move);
     } else {
-      final own = position.board.pieceAt(square)?.color == position.turn;
+      // An imagined piece is not on the board, so any square will do.
+      final own =
+          widget.playFrom != null ||
+          position.board.pieceAt(square)?.color == position.turn;
       setState(() => _spokenSelection = own ? square : null);
     }
   }
@@ -119,7 +132,7 @@ class _PositionBoardState extends State<PositionBoard> {
             onMove: (move, {viaDragAndDrop}) => _onMove(move),
           ),
         ),
-        // These have no hit area, so touches reach the board below.
+        // Without playFrom these have no hit area, so touches reach the board.
         Positioned.fill(child: _spokenSquares(AppLocalizations.of(context))),
       ],
     ),
@@ -163,7 +176,19 @@ class _PositionBoardState extends State<PositionBoard> {
               l10n.pieceName(piece.color.name, piece.role.name),
             ),
       onTap: widget.onMove == null ? null : () => _onSpokenTap(square),
-      child: const SizedBox.expand(),
+      child: widget.playFrom == null || widget.onMove == null
+          ? const SizedBox.expand()
+          : GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              excludeFromSemantics: true,
+              onTap: () => _onSpokenTap(square),
+              child: ColoredBox(
+                color: _spokenSelection == square
+                    ? AppColors.gold.withValues(alpha: 0.6)
+                    : Colors.transparent,
+                child: const SizedBox.expand(),
+              ),
+            ),
     );
   }
 

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -10,6 +12,7 @@ import '../data/open_database.dart';
 import '../data/progress_repository.dart';
 import '../domain/achievement.dart';
 import '../domain/lesson.dart';
+import '../domain/pattern_quiz.dart';
 import '../domain/puzzle.dart';
 import '../domain/skill.dart';
 import '../engine/engine_service.dart';
@@ -154,3 +157,36 @@ final sessionProvider = FutureProvider.autoDispose
         count: dailyGoal,
       );
     });
+
+/// Puzzles to calculate that many moves ahead.
+final calculationProvider = FutureProvider.autoDispose
+    .family<List<Puzzle>, int>(
+      (ref, moves) async => ref
+          .read(progressProvider)
+          .calculationPuzzles(
+            await ref.read(catalogueProvider.future),
+            moves: moves,
+            count: 5,
+          ),
+    );
+
+/// Replaced in tests.
+final randomProvider = Provider<Random>((ref) => Random());
+
+final patternQuizProvider = FutureProvider.autoDispose<List<PatternQuestion>>((
+  ref,
+) async {
+  final catalogue = await ref.read(catalogueProvider.future);
+  return patternQuiz(
+    {
+      for (final topic in quizTopics)
+        topic: [
+          // Short and easy: the question is which pattern it is.
+          for (final puzzle in await catalogue.byTopic(topic, maxRating: 1200))
+            if (puzzle.moves.length <= 4) puzzle,
+        ],
+    },
+    ref.read(randomProvider),
+    count: 8,
+  );
+});

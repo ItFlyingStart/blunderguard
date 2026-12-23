@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:dartchess/dartchess.dart';
 import 'package:drift/drift.dart' show Value;
@@ -23,9 +22,6 @@ class PlayState {
   final int? savedGameId;
   final bool engineFailed;
 }
-
-/// Replaced in tests.
-final randomProvider = Provider<Random>((ref) => Random());
 
 final playProvider = AsyncNotifierProvider<PlayController, PlayState>(
   PlayController.new,

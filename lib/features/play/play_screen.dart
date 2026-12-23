@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/artwork.dart';
 import '../../app/async_view.dart';
+import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../domain/game.dart';
 import '../../domain/opponent.dart';
@@ -53,7 +54,7 @@ class _NewGameState extends ConsumerState<_NewGame> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        PictureBanner(Artwork.play, l10n.yourMove),
+        PictureBanner(Artwork.play, l10n.playHeading),
         const SizedBox(height: 16),
         Text(l10n.playIntro),
         const SizedBox(height: 16),
