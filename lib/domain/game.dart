@@ -1,5 +1,6 @@
 import 'package:dartchess/dartchess.dart';
 
+import 'engine_rules.dart';
 import 'opponent.dart';
 
 enum GameEnd {
@@ -81,7 +82,8 @@ class ComputerGame {
         resigned: resigned,
       );
 
-  ComputerGame play(Move move) => _with(moves: [...moves, move]);
+  ComputerGame play(Move move) =>
+      _with(moves: [...moves, standardMove(position, move)]);
   ComputerGame resign() => _with(resigned: true);
 
   /// Moves to drop so that the player can choose again, or 0 if there is

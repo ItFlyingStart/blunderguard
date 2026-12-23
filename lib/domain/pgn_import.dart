@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:dartchess/dartchess.dart' hide File;
 
+import 'engine_rules.dart';
+
 /// The largest text accepted, so that a wrong file cannot freeze the app.
 const maxPgnLength = 2 * 1024 * 1024;
 const maxGamesPerImport = 100;
@@ -27,11 +29,14 @@ class ParsedGame {
     } on Exception catch (e) {
       throw FormatException('Invalid starting position: $e');
     }
+    if (!engineAccepts(positions.first)) {
+      throw const FormatException('Position cannot be analysed');
+    }
     for (final node in game.moves.mainline()) {
       final move = positions.last.parseSan(node.san);
       if (move == null) throw FormatException('Illegal move', node.san);
       final (next, san) = positions.last.makeSan(move);
-      moves.add(move);
+      moves.add(standardMove(positions.last, move));
       sans.add(san);
       positions.add(next);
     }

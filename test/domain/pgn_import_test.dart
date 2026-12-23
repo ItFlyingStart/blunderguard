@@ -63,12 +63,21 @@ void main() {
     );
   });
 
+  test('stores castling the way engines write it', () {
+    final game = importPgn('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 *')
+        .games
+        .single;
+    expect(game.moves[6].uci, 'e1g1');
+    expect(game.sans[6], 'O-O');
+  });
+
   test('skips games it cannot trust and keeps the rest', () {
     for (final bad in [
       '[White "X"]\n\n1. e4 e5 2. Ke3 *',
       '[White "X"]\n[Variant "Atomic"]\n\n1. e4 *',
       '[White "X"]\n[FEN "nonsense"]\n\n1. e4 *',
       '[White "X"]\n\n*',
+      '[White "X"]\n[FEN "7k/pppppppp/pppppppp/8/8/PPPPPPPP/PPPPPPPP/K7 w - - 0 1"]\n\n1. Kb1 *',
     ]) {
       final result = importPgn('$bad\n\n$annotated');
       expect(result.games.single.white, 'Anna', reason: bad);

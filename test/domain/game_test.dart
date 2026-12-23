@@ -71,6 +71,13 @@ void main() {
     expect(game('f2f3 e7e5 g2g4 d8h4').canUndo, isFalse);
   });
 
+  test('castling by moving the king onto the rook is the same move', () {
+    final before = game('e2e4 e7e5 g1f3 b8c6 f1c4 g8f6');
+    final castled = before.play(Move.parse('e1h1')!);
+    expect(castled.moves.last.uci, 'e1g1');
+    expect(castled.position.fen, before.play(Move.parse('e1g1')!).position.fen);
+  });
+
   test('resigning loses', () {
     final resigned = game('e2e4 e7e5').resign();
     expect(resigned.end, GameEnd.resignation);

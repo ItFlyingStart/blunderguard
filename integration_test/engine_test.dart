@@ -72,4 +72,22 @@ void main() {
       await service.dispose();
     }
   });
+
+  testWidgets('accepts castling, however it is written', (tester) async {
+    // An unaccepted move would close the app, and this test with it.
+    final service = EngineService(StockfishTransport.start);
+    addTearDown(service.dispose);
+    for (final castling in ['e1g1', 'e1h1']) {
+      final result = await service
+          .search(
+            SearchRequest(
+              fen: Chess.initial.fen,
+              moves: [...'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5'.split(' '), castling],
+              depth: 4,
+            ),
+          )
+          .result;
+      expect(result.bestMove, isNotNull);
+    }
+  });
 }

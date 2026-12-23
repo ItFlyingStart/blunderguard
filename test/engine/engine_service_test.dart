@@ -32,10 +32,14 @@ class FakeTransport implements UciTransport {
   }
 }
 
+/// A different position for each [name].
+String fenOf(String name) =>
+    '4k3/8/8/8/8/8/8/4K3 w - - 0 ${name.length}${name.codeUnits.first}';
+
 SearchRequest request(
-  String fen, {
+  String name, {
   SearchPriority priority = SearchPriority.analysis,
-}) => SearchRequest(fen: fen, depth: 5, priority: priority);
+}) => SearchRequest(fen: fenOf(name), depth: 5, priority: priority);
 
 void main() {
   late List<FakeTransport> engines;
@@ -90,7 +94,7 @@ void main() {
     await expectLater(first.result, throwsA(isA<SearchCancelled>()));
     await pumpEventQueue();
     expect(engine().sent.last, 'go depth 5');
-    expect(engine().sent, contains('position fen two'));
+    expect(engine().sent, contains('position fen ${fenOf('two')}'));
     engine().emit('bestmove d2d4');
     expect((await second.result).bestMove, 'd2d4');
   });
@@ -168,7 +172,62 @@ void main() {
   });
 
   test('rejects unlimited searches and injected commands', () {
-    expect(() => SearchRequest(fen: 'x'), throwsArgumentError);
-    expect(() => SearchRequest(fen: 'x\nquit', depth: 1), throwsArgumentError);
+    final fen = fenOf('one');
+    expect(() => SearchRequest(fen: fen), throwsArgumentError);
+    expect(
+      () => SearchRequest(fen: '$fen\nquit', depth: 1),
+      throwsArgumentError,
+    );
+  });
+
+  group('never sends what would make Stockfish close the app', () {
+    SearchRequest at(String fen, [String moves = '']) => SearchRequest(
+      fen: fen,
+      moves: moves.split(' ').where((m) => m.isNotEmpty).toList(),
+      depth: 1,
+    );
+    const castling = 'r3k2r/8/8/8/8/8/8/R3K2R';
+
+    test('castling is written as a king move', () {
+      expect(at('$castling w KQkq - 0 1', 'e1h1 e8a8').moves, ['e1g1', 'e8c8']);
+      expect(at('$castling w KQkq - 0 1', 'e1c1 e8g8').moves, ['e1c1', 'e8g8']);
+      // Taking an enemy rook is not castling.
+      expect(at('4k3/8/8/8/8/8/8/4Kr2 w - - 0 1', 'e1f1').moves, ['e1f1']);
+    });
+
+    test('other input is refused', () {
+      const start = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+      for (final (fen, moves) in [
+        ('x', ''),
+        (start, 'e2e5'),
+        (start, 'e2e4 quit'),
+        ('4k3/8/8/8/8/8/8/8 w - - 0 1', ''),
+        ('4k3/8/8/8/8/8/8/1R2K1R1 w GB - 0 1', ''),
+      ]) {
+        expect(
+          () => at(fen, moves),
+          throwsArgumentError,
+          reason: '$fen $moves',
+        );
+      }
+    });
+
+    // Tried out on Stockfish itself.
+    for (final (board, accepted) in [
+      ('NNNNNNNN/KNN5', true),
+      ('NNNNNNNN/KNNN4', false),
+      ('PPPPPPP1/KNNN4', true),
+      ('PPPPPPP1/KNNNN3', false),
+      ('PPPPPPPP/KQRRBBNN', true),
+      ('PPPPPPPP/KBBB4', false),
+      ('PPPPPPPP/KRRR4', false),
+    ]) {
+      test('$board is ${accepted ? 'accepted' : 'refused'}', () {
+        expect(
+          () => at('k7/pp6/8/8/8/8/$board w - - 0 1'),
+          accepted ? returnsNormally : throwsArgumentError,
+        );
+      });
+    }
   });
 }

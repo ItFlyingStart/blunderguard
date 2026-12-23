@@ -1,3 +1,7 @@
+import 'package:dartchess/dartchess.dart';
+
+import '../domain/engine_rules.dart';
+
 /// Lower index runs first.
 enum SearchPriority { play, analysis }
 
@@ -6,24 +10,46 @@ enum SearchPriority { play, analysis }
 class SearchRequest {
   SearchRequest({
     required this.fen,
-    this.moves = const [],
+    List<String> moves = const [],
     this.depth,
     this.moveTime,
     this.nodes,
     this.multiPv = 1,
     this.elo,
     this.priority = SearchPriority.analysis,
-  }) {
+  }) : moves = _checked(fen, moves) {
     if (depth == null && moveTime == null && nodes == null) {
       throw ArgumentError('A search needs a depth, time or node limit.');
     }
     if (multiPv < 1) throw ArgumentError.value(multiPv, 'multiPv');
-    if (_unsafe.hasMatch(fen) || moves.any(_unsafe.hasMatch)) {
-      throw ArgumentError('Positions and moves must be a single line.');
-    }
   }
 
-  static final _unsafe = RegExp(r'[\r\n]');
+  /// Throws an [ArgumentError] for anything Stockfish would refuse, because a
+  /// refusal closes the app.
+  static List<String> _checked(String fen, List<String> moves) {
+    if (fen.contains(RegExp(r'[\r\n]'))) {
+      throw ArgumentError.value(fen, 'fen', 'must be a single line');
+    }
+    Position position;
+    try {
+      position = Chess.fromSetup(Setup.parseFen(fen));
+    } on Exception catch (e) {
+      throw ArgumentError.value(fen, 'fen', '$e');
+    }
+    if (!engineAccepts(position)) {
+      throw ArgumentError.value(fen, 'fen', 'not supported by the engine');
+    }
+    final result = <String>[];
+    for (final uci in moves) {
+      final move = Move.parse(uci);
+      if (move == null || !position.isLegal(move)) {
+        throw ArgumentError.value(uci, 'moves', 'illegal move');
+      }
+      result.add(standardMove(position, move).uci);
+      position = position.play(move);
+    }
+    return result;
+  }
 
   final String fen;
 
