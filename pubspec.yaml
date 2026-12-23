@@ -39,3 +39,4 @@ flutter:
   assets:
     - LICENSE
     - assets/content/
+    - assets/images/

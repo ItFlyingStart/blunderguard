@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/async_view.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
+import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import 'home_hero.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -13,7 +15,6 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final streak = ref.watch(summaryProvider).value?.dayStreak ?? 0;
     // The weakest pattern, if there is enough evidence that it needs work.
     final weak =
@@ -29,12 +30,7 @@ class HomeScreen extends ConsumerWidget {
       builder: (plan) => ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(
-            l10n.tagline,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.primary,
-            ),
-          ),
+          const HomeHero(),
           const SizedBox(height: 16),
           if (ref.watch(damagedDataProvider) != null) ...[
             MaterialBanner(
@@ -52,16 +48,30 @@ class HomeScreen extends ConsumerWidget {
             title: l10n.homeTitle,
             children: [
               if (plan.puzzles.isEmpty)
-                Text(l10n.dailyDone)
+                IconLine(Icons.check, l10n.dailyDone, color: AppColors.emerald)
               else ...[
-                Text(l10n.dailyReviews(plan.reviews)),
-                Text(l10n.dailyNew(plan.puzzles.length - plan.reviews)),
+                IconLine(
+                  Icons.replay,
+                  l10n.dailyReviews(plan.reviews),
+                  color: AppColors.emerald,
+                ),
+                IconLine(
+                  Icons.extension,
+                  l10n.dailyNew(plan.puzzles.length - plan.reviews),
+                  color: AppColors.gold,
+                ),
                 if (weak.isNotEmpty)
-                  Text(
+                  IconLine(
+                    Icons.track_changes,
                     l10n.extraAttention(l10n.topicName(weak.first.key.name)),
+                    color: AppColors.sky,
                   ),
               ],
-              Text(l10n.dayStreak(streak)),
+              IconLine(
+                Icons.local_fire_department,
+                l10n.dayStreak(streak),
+                color: AppColors.flame,
+              ),
               FilledButton.icon(
                 onPressed: () => context.push(Routes.daily),
                 icon: const Icon(Icons.play_arrow),
@@ -77,10 +87,13 @@ class HomeScreen extends ConsumerWidget {
           CoachCard(
             title: l10n.careTitle,
             children: [
-              Text(l10n.careChecks),
-              Text(l10n.careAttacks),
-              Text(l10n.careReplies),
-              Text(l10n.careEvaluate),
+              for (final (icon, text, color) in [
+                (Icons.bolt, l10n.careChecks, AppColors.gold),
+                (Icons.gps_fixed, l10n.careAttacks, AppColors.flame),
+                (Icons.reply, l10n.careReplies, AppColors.sky),
+                (Icons.balance, l10n.careEvaluate, AppColors.emerald),
+              ])
+                IconLine(icon, text, color: color),
             ],
           ),
         ],
