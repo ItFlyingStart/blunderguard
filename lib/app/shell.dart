@@ -24,7 +24,7 @@ class AppShell extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           shell.currentIndex == 0
-              ? 'BlunderGuard'
+              ? 'Blunder Guard'
               : items[shell.currentIndex].$2,
         ),
         actions: [
