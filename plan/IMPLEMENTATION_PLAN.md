@@ -153,6 +153,7 @@ Each milestone is a branch and pull request, and is finished only when its check
 - **Traps:** four lessons. `tool/content/verify_lessons.dart` checks with Stockfish that setting the trap costs nothing when the opponent sees it.
 - **Title matches:** all 143 games of the 11 world title matches from 2016 to 2026, open and women's. Every game can be replayed with White's winning chances, and Stockfish picked the moments where the player should find the move. The two women's knockout tournaments of 2017 and 2018 are not included. Results are saved as attempts: they count as practice, but do not return as reviews or change the training rating.
 - **Notation course:** seven short levels to read and write moves, with a memory picture for every sign. Exercises use positions from the title matches; the last level plays Morphy's opera game from its notation. The best number of stars is saved as an attempt. Replayed games also show each move in words.
+- **Stronger opponents:** the first levels were too easy, so the old levels 3, 5, 6 and 7 became 1 to 4, and level 8 is now Stockfish without a limit. In matches of 16 to 24 games between neighbours, at 0.1 second a move, each level scored 75–100% against the one below.
 
 ### Order
 

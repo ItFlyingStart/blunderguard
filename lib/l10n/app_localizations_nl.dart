@@ -389,14 +389,14 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String levelHint(String level) {
     String _temp0 = intl.Intl.selectLogic(level, {
-      'level1': 'Laat vaak stukken ongedekt staan',
-      'level2': 'Maakt regelmatig fouten',
-      'level3': 'Maakt af en toe een fout',
-      'level4': 'Geeft zelden iets weg',
-      'level5': 'Recreatieve clubspeler',
-      'level6': 'Degelijke clubspeler',
-      'level7': 'Sterke clubspeler',
-      'other': 'Meesterniveau',
+      'level1': 'Rustig: maakt af en toe een fout',
+      'level2': 'Recreatieve clubspeler',
+      'level3': 'Degelijke clubspeler',
+      'level4': 'Sterke clubspeler',
+      'level5': 'Zeer sterke clubspeler',
+      'level6': 'Meesterniveau',
+      'level7': 'Boven meesterniveau',
+      'other': 'Volle kracht: Stockfish zonder beperking',
     });
     return '$_temp0';
   }

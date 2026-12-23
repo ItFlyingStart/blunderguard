@@ -138,12 +138,20 @@ void main() {
       final best = [
         for (final level in OpponentLevel.values) sample(level)['a2a3']!,
       ];
-      for (var i = 1; i < 5; i++) {
-        expect(best[i], greaterThan(best[i - 1]));
-      }
-      expect(best.skip(5), everyElement(2000));
+      expect(best[1], greaterThan(best[0]));
+      expect(best.skip(2), everyElement(2000));
       final weakest = sample(OpponentLevel.level1);
       expect(weakest['c2c3'], inInclusiveRange(1, weakest['b2b3']!));
+    });
+
+    test('only the highest level plays without a limit', () {
+      final limits = [
+        for (final level in OpponentLevel.values.skip(2))
+          level.request(Chess.initial.fen, const []).elo,
+      ];
+      expect(limits.last, isNull);
+      final others = limits.sublist(0, limits.length - 1).cast<int>();
+      expect(others, [...others]..sort());
     });
 
     test('has no move when the game is over', () {

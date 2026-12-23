@@ -80,7 +80,7 @@
   "black": "Zwart",
   "random": "Willekeurig",
   "opponentLevel": "Tegenstander: niveau {level} van 8",
-  "levelHint": "{level, select, level1{Laat vaak stukken ongedekt staan} level2{Maakt regelmatig fouten} level3{Maakt af en toe een fout} level4{Geeft zelden iets weg} level5{Recreatieve clubspeler} level6{Degelijke clubspeler} level7{Sterke clubspeler} other{Meesterniveau}}",
+  "levelHint": "{level, select, level1{Rustig: maakt af en toe een fout} level2{Recreatieve clubspeler} level3{Degelijke clubspeler} level4{Sterke clubspeler} level5{Zeer sterke clubspeler} level6{Meesterniveau} level7{Boven meesterniveau} other{Volle kracht: Stockfish zonder beperking}}",
   "startGame": "Partij starten",
   "yourMove": "Jij bent aan zet.",
   "thinking": "De computer denkt na…",

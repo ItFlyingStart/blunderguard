@@ -9,14 +9,16 @@ import 'win_chance.dart';
 /// every move and a weaker one is picked at random: the higher [carelessness],
 /// the more winning chances the opponent tends to give away.
 enum OpponentLevel {
-  level1(carelessness: 0.4),
-  level2(carelessness: 0.2),
-  level3(carelessness: 0.115),
-  level4(carelessness: 0.068),
-  level5(carelessness: 0.045),
-  level6(elo: 2100),
-  level7(elo: 2450),
-  level8(elo: 2800);
+  level1(carelessness: 0.115),
+  level2(carelessness: 0.045),
+  level3(elo: 2100),
+  level4(elo: 2450),
+  level5(elo: 2650),
+  level6(elo: 2850),
+  level7(elo: 3050),
+
+  /// Stockfish without a limit.
+  level8();
 
   const OpponentLevel({this.carelessness, this.elo});
 
@@ -29,7 +31,7 @@ enum OpponentLevel {
     fen: fen,
     moves: moves,
     nodes: carelessness == null ? null : 30000,
-    moveTime: carelessness == null ? const Duration(milliseconds: 400) : null,
+    moveTime: carelessness == null ? const Duration(milliseconds: 500) : null,
     // More than any position has, so that every legal move gets a score.
     multiPv: carelessness == null ? 1 : 250,
     elo: elo,

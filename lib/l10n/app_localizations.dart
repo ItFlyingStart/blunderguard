@@ -578,7 +578,7 @@ abstract class AppLocalizations {
   /// No description provided for @levelHint.
   ///
   /// In en, this message translates to:
-  /// **'{level, select, level1{Often leaves pieces unprotected} level2{Makes regular mistakes} level3{Makes a mistake now and then} level4{Rarely gives anything away} level5{Casual club player} level6{Solid club player} level7{Strong club player} other{Master strength}}'**
+  /// **'{level, select, level1{Relaxed: makes a mistake now and then} level2{Casual club player} level3{Solid club player} level4{Strong club player} level5{Very strong club player} level6{Master strength} level7{Beyond master strength} other{Full power: Stockfish without a limit}}'**
   String levelHint(String level);
 
   /// No description provided for @startGame.
