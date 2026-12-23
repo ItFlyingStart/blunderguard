@@ -1,0 +1,45 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/home/home_screen.dart';
+import '../features/play/play_screen.dart';
+import '../features/progress/progress_screen.dart';
+import '../features/review/review_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/train/train_screen.dart';
+import 'shell.dart';
+
+abstract final class Routes {
+  static const home = '/home';
+  static const train = '/train';
+  static const play = '/play';
+  static const review = '/review';
+  static const progress = '/progress';
+  static const settings = '/settings';
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  StatefulShellBranch branch(String path, Widget screen) => StatefulShellBranch(
+    routes: [GoRoute(path: path, builder: (_, _) => screen)],
+  );
+
+  final router = GoRouter(
+    initialLocation: Routes.home,
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AppShell(shell: shell),
+        branches: [
+          branch(Routes.home, const HomeScreen()),
+          branch(Routes.train, const TrainScreen()),
+          branch(Routes.play, const PlayScreen()),
+          branch(Routes.review, const ReviewScreen()),
+          branch(Routes.progress, const ProgressScreen()),
+        ],
+      ),
+      GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

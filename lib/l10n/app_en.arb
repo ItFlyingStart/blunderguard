@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "tagline": "Learn • Remember • Win",
+  "navHome": "Home",
+  "navTrain": "Train",
+  "navPlay": "Play",
+  "navReview": "Review",
+  "navProgress": "Progress",
+  "homeTitle": "Your daily practice",
+  "careTitle": "C.A.R.E. checklist",
+  "careChecks": "Checks: look for checks.",
+  "careAttacks": "Attacks: find the pieces under attack.",
+  "careReplies": "Replies: consider your opponent's best reply.",
+  "careEvaluate": "Evaluate: compare the resulting position.",
+  "trainEmpty": "Puzzles and lessons will appear here.",
+  "playEmpty": "Games against the computer will appear here.",
+  "reviewEmpty": "Your imported and played games will appear here.",
+  "progressEmpty": "Your results will appear here after your first exercise.",
+  "settingsTitle": "Settings",
+  "languageTitle": "Language",
+  "languageSystem": "Use device language",
+  "licencesTitle": "Open-source licences"
+}

@@ -1,0 +1,23 @@
+{
+  "@@locale": "nl",
+  "tagline": "Leren • Onthouden • Winnen",
+  "navHome": "Start",
+  "navTrain": "Trainen",
+  "navPlay": "Spelen",
+  "navReview": "Analyse",
+  "navProgress": "Voortgang",
+  "homeTitle": "Je dagelijkse training",
+  "careTitle": "C.A.R.E.-checklist",
+  "careChecks": "Checks: zoek naar schaakzetten.",
+  "careAttacks": "Attacks: zoek de aangevallen stukken.",
+  "careReplies": "Replies: bedenk het beste antwoord van je tegenstander.",
+  "careEvaluate": "Evaluate: vergelijk de stelling die ontstaat.",
+  "trainEmpty": "Hier verschijnen puzzels en lessen.",
+  "playEmpty": "Hier verschijnen je partijen tegen de computer.",
+  "reviewEmpty": "Hier verschijnen je geïmporteerde en gespeelde partijen.",
+  "progressEmpty": "Hier verschijnen je resultaten na je eerste oefening.",
+  "settingsTitle": "Instellingen",
+  "languageTitle": "Taal",
+  "languageSystem": "Taal van het apparaat gebruiken",
+  "licencesTitle": "Opensourcelicenties"
+}

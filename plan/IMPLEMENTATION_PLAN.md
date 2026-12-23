@@ -1,0 +1,177 @@
+# BlunderGuard 1.0 implementation plan
+
+Written 23 December 2026 from `plan/BlunderGuard`. This file replaces the milestones in that spec; its goal, curriculum and coaching rules still stand.
+
+## 1. Decisions
+
+| Topic | Decision | Decided by |
+|---|---|---|
+| Licence | GPL-3.0, source public | You |
+| Release | Google Play | You |
+| Play against the computer | In 1.0 | You |
+| Rules and PGN | `dartchess`, replacing `chess` (last released October 2023) | Default |
+| Board | `chessground`, replacing the hand-built grid | Default |
+| Engine | `multistockfish`, `light` flavour: Stockfish 19 with a ~1 MB embedded net, no download | Default |
+| State and storage | Riverpod and Drift (SQLite) | Default |
+| Puzzles | About 5,000 Lichess puzzles (CC0), bundled | Default |
+| Languages | English and Dutch in 1.0 | Default |
+| Accounts, ads, analytics, network | None; no `INTERNET` permission | Default |
+| Application ID | `com.itflyingstart.blunderguard`; fixed forever at the first Play upload | Default, confirm before M7 |
+
+Not in 1.0: iOS, cloud sync, importing directly from Lichess or Chess.com accounts, chess clocks, variants, AI-written explanations.
+
+## 2. What I checked
+
+In a scratch copy, not in this repository:
+
+- The prototype passes its 3 tests and builds with the installed Flutter 3.50.4.
+- **Bug:** puzzle `mate2` has four mating moves (Qe8, Qf8, Qg7, Qh7), and the prototype accepts only Qf8.
+- `dartchess`, `chessground`, `multistockfish`, Drift and Riverpod resolve together and build a release APK (arm64 target, minimum SDK 24, target SDK 36).
+- All 64-bit native libraries are aligned for 16 KB pages, which Play requires.
+- That APK is 47 MB. About 11 MB is chessground piece art, and it carries unused engine flavours and ABIs, so there is room to trim.
+- 159,217 sampled Lichess puzzles contain 38,601 that pass a strict quality filter. Every tactic we need is well represented.
+
+**Update from M0:** Stockfish runs on the Android 16 emulator, including cancelling, interrupting and restarting. It has not been run on a physical phone yet.
+
+## 3. Structure
+
+The app lives at the repository root; `plan/` stays as reference.
+
+```text
+lib/
+  app/        theme, routing, localisation
+  domain/     scheduler, mistake classifier, pattern detectors (pure Dart)
+  data/       Drift database, puzzle catalogue, backup
+  engine/     engine interface, Stockfish adapter, request queue
+  features/   home, train, play, review, memory, progress, settings
+assets/       puzzle database, lessons, pieces, art
+tool/         content pipeline, art scripts, release checks
+test/  integration_test/
+```
+
+Navigation is Home, Train, Play, Review, Progress. Memory review becomes part of the daily queue and is reachable from Home, which keeps the bar at five items.
+
+### Rules that shape the code
+
+- **One engine queue.** Only one `light` engine can be live at a time. Play and analysis share a queue; play has priority, and leaving a screen cancels its request.
+- **The interface hides the engine.** Unit and widget tests use a scripted fake. Real-engine tests run on Android, since the package supports only Android and iOS.
+- **The puzzle catalogue is read-only and separate from user data**, so content updates never touch progress.
+- **No invented explanations.** If no pattern detector matches, show the better line and the material or mate result, and nothing more.
+
+### Data model changes
+
+- `Puzzle`: add rating, side to move, and the opponent's setup move. A Lichess FEN is the position *before* the opponent's move, so the first listed move must be played automatically.
+- `Attempt`: record first-try result, hints used, and whether it was a scheduled review.
+- `Review`: add last review date. Only the first attempt on or after the due date can raise the streak.
+- `Mistake`: add position, played move, win-chance loss, and a link to its own review card.
+
+## 4. Milestones
+
+Each milestone is a branch and pull request, and is finished only when its checks pass.
+
+### M0. Foundation
+1. Prove Stockfish starts, answers, cancels and restarts on an emulator and on your phone.
+2. Create the app at the root; add GPL licence, lints, theme, routing, English/Dutch string files.
+3. Add the Drift schema with migration tests.
+4. Add GitHub Actions: format, analyse, unit tests, debug build.
+
+**Done when:** the shell runs on an emulator, CI is green, and engine start and cancel tests pass.
+**If the engine fails:** try the `stockfish` package behind the same interface before continuing.
+
+### M1. Puzzle content
+1. Script the download, filtering and selection by theme and rating (roughly 600–1,800).
+2. Verify every line with `dartchess`, and check solutions with desktop Stockfish.
+3. Write the result to a compact SQLite asset with source and licence recorded.
+4. Write short lessons for the curriculum. Verify every lesson position, including Lucena and Philidor, by engine or tablebase.
+
+**Done when:** 100% of bundled puzzles replay legally, claimed mates are mate, and a rebuild from the same input gives the same content.
+
+### M2. Trainer and memory
+1. Board with drag, tap, legal-move dots, promotion choice, and either side to move.
+2. Multi-move puzzles with automatic replies. Any checkmate is accepted on a mating move; elsewhere the listed solution applies.
+3. Staged hints, C.A.R.E. reminders that fade, retry, explanation.
+4. 1/3/7/14/30-day scheduler, daily queue, home and progress screens.
+
+**Done when:** all four `mate2` moves are accepted, hints and retries never count as unaided, and progress survives restart, damaged data and clock changes.
+
+### M3. Play against the computer
+1. Levels from beginner to strong. Stockfish's own Elo limit has a floor of about 1320, so lower levels choose among weaker candidate moves.
+2. Side choice, undo, resign, draw rules, resume after the app is closed.
+3. Save games for review.
+
+**Done when:** automated games finish legally at every level, stronger levels beat weaker ones over a test match, and a killed app resumes its game.
+
+### M4. Import and blunder review
+1. Import PGN by paste, file or Android share; handle several games per file, variations and malformed input.
+2. Analyse in the foreground with progress, cancel, resume and a battery-friendly limit.
+3. Classify by loss of *win chance*, not raw centipawns, so errors in already decided positions are not overstated.
+4. Review screen: replay, key mistakes, opponent's strongest reply, "try again".
+5. Turn mistakes into memory cards.
+
+**Done when:** a fixed set of annotated games gives the expected blunders, cancel and resume lose nothing, and bad PGN never crashes.
+
+### M5. Coaching
+1. Detectors: hanging piece, fork, pin, skewer, discovered attack, back-rank mate, missed mate, trapped piece, removed defender.
+2. English and Dutch templates giving consequence, reason and memorable rule.
+3. Per-pattern skill scores and a daily plan weighted to weak patterns.
+4. Achievements for learning, not just for streaks.
+
+**Done when:** each detector has positive and near-miss tests. Measure precision against Lichess theme tags and disable any detector below 90%.
+
+### M6. Quality and art
+1. Finish Dutch, TalkBack labels, large text, contrast, small screens and tablets.
+2. Icon and badges from the existing SVG direction; decorative renders scripted in Blender 5.3. Chessground's `cburnett` pieces are the default, subject to a licence check.
+3. Remove unused piece sets and engine flavours where the packages allow it.
+4. JSON backup and restore, licences screen, privacy text.
+
+**Done when:** accessibility and screenshot tests pass, every asset is in the register, and the arm64 download is under 40 MB.
+
+### M7. Release
+1. Signed app bundle built by a tagged CI run.
+2. Store listing in English and Dutch, screenshots captured from the real app, privacy policy, Data Safety and content-rating answers for you to submit.
+3. Internal test, then closed test, then production.
+
+**Done when:** the Play build installs offline, has no unexpected permissions, and its exact source is public.
+
+### Order
+
+M0 comes first. M1 and M3 can then proceed independently. M2 needs M1; M4 needs M2 and M3; M5 needs M4. M6 and M7 finish the work.
+
+## 5. What runs without you
+
+| Automated by me | Needs you |
+|---|---|
+| Code, tests, content pipeline, lessons | Approving each milestone's pull request |
+| Emulator tests and screenshots | Allowing test installs on your Pixel |
+| Dutch translation | A read-through for natural Dutch (about 30 minutes) |
+| Icon, badges and art candidates | Choosing the icon |
+| CI, signing configuration, release build | Creating and backing up the signing key and its passwords |
+| Listing text, policy text, form answers | Play account, identity checks, declarations, final submit |
+| Tester instructions and feedback triage | Recruiting testers |
+
+**Permissions to grant once:** committing and pushing milestone branches, and downloading the Lichess puzzle file (311 MB, database.lichess.org), a desktop Stockfish build (official GitHub release) and GitHub CLI.
+
+I will otherwise use the defaults above. I will stop only for spending, legal terms, public exposure, irreversible steps, or a change to the 1.0 scope.
+
+## 6. Time
+
+- **My work:** about 4–8 hours of running time across M0–M7. Most of it is builds, emulator runs and engine checks, so this is a rough estimate; a clean release build alone took 3.5 minutes. Fixes after your reviews are extra.
+- **Google Play:** if your personal developer account was created after 13 November 2023, Google requires at least 12 testers opted in for 14 consecutive days before production access. Its review then usually takes up to 7 days. **This is the longest item, so start the account and tester list during M0.**
+
+## 7. Main risks
+
+| Risk | Response |
+|---|---|
+| Stockfish unstable on some phones | Prove it first in M0; fallback package behind the same interface |
+| Explanations sound confident but are wrong | Tested detectors with a precision threshold; silence when unsure |
+| Analysis drains the battery | Fixed limits, foreground only, cancel and resume; measure on the Pixel |
+| GPL obligations missed | Make the repository public before the **first tester** gets a build, not at launch |
+| Asset licences | At least one bundled chessground piece set has its own restrictive licence; ship only reviewed sets |
+| Flutter's Material library is moving to `material_ui` | Settled in M0: the app uses `material_ui`, as do go_router and the current Flutter template |
+
+## 8. Sources
+
+- [Play testing requirement](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)
+- [Play target API levels](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en) and [16 KB pages](https://developer.android.com/guide/practices/page-sizes)
+- [Lichess database and licence](https://database.lichess.org/)
+- [dartchess](https://pub.dev/packages/dartchess), [chessground](https://pub.dev/packages/chessground), [multistockfish](https://pub.dev/packages/multistockfish)
