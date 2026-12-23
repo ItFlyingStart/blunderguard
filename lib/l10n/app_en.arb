@@ -12,7 +12,6 @@
   "careAttacks": "Attacks: find the pieces under attack.",
   "careReplies": "Replies: consider your opponent's best reply.",
   "careEvaluate": "Evaluate: compare the resulting position.",
-  "playEmpty": "Games against the computer will appear here.",
   "reviewEmpty": "Your imported and played games will appear here.",
   "progressEmpty": "No results yet. Finish your first exercise to see your progress.",
   "settingsTitle": "Settings",
@@ -194,6 +193,47 @@
   "@topicRule": {
     "placeholders": {
       "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "playIntro": "Play a full game. Afterwards you can review your mistakes.",
+  "yourColour": "Your colour",
+  "white": "White",
+  "black": "Black",
+  "random": "Random",
+  "opponentLevel": "Opponent: level {level} of 8",
+  "@opponentLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelHint": "{level, select, level1{Often leaves pieces unprotected} level2{Makes regular mistakes} level3{Makes a mistake now and then} level4{Rarely gives anything away} level5{Casual club player} level6{Solid club player} level7{Strong club player} other{Master strength}}",
+  "@levelHint": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "startGame": "Start game",
+  "yourMove": "Your move.",
+  "thinking": "The computer is thinking…",
+  "engineFailed": "The computer opponent stopped working.",
+  "undo": "Undo",
+  "resign": "Resign",
+  "resignConfirm": "Do you want to resign this game?",
+  "cancel": "Cancel",
+  "newGame": "New game",
+  "youWon": "You won!",
+  "youLost": "You lost.",
+  "draw": "Draw.",
+  "endReason": "{end, select, checkmate{By checkmate} stalemate{By stalemate} insufficientMaterial{Neither side can give mate} repetition{The same position occurred three times} fiftyMoves{Fifty moves without a capture or pawn move} other{By resignation}}",
+  "@endReason": {
+    "placeholders": {
+      "end": {
         "type": "String"
       }
     }

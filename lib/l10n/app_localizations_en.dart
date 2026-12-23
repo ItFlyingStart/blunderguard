@@ -46,9 +46,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careEvaluate => 'Evaluate: compare the resulting position.';
 
   @override
-  String get playEmpty => 'Games against the computer will appear here.';
-
-  @override
   String get reviewEmpty => 'Your imported and played games will appear here.';
 
   @override
@@ -360,6 +357,91 @@ class AppLocalizationsEn extends AppLocalizations {
       'minorPieceEndgame':
           'Place your minor piece where it stops pawns and helps your king.',
       'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playIntro =>
+      'Play a full game. Afterwards you can review your mistakes.';
+
+  @override
+  String get yourColour => 'Your colour';
+
+  @override
+  String get white => 'White';
+
+  @override
+  String get black => 'Black';
+
+  @override
+  String get random => 'Random';
+
+  @override
+  String opponentLevel(int level) {
+    return 'Opponent: level $level of 8';
+  }
+
+  @override
+  String levelHint(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'level1': 'Often leaves pieces unprotected',
+      'level2': 'Makes regular mistakes',
+      'level3': 'Makes a mistake now and then',
+      'level4': 'Rarely gives anything away',
+      'level5': 'Casual club player',
+      'level6': 'Solid club player',
+      'level7': 'Strong club player',
+      'other': 'Master strength',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startGame => 'Start game';
+
+  @override
+  String get yourMove => 'Your move.';
+
+  @override
+  String get thinking => 'The computer is thinking…';
+
+  @override
+  String get engineFailed => 'The computer opponent stopped working.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get resign => 'Resign';
+
+  @override
+  String get resignConfirm => 'Do you want to resign this game?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get newGame => 'New game';
+
+  @override
+  String get youWon => 'You won!';
+
+  @override
+  String get youLost => 'You lost.';
+
+  @override
+  String get draw => 'Draw.';
+
+  @override
+  String endReason(String end) {
+    String _temp0 = intl.Intl.selectLogic(end, {
+      'checkmate': 'By checkmate',
+      'stalemate': 'By stalemate',
+      'insufficientMaterial': 'Neither side can give mate',
+      'repetition': 'The same position occurred three times',
+      'fiftyMoves': 'Fifty moves without a capture or pawn move',
+      'other': 'By resignation',
     });
     return '$_temp0';
   }

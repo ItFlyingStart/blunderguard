@@ -47,9 +47,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get careEvaluate => 'Evaluate: vergelijk de stelling die ontstaat.';
 
   @override
-  String get playEmpty => 'Hier verschijnen je partijen tegen de computer.';
-
-  @override
   String get reviewEmpty =>
       'Hier verschijnen je geïmporteerde en gespeelde partijen.';
 
@@ -364,6 +361,91 @@ class AppLocalizationsNl extends AppLocalizations {
       'minorPieceEndgame':
           'Zet je lichte stuk waar het pionnen stopt en je koning helpt.',
       'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playIntro =>
+      'Speel een hele partij. Daarna kun je je fouten bekijken.';
+
+  @override
+  String get yourColour => 'Jouw kleur';
+
+  @override
+  String get white => 'Wit';
+
+  @override
+  String get black => 'Zwart';
+
+  @override
+  String get random => 'Willekeurig';
+
+  @override
+  String opponentLevel(int level) {
+    return 'Tegenstander: niveau $level van 8';
+  }
+
+  @override
+  String levelHint(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'level1': 'Laat vaak stukken ongedekt staan',
+      'level2': 'Maakt regelmatig fouten',
+      'level3': 'Maakt af en toe een fout',
+      'level4': 'Geeft zelden iets weg',
+      'level5': 'Recreatieve clubspeler',
+      'level6': 'Degelijke clubspeler',
+      'level7': 'Sterke clubspeler',
+      'other': 'Meesterniveau',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startGame => 'Partij starten';
+
+  @override
+  String get yourMove => 'Jij bent aan zet.';
+
+  @override
+  String get thinking => 'De computer denkt na…';
+
+  @override
+  String get engineFailed => 'De computertegenstander werkt niet meer.';
+
+  @override
+  String get undo => 'Terug';
+
+  @override
+  String get resign => 'Opgeven';
+
+  @override
+  String get resignConfirm => 'Wil je deze partij opgeven?';
+
+  @override
+  String get cancel => 'Annuleren';
+
+  @override
+  String get newGame => 'Nieuwe partij';
+
+  @override
+  String get youWon => 'Je hebt gewonnen!';
+
+  @override
+  String get youLost => 'Je hebt verloren.';
+
+  @override
+  String get draw => 'Remise.';
+
+  @override
+  String endReason(String end) {
+    String _temp0 = intl.Intl.selectLogic(end, {
+      'checkmate': 'Door schaakmat',
+      'stalemate': 'Door pat',
+      'insufficientMaterial': 'Geen van beide kan mat geven',
+      'repetition': 'Dezelfde stelling kwam drie keer voor',
+      'fiftyMoves': 'Vijftig zetten zonder slagzet of pionzet',
+      'other': 'Door opgave',
     });
     return '$_temp0';
   }

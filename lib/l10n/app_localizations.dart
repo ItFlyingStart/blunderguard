@@ -167,12 +167,6 @@ abstract class AppLocalizations {
   /// **'Evaluate: compare the resulting position.'**
   String get careEvaluate;
 
-  /// No description provided for @playEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Games against the computer will appear here.'**
-  String get playEmpty;
-
   /// No description provided for @reviewEmpty.
   ///
   /// In en, this message translates to:
@@ -544,6 +538,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{topic, select, hangingPiece{A piece without enough protection can simply be taken.} trappedPiece{Attack a piece that has no safe square to go to.} defensiveMove{When you are under attack, look for the one move that holds.} mateIn1{Look at every check before anything else.} mateIn2{Find the check that leaves only one reply, then finish.} backRankMate{A king shut in by its own pawns is weak on the last rank.} fork{One move attacks two targets, and only one can be saved.} pin{A pinned piece cannot move without exposing what is behind it.} skewer{Attack the valuable piece in front to win the one behind it.} discoveredAttack{Move one piece to open the line of another.} capturingDefender{Take the piece that protects your real target.} deflection{Force a defender away from its job.} attraction{Lure a piece to a square where it can be hit.} exposedKing{A king without cover cannot answer every check.} kingsideAttack{Bring more attackers to the king than there are defenders.} promotion{Clear the way and turn the pawn into a queen.} pawnEndgame{Count the moves and use your king.} rookEndgame{Keep your rook active.} queenEndgame{Use checks to improve your queen with every move.} minorPieceEndgame{Place your minor piece where it stops pawns and helps your king.} other{}}'**
   String topicRule(String topic);
+
+  /// No description provided for @playIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a full game. Afterwards you can review your mistakes.'**
+  String get playIntro;
+
+  /// No description provided for @yourColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Your colour'**
+  String get yourColour;
+
+  /// No description provided for @white.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get white;
+
+  /// No description provided for @black.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get black;
+
+  /// No description provided for @random.
+  ///
+  /// In en, this message translates to:
+  /// **'Random'**
+  String get random;
+
+  /// No description provided for @opponentLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Opponent: level {level} of 8'**
+  String opponentLevel(int level);
+
+  /// No description provided for @levelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, level1{Often leaves pieces unprotected} level2{Makes regular mistakes} level3{Makes a mistake now and then} level4{Rarely gives anything away} level5{Casual club player} level6{Solid club player} level7{Strong club player} other{Master strength}}'**
+  String levelHint(String level);
+
+  /// No description provided for @startGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Start game'**
+  String get startGame;
+
+  /// No description provided for @yourMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Your move.'**
+  String get yourMove;
+
+  /// No description provided for @thinking.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer is thinking…'**
+  String get thinking;
+
+  /// No description provided for @engineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer opponent stopped working.'**
+  String get engineFailed;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @resign.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign'**
+  String get resign;
+
+  /// No description provided for @resignConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to resign this game?'**
+  String get resignConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @newGame.
+  ///
+  /// In en, this message translates to:
+  /// **'New game'**
+  String get newGame;
+
+  /// No description provided for @youWon.
+  ///
+  /// In en, this message translates to:
+  /// **'You won!'**
+  String get youWon;
+
+  /// No description provided for @youLost.
+  ///
+  /// In en, this message translates to:
+  /// **'You lost.'**
+  String get youLost;
+
+  /// No description provided for @draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw.'**
+  String get draw;
+
+  /// No description provided for @endReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{end, select, checkmate{By checkmate} stalemate{By stalemate} insufficientMaterial{Neither side can give mate} repetition{The same position occurred three times} fiftyMoves{Fifty moves without a capture or pawn move} other{By resignation}}'**
+  String endReason(String end);
 }
 
 class _AppLocalizationsDelegate

@@ -78,7 +78,7 @@ class Settings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-enum SettingKey { language, trainingRating }
+enum SettingKey { language, trainingRating, currentGame }
 
 @DriftDatabase(tables: [Attempts, Reviews, Games, Mistakes, Skills, Settings])
 class AppDatabase extends _$AppDatabase {

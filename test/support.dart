@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:blunderguard/app/app.dart';
 import 'package:blunderguard/app/providers.dart';
 import 'package:blunderguard/data/catalogue.dart';
 import 'package:blunderguard/data/database.dart';
+import 'package:blunderguard/domain/lesson.dart' show legalMoves;
 import 'package:blunderguard/domain/puzzle.dart';
-import 'package:dartchess/dartchess.dart' show Side, Square;
+import 'package:blunderguard/engine/engine_service.dart';
+import 'package:blunderguard/engine/uci_transport.dart';
+import 'package:dartchess/dartchess.dart' hide File;
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -62,6 +67,10 @@ class TestApp {
   final List<Puzzle> puzzles;
   final db = AppDatabase(memoryDatabase());
   DateTime now = DateTime(2026, 5, 1, 12);
+  List<String> Function(Position position)? engineReply;
+
+  /// Replaces the scripted engine altogether.
+  EngineService? engine;
 
   Future<void> pump(
     WidgetTester tester, {
@@ -78,6 +87,12 @@ class TestApp {
           databaseProvider.overrideWithValue(db),
           catalogueProvider.overrideWith((ref) => catalogue),
           clockProvider.overrideWithValue(() => now),
+          engineProvider.overrideWith((ref) {
+            final service =
+                engine ?? ScriptedEngine.service(reply: engineReply);
+            ref.onDispose(service.dispose);
+            return service;
+          }),
           ...overrides,
         ],
         child: const BlunderGuardApp(),
@@ -116,3 +131,55 @@ Future<void> playMove(
 }
 
 Finder navigation(int index) => find.byType(NavigationDestination).at(index);
+
+/// Answers every search at once with [reply], or with the first legal move.
+class ScriptedEngine implements UciTransport {
+  ScriptedEngine({this.reply, this.silent = false});
+
+  /// Receives the position to search and returns full UCI output lines.
+  final List<String> Function(Position position)? reply;
+
+  /// Never answers a search until it is told to stop.
+  bool silent;
+  final sent = <String>[];
+  final _lines = StreamController<String>();
+  Position _position = Chess.initial;
+
+  static EngineService service({
+    List<String> Function(Position position)? reply,
+  }) => EngineService(() async => ScriptedEngine(reply: reply));
+
+  @override
+  Stream<String> get lines => _lines.stream;
+
+  @override
+  void send(String command) {
+    sent.add(command);
+    final words = command.split(' ');
+    switch (words.first) {
+      case 'position':
+        final moves = words.indexOf('moves');
+        _position = Chess.fromSetup(
+          Setup.parseFen(words.sublist(2, moves < 0 ? null : moves).join(' ')),
+        );
+        for (final uci in moves < 0 ? <String>[] : words.sublist(moves + 1)) {
+          _position = _position.play(Move.parse(uci)!);
+        }
+      case 'go' when !silent:
+        (reply ?? firstLegalMove)(_position).forEach(_lines.add);
+      case 'stop' when silent:
+        _lines.add('bestmove (none)');
+    }
+  }
+
+  static List<String> firstLegalMove(Position position) {
+    final move = legalMoves(position).firstOrNull?.uci;
+    return [
+      if (move != null) 'info depth 1 multipv 1 score cp 0 pv $move',
+      'bestmove ${move ?? '(none)'}',
+    ];
+  }
+
+  @override
+  Future<void> dispose() async => unawaited(_lines.close());
+}
