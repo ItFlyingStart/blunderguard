@@ -491,53 +491,6 @@
       "references": [],
       "type": "table",
       "data": {
-        "name": "skills",
-        "was_declared_in_moor": false,
-        "columns": [
-          {
-            "name": "tag",
-            "getter_name": "tag",
-            "moor_type": "string",
-            "nullable": false,
-            "customConstraints": null,
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": []
-          },
-          {
-            "name": "evidence_count",
-            "getter_name": "evidenceCount",
-            "moor_type": "int",
-            "nullable": false,
-            "customConstraints": null,
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": []
-          },
-          {
-            "name": "score",
-            "getter_name": "score",
-            "moor_type": "double",
-            "nullable": false,
-            "customConstraints": null,
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": []
-          }
-        ],
-        "is_virtual": false,
-        "without_rowid": false,
-        "constraints": [],
-        "explicit_pk": [
-          "tag"
-        ]
-      }
-    },
-    {
-      "id": 6,
-      "references": [],
-      "type": "table",
-      "data": {
         "name": "settings",
         "was_declared_in_moor": false,
         "columns": [
@@ -614,15 +567,6 @@
         {
           "dialect": "sqlite",
           "sql": "CREATE TABLE IF NOT EXISTS \"mistakes\" (\"id\" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, \"game_id\" INTEGER NOT NULL REFERENCES games (id) ON DELETE CASCADE, \"ply\" INTEGER NOT NULL, \"fen\" TEXT NOT NULL, \"played_move\" TEXT NOT NULL, \"best_move\" TEXT NOT NULL, \"acceptable\" TEXT NOT NULL DEFAULT '', \"win_chance_loss\" REAL NOT NULL, \"category\" TEXT NULL, UNIQUE (\"game_id\", \"ply\"));"
-        }
-      ]
-    },
-    {
-      "name": "skills",
-      "sql": [
-        {
-          "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"skills\" (\"tag\" TEXT NOT NULL, \"evidence_count\" INTEGER NOT NULL, \"score\" REAL NOT NULL, PRIMARY KEY (\"tag\"));"
         }
       ]
     },

@@ -617,4 +617,129 @@ class AppLocalizationsEn extends AppLocalizations {
   String youPlayedInstead(String move) {
     return 'In the game you played $move.';
   }
+
+  @override
+  String theRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'king': 'the king',
+      'queen': 'the queen',
+      'rook': 'the rook',
+      'bishop': 'the bishop',
+      'knight': 'the knight',
+      'other': 'the pawn',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String listAnd(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get whyBackRank =>
+      'The king is shut in by its own pieces, so a check on the back rank is mate.';
+
+  @override
+  String whyMate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It forces checkmate in $count moves.',
+      one: 'It is checkmate at once.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whyFork(String square, String actor, String targets) {
+    return 'From $square, $actor attacks $targets at the same time.';
+  }
+
+  @override
+  String whySkewer(String front, String back) {
+    return 'It attacks $front. When that piece moves away, $back behind it is lost.';
+  }
+
+  @override
+  String whyDiscovered(String actor, String target) {
+    return 'The move opens the line of $actor, which then wins $target.';
+  }
+
+  @override
+  String whyDefender(String actor, String target) {
+    return 'It takes $actor, the only defender of $target.';
+  }
+
+  @override
+  String whyTrapped(String target, String square) {
+    return 'There is no safe square left for $target on $square.';
+  }
+
+  @override
+  String whyPin(String target, String square) {
+    return 'On $square, $target shields the king and cannot get away.';
+  }
+
+  @override
+  String whyHanging(String target, String square) {
+    return 'Nothing protects $target on $square.';
+  }
+
+  @override
+  String missedChance(String topic) {
+    return 'You missed a chance: $topic.';
+  }
+
+  @override
+  String get missedMate => 'You missed a forced checkmate.';
+
+  @override
+  String whyReply(String move, String reason) {
+    return 'Why $move is strong: $reason';
+  }
+
+  @override
+  String extraAttention(String topic) {
+    return 'Extra attention today: $topic';
+  }
+
+  @override
+  String get patternsTitle => 'Patterns';
+
+  @override
+  String get patternsHelp =>
+      'Based on your recent answers and the mistakes in your own games.';
+
+  @override
+  String skillLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'weak': 'Needs practice',
+      'strong': 'Strong',
+      'other': 'Improving',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String achievement(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'firstLesson': 'Finish your first lesson',
+      'allLessons': 'Finish every lesson',
+      'tenMastered': 'Master 10 patterns',
+      'hundredMastered': 'Master 100 patterns',
+      'allTopics': 'Try every kind of puzzle',
+      'ownMistakesFixed': 'Correct 5 mistakes from your own games',
+      'comeback': 'Solve 10 puzzles that once beat you',
+      'weekStreak': 'Train 7 days in a row',
+      'other': 'Review 5 of your games',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get earned => 'Earned';
 }

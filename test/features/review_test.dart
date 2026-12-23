@@ -127,7 +127,10 @@ void main() {
     await tapText(tester, 'Find my mistakes');
     expect(find.text('3… Nf6 · Blunder'), findsOneWidget);
     expect(find.text('Winning chances fell from 50% to 0%.'), findsOneWidget);
-    expect(find.text('Strongest reply: Qxf7#'), findsOneWidget);
+    expect(
+      find.text('Why Qxf7# is strong: It is checkmate at once.'),
+      findsOneWidget,
+    );
     // The answer stays hidden, so trying again is worth it.
     expect(find.textContaining('Better:'), findsNothing);
     await tapText(tester, 'Try again');

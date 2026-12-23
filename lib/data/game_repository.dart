@@ -1,6 +1,7 @@
 import 'package:dartchess/dartchess.dart' show Side;
 import 'package:drift/drift.dart';
 
+import '../domain/coach.dart';
 import '../domain/game_review.dart';
 import '../domain/pgn_import.dart';
 import '../domain/puzzle.dart';
@@ -199,6 +200,21 @@ class GameRepository {
   static Side moverOf(Mistake mistake) =>
       mistake.fen.split(' ')[1] == 'w' ? Side.white : Side.black;
 
+  /// Every mistake the player made, with its analysed game.
+  Future<List<(Mistake, Game)>> ownMistakes() async {
+    final rows = await _db.select(_db.mistakes).join([
+      innerJoin(_db.games, _db.games.id.equalsExp(_db.mistakes.gameId)),
+    ]).get();
+    return [
+      for (final row in rows)
+        if ((row.readTable(_db.mistakes), row.readTable(_db.games))
+            case (final mistake, final game)
+            when game.analysedAt != null &&
+                moverOf(mistake).name == game.playerSide)
+          (mistake, game),
+    ];
+  }
+
   /// The card's position as a puzzle, or null if it is gone or unusable.
   Future<Puzzle?> mistakePuzzle(int id) async {
     final row = await (_db.select(_db.mistakes).join([
@@ -211,7 +227,10 @@ class GameRepository {
       final game = ParsedGame.fromPgn(row.readTable(_db.games).pgn);
       return Puzzle(
         id: '$id',
-        topic: PuzzleTopic.values.asNameMap()[mistake.category],
+        // What the opponent could do says nothing about the move to find.
+        topic: MistakeReason.isMissed(mistake.category)
+            ? MistakeReason.topicOf(mistake.category)
+            : null,
         setupFen: game.positions[mistake.ply - 1].fen,
         moves: [game.moves[mistake.ply - 1].uci, mistake.bestMove],
         rating: 0,

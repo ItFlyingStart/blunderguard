@@ -15,6 +15,12 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final streak = ref.watch(summaryProvider).value?.dayStreak ?? 0;
+    // The weakest pattern, if there is enough evidence that it needs work.
+    final weak =
+        (ref.watch(skillsProvider).value ?? const {}).entries
+            .where((e) => e.value.isWeak)
+            .toList()
+          ..sort((a, b) => a.value.score.compareTo(b.value.score));
     return AsyncView(
       value: ref.watch(dailyPlanProvider),
       onRetry: () => ref
@@ -50,6 +56,10 @@ class HomeScreen extends ConsumerWidget {
               else ...[
                 Text(l10n.dailyReviews(plan.reviews)),
                 Text(l10n.dailyNew(plan.puzzles.length - plan.reviews)),
+                if (weak.isNotEmpty)
+                  Text(
+                    l10n.extraAttention(l10n.topicName(weak.first.key.name)),
+                  ),
               ],
               Text(l10n.dayStreak(streak)),
               FilledButton.icon(

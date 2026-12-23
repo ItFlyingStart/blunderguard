@@ -57,6 +57,14 @@ class Catalogue extends _$Catalogue {
     return (await query.get()).map(_toPuzzle).toList();
   }
 
+  Future<Map<String, PuzzleTopic>> topicsById() async {
+    final query = selectOnly(puzzles)..addColumns([puzzles.id, puzzles.topic]);
+    return {
+      for (final row in await query.get())
+        row.read(puzzles.id)!: row.readWithConverter(puzzles.topic)!,
+    };
+  }
+
   Future<Map<PuzzleTopic, int>> countByTopic() async {
     final count = countAll();
     final query = selectOnly(puzzles)

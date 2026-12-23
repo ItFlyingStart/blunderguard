@@ -898,6 +898,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In the game you played {move}.'**
   String youPlayedInstead(String move);
+
+  /// No description provided for @theRole.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, king{the king} queen{the queen} rook{the rook} bishop{the bishop} knight{the knight} other{the pawn}}'**
+  String theRole(String role);
+
+  /// No description provided for @listAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String listAnd(String first, String second);
+
+  /// No description provided for @whyBackRank.
+  ///
+  /// In en, this message translates to:
+  /// **'The king is shut in by its own pieces, so a check on the back rank is mate.'**
+  String get whyBackRank;
+
+  /// No description provided for @whyMate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{It is checkmate at once.} other{It forces checkmate in {count} moves.}}'**
+  String whyMate(int count);
+
+  /// No description provided for @whyFork.
+  ///
+  /// In en, this message translates to:
+  /// **'From {square}, {actor} attacks {targets} at the same time.'**
+  String whyFork(String square, String actor, String targets);
+
+  /// No description provided for @whySkewer.
+  ///
+  /// In en, this message translates to:
+  /// **'It attacks {front}. When that piece moves away, {back} behind it is lost.'**
+  String whySkewer(String front, String back);
+
+  /// No description provided for @whyDiscovered.
+  ///
+  /// In en, this message translates to:
+  /// **'The move opens the line of {actor}, which then wins {target}.'**
+  String whyDiscovered(String actor, String target);
+
+  /// No description provided for @whyDefender.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes {actor}, the only defender of {target}.'**
+  String whyDefender(String actor, String target);
+
+  /// No description provided for @whyTrapped.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no safe square left for {target} on {square}.'**
+  String whyTrapped(String target, String square);
+
+  /// No description provided for @whyPin.
+  ///
+  /// In en, this message translates to:
+  /// **'On {square}, {target} shields the king and cannot get away.'**
+  String whyPin(String target, String square);
+
+  /// No description provided for @whyHanging.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing protects {target} on {square}.'**
+  String whyHanging(String target, String square);
+
+  /// No description provided for @missedChance.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed a chance: {topic}.'**
+  String missedChance(String topic);
+
+  /// No description provided for @missedMate.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed a forced checkmate.'**
+  String get missedMate;
+
+  /// No description provided for @whyReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Why {move} is strong: {reason}'**
+  String whyReply(String move, String reason);
+
+  /// No description provided for @extraAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra attention today: {topic}'**
+  String extraAttention(String topic);
+
+  /// No description provided for @patternsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get patternsTitle;
+
+  /// No description provided for @patternsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your recent answers and the mistakes in your own games.'**
+  String get patternsHelp;
+
+  /// No description provided for @skillLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, weak{Needs practice} strong{Strong} other{Improving}}'**
+  String skillLevel(String level);
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievement.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal, select, firstLesson{Finish your first lesson} allLessons{Finish every lesson} tenMastered{Master 10 patterns} hundredMastered{Master 100 patterns} allTopics{Try every kind of puzzle} ownMistakesFixed{Correct 5 mistakes from your own games} comeback{Solve 10 puzzles that once beat you} weekStreak{Train 7 days in a row} other{Review 5 of your games}}'**
+  String achievement(String goal);
+
+  /// No description provided for @earned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get earned;
 }
 
 class _AppLocalizationsDelegate

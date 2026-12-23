@@ -8,8 +8,10 @@ import '../data/database.dart';
 import '../data/game_repository.dart';
 import '../data/open_database.dart';
 import '../data/progress_repository.dart';
+import '../domain/achievement.dart';
 import '../domain/lesson.dart';
 import '../domain/puzzle.dart';
+import '../domain/skill.dart';
 import '../engine/engine_service.dart';
 import '../engine/stockfish_transport.dart';
 
@@ -96,6 +98,18 @@ final _progressChangesProvider = StreamProvider<int>((ref) {
 final summaryProvider = FutureProvider<ProgressSummary>((ref) {
   ref.watch(_progressChangesProvider);
   return ref.watch(progressProvider).summary();
+});
+
+final skillsProvider = FutureProvider<Map<PuzzleTopic, Skill>>((ref) async {
+  ref.watch(_progressChangesProvider);
+  final progress = ref.watch(progressProvider);
+  return progress.skills(await ref.watch(catalogueProvider.future));
+});
+
+final achievementsProvider = FutureProvider<List<Achievement>>((ref) async {
+  ref.watch(_progressChangesProvider);
+  final progress = ref.watch(progressProvider);
+  return progress.achievements(await ref.watch(catalogueProvider.future));
 });
 
 typedef DailyPlan = ({List<Puzzle> puzzles, int reviews});

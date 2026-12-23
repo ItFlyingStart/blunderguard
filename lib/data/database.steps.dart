@@ -14,7 +14,6 @@ final class Schema2 extends i0.VersionedSchema {
     games,
     evaluations,
     mistakes,
-    skills,
     settings,
   ];
   late final Shape0 attempts = Shape0(
@@ -98,24 +97,13 @@ final class Schema2 extends i0.VersionedSchema {
     ),
     alias: null,
   );
-  late final Shape5 skills = Shape5(
-    source: i0.VersionedTable(
-      entityName: 'skills',
-      withoutRowId: false,
-      isStrict: false,
-      tableConstraints: ['PRIMARY KEY (tag)'],
-      columns: [_column_28, _column_29, _column_30],
-      attachedDatabase: database,
-    ),
-    alias: null,
-  );
-  late final Shape6 settings = Shape6(
+  late final Shape5 settings = Shape5(
     source: i0.VersionedTable(
       entityName: 'settings',
       withoutRowId: false,
       isStrict: false,
       tableConstraints: ['PRIMARY KEY ("key")'],
-      columns: [_column_31, _column_32],
+      columns: [_column_28, _column_29],
       attachedDatabase: database,
     ),
     alias: null,
@@ -442,48 +430,13 @@ i1.GeneratedColumn<String> _column_27(String aliasedName) =>
 
 class Shape5 extends i0.VersionedTable {
   Shape5({required super.source, required super.alias}) : super.aliased();
-  i1.GeneratedColumn<String> get tag =>
-      columnsByName['tag']! as i1.GeneratedColumn<String>;
-  i1.GeneratedColumn<int> get evidenceCount =>
-      columnsByName['evidence_count']! as i1.GeneratedColumn<int>;
-  i1.GeneratedColumn<double> get score =>
-      columnsByName['score']! as i1.GeneratedColumn<double>;
-}
-
-i1.GeneratedColumn<String> _column_28(String aliasedName) =>
-    i1.GeneratedColumn<String>(
-      'tag',
-      aliasedName,
-      false,
-      type: i1.DriftSqlType.string,
-      $customConstraints: 'NOT NULL',
-    );
-i1.GeneratedColumn<int> _column_29(String aliasedName) =>
-    i1.GeneratedColumn<int>(
-      'evidence_count',
-      aliasedName,
-      false,
-      type: i1.DriftSqlType.int,
-      $customConstraints: 'NOT NULL',
-    );
-i1.GeneratedColumn<double> _column_30(String aliasedName) =>
-    i1.GeneratedColumn<double>(
-      'score',
-      aliasedName,
-      false,
-      type: i1.DriftSqlType.double,
-      $customConstraints: 'NOT NULL',
-    );
-
-class Shape6 extends i0.VersionedTable {
-  Shape6({required super.source, required super.alias}) : super.aliased();
   i1.GeneratedColumn<String> get key =>
       columnsByName['key']! as i1.GeneratedColumn<String>;
   i1.GeneratedColumn<String> get value =>
       columnsByName['value']! as i1.GeneratedColumn<String>;
 }
 
-i1.GeneratedColumn<String> _column_31(String aliasedName) =>
+i1.GeneratedColumn<String> _column_28(String aliasedName) =>
     i1.GeneratedColumn<String>(
       'key',
       aliasedName,
@@ -491,7 +444,7 @@ i1.GeneratedColumn<String> _column_31(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NOT NULL',
     );
-i1.GeneratedColumn<String> _column_32(String aliasedName) =>
+i1.GeneratedColumn<String> _column_29(String aliasedName) =>
     i1.GeneratedColumn<String>(
       'value',
       aliasedName,

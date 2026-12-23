@@ -79,22 +79,13 @@ class Mistakes extends Table {
   /// Loss of winning chances, from 0 to 1.
   RealColumn get winChanceLoss => real()();
 
-  /// Null when no pattern detector could name a reason.
+  /// See `MistakeReason.category`. Null when no reason could be proved.
   TextColumn get category => text().nullable()();
 
   @override
   List<Set<Column>> get uniqueKeys => [
     {gameId, ply},
   ];
-}
-
-class Skills extends Table {
-  TextColumn get tag => text()();
-  IntColumn get evidenceCount => integer()();
-  RealColumn get score => real()();
-
-  @override
-  Set<Column> get primaryKey => {tag};
 }
 
 class Settings extends Table {
@@ -108,7 +99,7 @@ class Settings extends Table {
 enum SettingKey { language, trainingRating, currentGame, playerName }
 
 @DriftDatabase(
-  tables: [Attempts, Reviews, Games, Evaluations, Mistakes, Skills, Settings],
+  tables: [Attempts, Reviews, Games, Evaluations, Mistakes, Settings],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
@@ -126,6 +117,8 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(schema.games, schema.games.analysedAt);
         await m.createTable(schema.evaluations);
         await m.addColumn(schema.mistakes, schema.mistakes.acceptable);
+        // Skill scores are worked out from the attempts instead.
+        await m.deleteTable('skills');
       },
     ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),

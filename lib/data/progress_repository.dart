@@ -1,7 +1,10 @@
 import 'package:drift/drift.dart';
 
+import '../domain/achievement.dart';
+import '../domain/coach.dart';
 import '../domain/puzzle.dart';
 import '../domain/scheduler.dart';
+import '../domain/skill.dart';
 import '../domain/training_rating.dart';
 import 'catalogue.dart';
 import 'database.dart';
@@ -162,11 +165,130 @@ class ProgressRepository {
     }
     final room = dailyGoal - await doneToday() - result.length;
     if (room > 0) {
+      result.addAll(await _weightedPuzzles(catalogue, room));
+    }
+    return result;
+  }
+
+  /// How well each pattern is recognised, from spaced attempts and from the
+  /// player's own games.
+  Future<Map<PuzzleTopic, Skill>> skills(Catalogue catalogue) async {
+    final topics = await catalogue.topicsById();
+    final results = <(DateTime, PuzzleTopic, bool)>[];
+    final attempts = await (_db.select(
+      _db.attempts,
+    )..where((a) => a.scheduled.equals(true))).get();
+    for (final attempt in attempts) {
+      if (!attempt.cardId.startsWith(_puzzlePrefix)) continue;
+      final topic = topics[attempt.cardId.substring(_puzzlePrefix.length)];
+      if (topic == null) continue;
+      final unaided = attempt.correctFirstTry && attempt.hintsUsed == 0;
+      results.add((attempt.attemptedAt, topic, unaided));
+    }
+    for (final (mistake, game) in await _games.ownMistakes()) {
+      final topic = MistakeReason.topicOf(mistake.category);
+      if (topic != null) results.add((game.analysedAt!, topic, false));
+    }
+    results.sort((a, b) => a.$1.compareTo(b.$1));
+    return {
+      for (final topic in PuzzleTopic.values)
+        topic: Skill.from([
+          for (final (_, t, result) in results)
+            if (t == topic) result,
+        ]),
+    };
+  }
+
+  /// New puzzles with extra ones for weak patterns.
+  Future<List<Puzzle>> _weightedPuzzles(Catalogue catalogue, int count) async {
+    final skills = await this.skills(catalogue);
+    final result = <Puzzle>[];
+    final amounts = <PuzzleTopic, int>{};
+    for (final topic in planTopics(skills, count)) {
+      amounts.update(topic, (n) => n + 1, ifAbsent: () => 1);
+    }
+    for (final MapEntry(key: topic, value: amount) in amounts.entries) {
       result.addAll(
-        await newPuzzles(catalogue, topics: PuzzleTopic.values, count: room),
+        await newPuzzles(catalogue, topics: [topic], count: amount),
+      );
+    }
+    if (result.length < count) {
+      // Some topics have run out of unseen puzzles.
+      final chosen = {for (final puzzle in result) puzzle.id};
+      final others = await newPuzzles(
+        catalogue,
+        topics: PuzzleTopic.values,
+        count: count + result.length,
+      );
+      result.addAll(
+        others.where((p) => !chosen.contains(p.id)).take(count - result.length),
       );
     }
     return result;
+  }
+
+  Future<List<Achievement>> achievements(Catalogue catalogue) async {
+    final attempts = await (_db.select(
+      _db.attempts,
+    )..orderBy([(a) => OrderingTerm(expression: a.id)])).get();
+    final reviews = await _db.select(_db.reviews).get();
+    final topics = await catalogue.topicsById();
+    final lessons = <String>{};
+    final triedTopics = <PuzzleTopic>{};
+    final failed = <String>{};
+    final recovered = <String>{};
+    final days = <DateTime>{};
+    for (final attempt in attempts) {
+      final Attempt(:cardId, :attemptedAt) = attempt;
+      if (cardId.startsWith(_lessonPrefix)) {
+        lessons.add(cardId);
+        continue;
+      }
+      days.add(DateTime(attemptedAt.year, attemptedAt.month, attemptedAt.day));
+      if (cardId.startsWith(_puzzlePrefix)) {
+        final topic = topics[cardId.substring(_puzzlePrefix.length)];
+        if (topic != null) triedTopics.add(topic);
+      }
+      if (!attempt.correctFirstTry || attempt.hintsUsed > 0) {
+        failed.add(cardId);
+      } else if (attempt.scheduled && failed.contains(cardId)) {
+        recovered.add(cardId);
+      }
+    }
+    final mastered = reviews.where((r) => r.streak >= masteredStreak).length;
+    final reviewed = await (_db.select(
+      _db.games,
+    )..where((g) => g.analysedAt.isNotNull())).get();
+    return [
+      for (final goal in AchievementGoal.values)
+        Achievement(goal, switch (goal) {
+          AchievementGoal.firstLesson ||
+          AchievementGoal.allLessons => lessons.length,
+          AchievementGoal.tenMastered ||
+          AchievementGoal.hundredMastered => mastered,
+          AchievementGoal.allTopics => triedTopics.length,
+          AchievementGoal.ownMistakesFixed =>
+            reviews
+                .where((r) => r.cardId.startsWith(_mistakePrefix))
+                .where((r) => r.streak > 0)
+                .length,
+          AchievementGoal.comeback => recovered.length,
+          AchievementGoal.weekStreak => _longestStreak(days),
+          AchievementGoal.gamesReviewed => reviewed.length,
+        }),
+    ];
+  }
+
+  static int _longestStreak(Set<DateTime> days) {
+    var longest = 0;
+    for (final day in days) {
+      var length = 1;
+      while (days.contains(DateTime(day.year, day.month, day.day - length))) {
+        length++;
+      }
+      if (length > longest) longest = length;
+    }
+    return longest;
   }
 
   /// Unseen puzzles close to the training rating, spread over [topics] with
@@ -229,9 +351,14 @@ class ProgressRepository {
         },
       );
 
-  /// Emits whenever something is practised.
+  /// Emits whenever something that [skills] or [achievements] use changes.
   Stream<void> watchChanges() => _db.tableUpdates(
-    TableUpdateQuery.onAllTables([_db.attempts, _db.reviews]),
+    TableUpdateQuery.onAllTables([
+      _db.attempts,
+      _db.reviews,
+      _db.mistakes,
+      _db.games,
+    ]),
   );
 
   Future<ProgressSummary> summary() async {

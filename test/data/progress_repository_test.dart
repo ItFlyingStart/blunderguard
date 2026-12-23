@@ -1,6 +1,7 @@
 import 'package:blunderguard/data/catalogue.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/data/progress_repository.dart';
+import 'package:blunderguard/domain/achievement.dart';
 import 'package:blunderguard/domain/puzzle.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -119,5 +120,49 @@ void main() {
     expect(await progress.watchCompletedLessons().first, {'fork'});
     expect((await progress.summary()).attempts, 0);
     expect(await progress.doneToday(), 0);
+  });
+
+  test('weak patterns get more puzzles', () async {
+    for (var i = 0; i < 4; i++) {
+      await solve(numbered(i, PuzzleTopic.pin), clean: false);
+      await solve(numbered(i, PuzzleTopic.fork));
+    }
+    final skills = await progress.skills(catalogue);
+    expect(skills[PuzzleTopic.pin]!.isWeak, isTrue);
+    expect(skills[PuzzleTopic.fork]!.isStrong, isTrue);
+    expect(skills[PuzzleTopic.skewer]!.evidence, 0);
+    // Far enough ahead that today's goal is open again.
+    now = now.add(const Duration(days: 1));
+    final due = (await progress.dueCards()).length;
+    final fresh = (await progress.dailyPuzzles(catalogue)).skip(due);
+    final pins = fresh.where((p) => p.topic == PuzzleTopic.pin).length;
+    expect(fresh, hasLength(dailyGoal - due));
+    expect(pins, greaterThanOrEqualTo(fresh.length - pins));
+  });
+
+  test('achievements follow from what was learned', () async {
+    Future<int> value(AchievementGoal goal) async =>
+        (await progress.achievements(catalogue))
+            .singleWhere((a) => a.goal == goal)
+            .value;
+
+    await progress.completeLesson('one');
+    await progress.completeLesson('one');
+    expect(await value(AchievementGoal.firstLesson), 1);
+
+    final puzzle = numbered(0, PuzzleTopic.fork);
+    await solve(puzzle, clean: false);
+    // Straight away is practice, not recall.
+    await solve(puzzle);
+    expect(await value(AchievementGoal.comeback), 0);
+    now = now.add(const Duration(days: 1));
+    await solve(puzzle);
+    expect(await value(AchievementGoal.comeback), 1);
+    expect(await value(AchievementGoal.weekStreak), 2);
+    expect(await value(AchievementGoal.allTopics), 1);
+    // A streak that has ended still counts.
+    now = now.add(const Duration(days: 9));
+    await solve(puzzle);
+    expect(await value(AchievementGoal.weekStreak), 2);
   });
 }

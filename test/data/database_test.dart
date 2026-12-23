@@ -1,5 +1,4 @@
 import 'package:blunderguard/data/database.dart';
-import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -52,19 +51,11 @@ void main() {
   test('a failed transaction leaves nothing behind', () async {
     await expectLater(
       db.transaction(() async {
-        await db
-            .into(db.skills)
-            .insert(
-              const SkillsCompanion(
-                tag: Value('fork'),
-                evidenceCount: Value(1),
-                score: Value(0.5),
-              ),
-            );
+        await db.setSetting(SettingKey.language, 'nl');
         throw StateError('stop');
       }),
       throwsStateError,
     );
-    expect(await db.select(db.skills).get(), isEmpty);
+    expect(await db.readSetting(SettingKey.language), isNull);
   });
 }

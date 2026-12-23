@@ -131,10 +131,10 @@ void main() {
       final best = [
         for (final level in OpponentLevel.values) sample(level)['a2a3']!,
       ];
-      for (var i = 1; i < 4; i++) {
+      for (var i = 1; i < 5; i++) {
         expect(best[i], greaterThan(best[i - 1]));
       }
-      expect(best.skip(4), everyElement(2000));
+      expect(best.skip(5), everyElement(2000));
       final weakest = sample(OpponentLevel.level1);
       expect(weakest['c2c3'], inInclusiveRange(1, weakest['b2b3']!));
     });

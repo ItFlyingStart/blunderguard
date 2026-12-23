@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io' as io;
 
+import 'package:blunderguard/domain/achievement.dart';
 import 'package:blunderguard/domain/lesson.dart';
+import 'package:blunderguard/domain/puzzle.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -12,6 +14,11 @@ void main() {
   final tablebase = jsonDecode(
     io.File('tool/content/tablebase.json').readAsStringSync(),
   ) as Map<String, dynamic>;
+
+  test('the achievements know how much there is to learn', () {
+    expect(AchievementGoal.allLessons.target, lessons.length);
+    expect(AchievementGoal.allTopics.target, PuzzleTopic.values.length);
+  });
 
   test('covers every section with unique lessons', () {
     expect(lessons.map((l) => l.section).toSet(), LessonSection.values.toSet());

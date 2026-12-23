@@ -622,4 +622,129 @@ class AppLocalizationsNl extends AppLocalizations {
   String youPlayedInstead(String move) {
     return 'In de partij speelde je $move.';
   }
+
+  @override
+  String theRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'king': 'de koning',
+      'queen': 'de dame',
+      'rook': 'de toren',
+      'bishop': 'de loper',
+      'knight': 'het paard',
+      'other': 'de pion',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String listAnd(String first, String second) {
+    return '$first en $second';
+  }
+
+  @override
+  String get whyBackRank =>
+      'De koning zit opgesloten achter zijn eigen stukken, dus een schaak op de achterste rij is mat.';
+
+  @override
+  String whyMate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Het dwingt schaakmat in $count zetten af.',
+      one: 'Het is meteen schaakmat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whyFork(String square, String actor, String targets) {
+    return 'Vanaf $square valt $actor tegelijk $targets aan.';
+  }
+
+  @override
+  String whySkewer(String front, String back) {
+    return 'Het valt $front aan. Als dat stuk weggaat, gaat $back erachter verloren.';
+  }
+
+  @override
+  String whyDiscovered(String actor, String target) {
+    return 'De zet opent de lijn van $actor, die daarna $target wint.';
+  }
+
+  @override
+  String whyDefender(String actor, String target) {
+    return 'Het slaat $actor, de enige verdediger van $target.';
+  }
+
+  @override
+  String whyTrapped(String target, String square) {
+    return 'Er is geen veilig veld meer voor $target op $square.';
+  }
+
+  @override
+  String whyPin(String target, String square) {
+    return 'Op $square staat $target voor de koning en kan niet weg.';
+  }
+
+  @override
+  String whyHanging(String target, String square) {
+    return 'Niets beschermt $target op $square.';
+  }
+
+  @override
+  String missedChance(String topic) {
+    return 'Je miste een kans: $topic.';
+  }
+
+  @override
+  String get missedMate => 'Je miste een geforceerd schaakmat.';
+
+  @override
+  String whyReply(String move, String reason) {
+    return 'Waarom $move sterk is: $reason';
+  }
+
+  @override
+  String extraAttention(String topic) {
+    return 'Vandaag extra aandacht: $topic';
+  }
+
+  @override
+  String get patternsTitle => 'Patronen';
+
+  @override
+  String get patternsHelp =>
+      'Gebaseerd op je recente antwoorden en de fouten in je eigen partijen.';
+
+  @override
+  String skillLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'weak': 'Extra oefenen',
+      'strong': 'Sterk',
+      'other': 'In ontwikkeling',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get achievementsTitle => 'Prestaties';
+
+  @override
+  String achievement(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'firstLesson': 'Rond je eerste les af',
+      'allLessons': 'Rond alle lessen af',
+      'tenMastered': 'Beheers 10 patronen',
+      'hundredMastered': 'Beheers 100 patronen',
+      'allTopics': 'Probeer elk soort puzzel',
+      'ownMistakesFixed': 'Verbeter 5 fouten uit je eigen partijen',
+      'comeback': 'Los 10 puzzels op die je eerder versloegen',
+      'weekStreak': 'Train 7 dagen op rij',
+      'other': 'Bekijk 5 van je partijen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get earned => 'Behaald';
 }

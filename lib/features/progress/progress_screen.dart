@@ -39,11 +39,99 @@ class ProgressScreen extends ConsumerWidget {
                 title: Text(l10n.dayStreak(summary.dayStreak)),
               ),
             ),
+            const _Patterns(),
+            const _Achievements(),
           ],
         );
       },
     );
   }
+}
+
+/// Every pattern with enough evidence, weakest first.
+class _Patterns extends ConsumerWidget {
+  const _Patterns();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final known =
+        (ref.watch(skillsProvider).value ?? const {}).entries
+            .where((e) => e.value.evidence >= 3)
+            .toList()
+          ..sort((a, b) => a.value.score.compareTo(b.value.score));
+    if (known.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.all(4),
+      child: CoachCard(
+        title: l10n.patternsTitle,
+        children: [
+          Text(l10n.patternsHelp),
+          for (final MapEntry(key: topic, value: skill) in known)
+            _Bar(
+              label: l10n.topicName(topic.name),
+              detail: l10n.skillLevel(
+                skill.isWeak
+                    ? 'weak'
+                    : skill.isStrong
+                    ? 'strong'
+                    : 'growing',
+              ),
+              value: skill.score,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Achievements extends ConsumerWidget {
+  const _Achievements();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final achievements = ref.watch(achievementsProvider).value ?? const [];
+    return Padding(
+      padding: const EdgeInsets.all(4),
+      child: CoachCard(
+        title: l10n.achievementsTitle,
+        children: [
+          for (final achievement in achievements)
+            _Bar(
+              label: l10n.achievement(achievement.goal.name),
+              detail: achievement.earned
+                  ? l10n.earned
+                  : l10n.ofTotal(achievement.value, achievement.goal.target),
+              value: achievement.value / achievement.goal.target,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Bar extends StatelessWidget {
+  const _Bar({required this.label, required this.detail, required this.value});
+
+  final String label;
+  final String detail;
+  final double value;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 4,
+      children: [
+        Text(label),
+        ExcludeSemantics(
+          child: LinearProgressIndicator(value: value.clamp(0, 1)),
+        ),
+        Text(detail, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    ),
+  );
 }
 
 class _Stat extends StatelessWidget {

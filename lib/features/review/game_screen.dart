@@ -13,12 +13,14 @@ import '../../app/router.dart';
 import '../../app/theme.dart';
 import '../../data/database.dart';
 import '../../data/game_repository.dart';
+import '../../domain/coach.dart';
 import '../../domain/game_review.dart';
 import '../../domain/pgn_import.dart';
 import '../../engine/search.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/position_board.dart';
 import 'analysis_controller.dart';
+import 'tactic_text.dart';
 
 /// Reloaded when the analysis of the game finishes.
 final _evaluationsProvider = FutureProvider.autoDispose
@@ -291,6 +293,17 @@ class _GameReviewState extends ConsumerState<_GameReview> {
 
     final after = evaluations[ply + 1];
     final reply = san(ply + 1, after?.moves.firstOrNull);
+    final before = evaluations[ply];
+    final reason = before == null || after == null
+        ? null
+        : explainMistake(
+            positions: _parsed.positions,
+            moves: _parsed.moves,
+            ply: ply,
+            before: before,
+            after: after,
+          );
+    final shown = _shown?.id == mistake.id;
     final severity = Severity.of(mistake.winChanceLoss) ?? Severity.inaccuracy;
     return CoachCard(
       title: '${_parsed.moveLabel(ply)} · ${l10n.severity(severity.name)}',
@@ -302,8 +315,23 @@ class _GameReviewState extends ConsumerState<_GameReview> {
               _percent(chance(ply + 1, after)),
             ),
           ),
-        if (reply != null) Text(l10n.strongestReply(reply)),
-        if (_shown?.id == mistake.id)
+        ...switch (reason) {
+          MistakeReason(kind: MistakeKind.allowed, :final tactic)
+              when reply != null =>
+            [Text(l10n.whyReply(reply, l10n.explain(tactic)))],
+          MistakeReason(kind: MistakeKind.missed, :final tactic) => [
+            // Details would give the answer away before trying again.
+            Text(switch (tactic.topic) {
+              final topic? => l10n.missedChance(l10n.topicName(topic.name)),
+              null => l10n.missedMate,
+            }),
+            if (shown) Text(l10n.explain(tactic)),
+          ],
+          _ => [if (reply != null) Text(l10n.strongestReply(reply))],
+        },
+        if (reason?.tactic.topic case final topic?)
+          Text(l10n.topicRule(topic.name)),
+        if (shown)
           Text(l10n.betterMove(san(ply, mistake.bestMove) ?? mistake.bestMove)),
         Wrap(
           spacing: 8,

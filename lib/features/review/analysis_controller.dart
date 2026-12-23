@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart' show AppLifecycleListener;
 import '../../app/providers.dart';
 import '../../data/database.dart';
 import '../../data/game_repository.dart';
+import '../../domain/coach.dart';
 import '../../domain/game_review.dart';
 import '../../domain/pgn_import.dart';
 import '../../engine/engine_service.dart';
@@ -144,7 +145,9 @@ class AnalysisController extends Notifier<AnalysisState?> {
     }
 
     final found = <FoundMistake>[];
-    for (var ply = 0; ply < parsed.moves.length; ply++) {
+    // Backwards, so that the position after a move has already had its closer
+    // look when the move itself is judged.
+    for (var ply = parsed.moves.length - 1; ply >= 0; ply--) {
       final played = parsed.moves[ply].uci;
       final after = evaluations[ply + 1]!;
       final before = evaluations[ply]!;
@@ -159,13 +162,22 @@ class AnalysisController extends Notifier<AnalysisState?> {
       );
       final good = acceptableMoves(lines);
       final loss = lossOf(played: played, before: lines.first, after: after);
+      evaluations[ply] = lines.first;
+      await _repository.saveEvaluation(game.id, ply, lines.first);
+      _check(run);
       if (good.contains(played) || Severity.of(loss) == null) continue;
       found.add((
         ply: ply,
         loss: loss,
         bestMove: lines.first.moves.first,
         acceptable: good,
-        category: null,
+        category: explainMistake(
+          positions: parsed.positions,
+          moves: parsed.moves,
+          ply: ply,
+          before: lines.first,
+          after: after,
+        )?.category,
       ));
     }
     await _repository.finishAnalysis(game, parsed, found);

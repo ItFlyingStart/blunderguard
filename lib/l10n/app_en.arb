@@ -360,5 +360,161 @@
         "type": "String"
       }
     }
-  }
+  },
+  "theRole": "{role, select, king{the king} queen{the queen} rook{the rook} bishop{the bishop} knight{the knight} other{the pawn}}",
+  "@theRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "listAnd": "{first} and {second}",
+  "@listAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "whyBackRank": "The king is shut in by its own pieces, so a check on the back rank is mate.",
+  "whyMate": "{count, plural, =1{It is checkmate at once.} other{It forces checkmate in {count} moves.}}",
+  "@whyMate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whyFork": "From {square}, {actor} attacks {targets} at the same time.",
+  "@whyFork": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      },
+      "actor": {
+        "type": "String"
+      },
+      "targets": {
+        "type": "String"
+      }
+    }
+  },
+  "whySkewer": "It attacks {front}. When that piece moves away, {back} behind it is lost.",
+  "@whySkewer": {
+    "placeholders": {
+      "front": {
+        "type": "String"
+      },
+      "back": {
+        "type": "String"
+      }
+    }
+  },
+  "whyDiscovered": "The move opens the line of {actor}, which then wins {target}.",
+  "@whyDiscovered": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "whyDefender": "It takes {actor}, the only defender of {target}.",
+  "@whyDefender": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "whyTrapped": "There is no safe square left for {target} on {square}.",
+  "@whyTrapped": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "whyPin": "On {square}, {target} shields the king and cannot get away.",
+  "@whyPin": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "whyHanging": "Nothing protects {target} on {square}.",
+  "@whyHanging": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "missedChance": "You missed a chance: {topic}.",
+  "@missedChance": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "missedMate": "You missed a forced checkmate.",
+  "whyReply": "Why {move} is strong: {reason}",
+  "@whyReply": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "extraAttention": "Extra attention today: {topic}",
+  "@extraAttention": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "patternsTitle": "Patterns",
+  "patternsHelp": "Based on your recent answers and the mistakes in your own games.",
+  "skillLevel": "{level, select, weak{Needs practice} strong{Strong} other{Improving}}",
+  "@skillLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementsTitle": "Achievements",
+  "achievement": "{goal, select, firstLesson{Finish your first lesson} allLessons{Finish every lesson} tenMastered{Master 10 patterns} hundredMastered{Master 100 patterns} allTopics{Try every kind of puzzle} ownMistakesFixed{Correct 5 mistakes from your own games} comeback{Solve 10 puzzles that once beat you} weekStreak{Train 7 days in a row} other{Review 5 of your games}}",
+  "@achievement": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "earned": "Earned"
 }
