@@ -117,7 +117,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get damagedData =>
-      'Your saved progress was damaged, so BlunderGuard started fresh. The old file has been kept.';
+      'Your saved progress was damaged, so Blunder Guard started fresh. The old file has been kept.';
 
   @override
   String get lessons => 'Lessons';
@@ -451,7 +451,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importHelp =>
-      'Paste a game in PGN format, open a PGN file, or share a game to BlunderGuard from another chess app.';
+      'Paste a game in PGN format, open a PGN file, or share a game to Blunder Guard from another chess app.';
 
   @override
   String get pgnText => 'PGN text';
@@ -767,7 +767,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupInvalid =>
-      'This file is not a usable BlunderGuard backup. Nothing was changed.';
+      'This file is not a usable Blunder Guard backup. Nothing was changed.';
 
   @override
   String get backupConfirm =>
@@ -781,14 +781,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyText =>
-      'BlunderGuard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.';
+      'Blunder Guard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.';
 
   @override
-  String get aboutTitle => 'About BlunderGuard';
+  String get aboutTitle => 'About Blunder Guard';
 
   @override
   String get aboutText =>
-      'BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles and championship games from Lichess.';
+      'Blunder Guard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles and championship games from Lichess.';
 
   @override
   String sourceCode(String url) {

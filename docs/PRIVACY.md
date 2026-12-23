@@ -1,8 +1,8 @@
 # Privacy policy
 
-*BlunderGuard for Android. Last changed: 23 December 2026.*
+*Blunder Guard for Android. Last changed: 23 December 2026.*
 
-BlunderGuard does not collect, send or share any personal data.
+Blunder Guard does not collect, send or share any personal data.
 
 - **Offline.** The app does not ask for permission to use the internet, so it
   cannot send anything.
@@ -25,7 +25,7 @@ Questions: open an issue at <https://github.com/ItFlyingStart/blunderguard/issue
 
 # Privacybeleid
 
-BlunderGuard verzamelt, verstuurt en deelt geen persoonsgegevens.
+Blunder Guard verzamelt, verstuurt en deelt geen persoonsgegevens.
 
 - **Offline.** De app vraagt geen toestemming om internet te gebruiken en kan
   dus niets versturen.

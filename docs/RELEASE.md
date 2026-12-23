@@ -1,4 +1,4 @@
-# Releasing BlunderGuard
+# Releasing Blunder Guard
 
 Steps marked **You** need the owner: they involve passwords, money, identity,
 legal declarations or publishing.

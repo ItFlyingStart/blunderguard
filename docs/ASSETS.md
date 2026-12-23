@@ -4,12 +4,12 @@ Everything in the app that is not our own code.
 
 | Asset | Source | Licence | Where |
 |---|---|---|---|
-| App icon | Drawn for BlunderGuard: `art/icon.svg` | GPL-3.0 | `android/app/src/main/res`, `store/` |
-| Pictures and badge | Modelled and rendered for BlunderGuard in Blender 5.3: `art/render_art.py` | GPL-3.0 | `assets/images/` |
+| App icon | Drawn for Blunder Guard: `art/icon.svg` | GPL-3.0 | `android/app/src/main/res`, `store/` |
+| Pictures and badge | Modelled and rendered for Blunder Guard in Blender 5.3: `art/render_art.py` | GPL-3.0 | `assets/images/` |
 | Chess pieces (`cburnett`) | Colin M.L. Burnett, by way of chessground 11.1.2 | GPL-2.0 or later | Package asset |
 | Icons | Material Icons, by way of Flutter | Apache-2.0 | Package asset |
 | Puzzles | [Lichess puzzle database](https://database.lichess.org/#puzzles), selected and checked by `tool/content` | CC0-1.0 | `assets/content/catalogue.db` |
-| Lessons | Written for BlunderGuard, checked by `tool/content/verify_lessons.dart` | GPL-3.0 | `assets/content/lessons.json` |
+| Lessons | Written for Blunder Guard, checked by `tool/content/verify_lessons.dart` | GPL-3.0 | `assets/content/lessons.json` |
 | Title match games | [Lichess broadcasts](https://lichess.org/broadcast) from 2021 and [studies](https://lichess.org/page/world-championships) before that. Comments and clocks removed; evaluations, key moments and notes added by `tool/content/build_champions.dart` | CC BY-SA 4.0 | `assets/content/champions.json` |
 | Stockfish, light build | multistockfish 0.7.1 | GPL-3.0 | Native library |
 

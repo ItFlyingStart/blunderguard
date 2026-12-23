@@ -1,4 +1,4 @@
-# BlunderGuard 1.0 implementation plan
+# Blunder Guard 1.0 implementation plan
 
 Written 23 December 2026 from `plan/BlunderGuard`. This file replaces the milestones in that spec; its goal, curriculum and coaching rules still stand.
 

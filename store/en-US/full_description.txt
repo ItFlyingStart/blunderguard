@@ -1,4 +1,4 @@
-BlunderGuard helps you stop giving pieces away. Play or import a game, see where it went wrong, and practise exactly those positions until they stick.
+Blunder Guard helps you stop giving pieces away. Play or import a game, see where it went wrong, and practise exactly those positions until they stick.
 
 LEARN FROM YOUR OWN GAMES
 • Import games by pasting, opening a PGN file, or sharing from another chess app
@@ -24,4 +24,4 @@ PRIVATE AND FREE
 • Works with TalkBack and large text
 • English and Dutch
 
-BlunderGuard is free software under the GPL-3.0 licence. Puzzles and title games come from Lichess. BlunderGuard is not affiliated with Lichess or Stockfish.
+Blunder Guard is free software under the GPL-3.0 licence. Puzzles and title games come from Lichess. Blunder Guard is not affiliated with Lichess or Stockfish.

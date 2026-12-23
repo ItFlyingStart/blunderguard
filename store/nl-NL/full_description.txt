@@ -1,4 +1,4 @@
-BlunderGuard helpt je om geen stukken meer weg te geven. Speel of importeer een partij, zie waar het misging en oefen precies die stellingen tot je ze herkent.
+Blunder Guard helpt je om geen stukken meer weg te geven. Speel of importeer een partij, zie waar het misging en oefen precies die stellingen tot je ze herkent.
 
 LEER VAN JE EIGEN PARTIJEN
 • Importeer partijen door te plakken, een PGN-bestand te openen of te delen vanuit een andere schaakapp
@@ -24,4 +24,4 @@ PRIVÉ EN GRATIS
 • Werkt met TalkBack en grote tekst
 • Nederlands en Engels
 
-BlunderGuard is vrije software onder de GPL-3.0-licentie. De puzzels en titelpartijen komen van Lichess. BlunderGuard is niet verbonden aan Lichess of Stockfish.
+Blunder Guard is vrije software onder de GPL-3.0-licentie. De puzzels en titelpartijen komen van Lichess. Blunder Guard is niet verbonden aan Lichess of Stockfish.

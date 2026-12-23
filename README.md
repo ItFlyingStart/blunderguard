@@ -1,4 +1,4 @@
-# BlunderGuard
+# Blunder Guard
 
 An offline chess coach for Android that helps casual and intermediate players
 stop repeating the same blunders. Learn • Remember • Win.
@@ -42,5 +42,5 @@ A database change also needs a higher `schemaVersion` and
 
 ## Licence
 
-BlunderGuard is free software under the [GNU GPL, version 3](LICENSE). It uses
+Blunder Guard is free software under the [GNU GPL, version 3](LICENSE). It uses
 Stockfish, dartchess and chessground, which are also GPL-3.0.

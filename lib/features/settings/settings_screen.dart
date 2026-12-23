@@ -52,7 +52,7 @@ class SettingsScreen extends ConsumerWidget {
                 title: Text(l10n.licencesTitle),
                 onTap: () => showLicensePage(
                   context: context,
-                  applicationName: 'BlunderGuard',
+                  applicationName: 'Blunder Guard',
                 ),
               ),
             ],

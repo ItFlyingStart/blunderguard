@@ -134,7 +134,7 @@ class ComputerGame {
     String two(int n) => '$n'.padLeft(2, '0');
     final computer = 'Stockfish level ${level.number}';
     final headers = {
-      'Event': 'BlunderGuard',
+      'Event': 'Blunder Guard',
       'Site': '?',
       'Date': '${date.year}.${two(date.month)}.${two(date.day)}',
       'Round': '?',

@@ -254,7 +254,7 @@ abstract class AppLocalizations {
   /// No description provided for @damagedData.
   ///
   /// In en, this message translates to:
-  /// **'Your saved progress was damaged, so BlunderGuard started fresh. The old file has been kept.'**
+  /// **'Your saved progress was damaged, so Blunder Guard started fresh. The old file has been kept.'**
   String get damagedData;
 
   /// No description provided for @lessons.
@@ -668,7 +668,7 @@ abstract class AppLocalizations {
   /// No description provided for @importHelp.
   ///
   /// In en, this message translates to:
-  /// **'Paste a game in PGN format, open a PGN file, or share a game to BlunderGuard from another chess app.'**
+  /// **'Paste a game in PGN format, open a PGN file, or share a game to Blunder Guard from another chess app.'**
   String get importHelp;
 
   /// No description provided for @pgnText.
@@ -1070,7 +1070,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupInvalid.
   ///
   /// In en, this message translates to:
-  /// **'This file is not a usable BlunderGuard backup. Nothing was changed.'**
+  /// **'This file is not a usable Blunder Guard backup. Nothing was changed.'**
   String get backupInvalid;
 
   /// No description provided for @backupConfirm.
@@ -1094,19 +1094,19 @@ abstract class AppLocalizations {
   /// No description provided for @privacyText.
   ///
   /// In en, this message translates to:
-  /// **'BlunderGuard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.'**
+  /// **'Blunder Guard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.'**
   String get privacyText;
 
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
-  /// **'About BlunderGuard'**
+  /// **'About Blunder Guard'**
   String get aboutTitle;
 
   /// No description provided for @aboutText.
   ///
   /// In en, this message translates to:
-  /// **'BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles and championship games from Lichess.'**
+  /// **'Blunder Guard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles and championship games from Lichess.'**
   String get aboutText;
 
   /// No description provided for @sourceCode.

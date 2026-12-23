@@ -119,7 +119,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get damagedData =>
-      'Je opgeslagen voortgang was beschadigd. BlunderGuard is daarom opnieuw begonnen. Het oude bestand is bewaard.';
+      'Je opgeslagen voortgang was beschadigd. Blunder Guard is daarom opnieuw begonnen. Het oude bestand is bewaard.';
 
   @override
   String get lessons => 'Lessen';
@@ -455,7 +455,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get importHelp =>
-      'Plak een partij in PGN-formaat, open een PGN-bestand of deel een partij met BlunderGuard vanuit een andere schaakapp.';
+      'Plak een partij in PGN-formaat, open een PGN-bestand of deel een partij met Blunder Guard vanuit een andere schaakapp.';
 
   @override
   String get pgnText => 'PGN-tekst';
@@ -772,7 +772,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get backupInvalid =>
-      'Dit bestand is geen bruikbare reservekopie van BlunderGuard. Er is niets veranderd.';
+      'Dit bestand is geen bruikbare reservekopie van Blunder Guard. Er is niets veranderd.';
 
   @override
   String get backupConfirm =>
@@ -786,14 +786,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get privacyText =>
-      'BlunderGuard werkt volledig offline. Er is geen account, geen reclame en geen tracking, en de app kan het internet niet gebruiken. Je partijen en voortgang blijven op deze telefoon, tenzij je ze zelf bewaart of deelt.';
+      'Blunder Guard werkt volledig offline. Er is geen account, geen reclame en geen tracking, en de app kan het internet niet gebruiken. Je partijen en voortgang blijven op deze telefoon, tenzij je ze zelf bewaart of deelt.';
 
   @override
-  String get aboutTitle => 'Over BlunderGuard';
+  String get aboutTitle => 'Over Blunder Guard';
 
   @override
   String get aboutText =>
-      'BlunderGuard is vrije software onder de GNU General Public License, versie 3. Schaakanalyse door Stockfish. Puzzels en kampioenspartijen van Lichess.';
+      'Blunder Guard is vrije software onder de GNU General Public License, versie 3. Schaakanalyse door Stockfish. Puzzels en kampioenspartijen van Lichess.';
 
   @override
   String sourceCode(String url) {

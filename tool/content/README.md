@@ -4,9 +4,9 @@
 |---|---|
 | `tool/content/puzzles.csv` | Selected from the [Lichess puzzle database](https://database.lichess.org/#puzzles), CC0 |
 | `assets/content/catalogue.db`, `manifest.json` | Built from `puzzles.csv` |
-| `assets/content/lessons.json` | Written for BlunderGuard, GPL-3.0 |
+| `assets/content/lessons.json` | Written for Blunder Guard, GPL-3.0 |
 | `tool/content/champions/*.pgn` | World title matches from [Lichess](https://lichess.org/page/world-championships), CC BY-SA 4.0, without comments |
-| `tool/content/champions/matches.json` | Stories and notes written for BlunderGuard |
+| `tool/content/champions/matches.json` | Stories and notes written for Blunder Guard |
 | `assets/content/champions.json` | Built from both, CC BY-SA 4.0 |
 | `tool/content/tablebase.json` | Lichess tablebase answers that prove the endgame lessons |
 

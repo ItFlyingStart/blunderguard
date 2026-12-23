@@ -21,7 +21,7 @@ class BlunderGuardApp extends ConsumerWidget {
     });
     final language = ref.watch(languageProvider).value;
     return MaterialApp.router(
-      title: 'BlunderGuard',
+      title: 'Blunder Guard',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       locale: language == null ? null : Locale(language),
