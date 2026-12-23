@@ -96,12 +96,16 @@ Each milestone is a branch and pull request, and is finished only when its check
 
 **Done when:** all four `mate2` moves are accepted, hints and retries never count as unaided, and progress survives restart, damaged data and clock changes.
 
+**Result:** daily training, lessons, staged hints, spaced reviews and progress all work with TalkBack. A damaged database is set aside instead of blocking the app.
+
 ### M3. Play against the computer
 1. Levels from beginner to strong. Stockfish's own Elo limit has a floor of about 1320, so lower levels choose among weaker candidate moves.
 2. Side choice, undo, resign, draw rules, resume after the app is closed.
 3. Save games for review.
 
 **Done when:** automated games finish legally at every level, stronger levels beat weaker ones over a test match, and a killed app resumes its game.
+
+**Result:** eight levels. In matches of 20 games between neighbours, each level scored 72–98% against the one below. An unfinished game resumes after the app is closed.
 
 ### M4. Import and blunder review
 1. Import PGN by paste, file or Android share; handle several games per file, variations and malformed input.
@@ -112,6 +116,8 @@ Each milestone is a branch and pull request, and is finished only when its check
 
 **Done when:** a fixed set of annotated games gives the expected blunders, cancel and resume lose nothing, and bad PGN never crashes.
 
+**Result:** import by paste, file and share. Randomly damaged PGN (2,000 variants) never crashes. Stockfish turned out to exit, closing the app, on input it refuses, so every position and move is now checked first.
+
 ### M5. Coaching
 1. Detectors: hanging piece, fork, pin, skewer, discovered attack, back-rank mate, missed mate, trapped piece, removed defender.
 2. English and Dutch templates giving consequence, reason and memorable rule.
@@ -119,6 +125,8 @@ Each milestone is a branch and pull request, and is finished only when its check
 4. Achievements for learning, not just for streaks.
 
 **Done when:** each detector has positive and near-miss tests. Measure precision against Lichess theme tags and disable any detector below 90%.
+
+**Result:** nine patterns, each at least 97% right on 30,000 random Lichess puzzles that were not used for tuning. That is agreement with Lichess tags on puzzles; accuracy on ordinary games has not been measured.
 
 ### M6. Quality and art
 1. Finish Dutch, TalkBack labels, large text, contrast, small screens and tablets.
@@ -128,12 +136,16 @@ Each milestone is a branch and pull request, and is finished only when its check
 
 **Done when:** accessibility and screenshot tests pass, every asset is in the register, and the arm64 download is under 40 MB.
 
+**Result:** every screen passes label, touch-target and contrast checks on four screen sizes, and fits with double-size text. The arm64 APK is 24.8 MB. The badges use Material icons; no Blender artwork was made.
+
 ### M7. Release
 1. Signed app bundle built by a tagged CI run.
 2. Store listing in English and Dutch, screenshots captured from the real app, privacy policy, Data Safety and content-rating answers for you to submit.
 3. Internal test, then closed test, then production.
 
 **Done when:** the Play build installs offline, has no unexpected permissions, and its exact source is public.
+
+**Status:** the store texts, screenshots, privacy policy and signed-build workflow are ready. Sharing a game, analysis, resuming, backup and restore were tried in the release build on an emulator in flight mode. The signing key, the Play tests and publishing the source are still open; see [the release guide](../docs/RELEASE.md).
 
 ### Order
 

@@ -3,8 +3,12 @@
 An offline chess coach for Android that helps casual and intermediate players
 stop repeating the same blunders. Learn • Remember • Win.
 
-The app is in early development. The [implementation plan](plan/IMPLEMENTATION_PLAN.md)
-lists what is built and what comes next.
+Play or import a game, let Stockfish find your mistakes, see the reason behind
+them, and practise those positions until they stick. Everything works offline,
+without an account.
+
+More: [implementation plan](plan/IMPLEMENTATION_PLAN.md) · [releasing](docs/RELEASE.md) ·
+[assets and licences](docs/ASSETS.md) · [privacy](docs/PRIVACY.md)
 
 ## Develop
 
