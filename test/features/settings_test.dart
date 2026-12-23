@@ -26,6 +26,8 @@ void main() {
         pickBackupProvider.overrideWithValue(() async => file),
       ],
     );
+    await tester.tap(find.byType(PopupMenuButton<void>));
+    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
 

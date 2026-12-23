@@ -58,6 +58,21 @@ Future<void> _visitAll(
     await check('puzzle');
     await back();
   }
+  await open(find.byIcon(Icons.emoji_events));
+  await check('matches');
+  await open(find.text('Gukesh – Ding'));
+  await check('match');
+  await open(find.textContaining(' 1 ·'));
+  await check('game');
+  await open(find.byType(FilledButton));
+  await check('puzzle');
+  await open(find.byType(TextButton));
+  await check('puzzle');
+  for (var i = 0; i < 3; i++) {
+    await back();
+  }
+  await open(find.byType(PopupMenuButton<void>));
+  await check('menu');
   await open(find.byIcon(Icons.settings_outlined));
   await check('settings');
   await back();

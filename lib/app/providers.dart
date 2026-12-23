@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -11,6 +12,7 @@ import '../data/game_repository.dart';
 import '../data/open_database.dart';
 import '../data/progress_repository.dart';
 import '../domain/achievement.dart';
+import '../domain/champions.dart';
 import '../domain/lesson.dart';
 import '../domain/pattern_quiz.dart';
 import '../domain/puzzle.dart';
@@ -66,6 +68,13 @@ final lessonsProvider = FutureProvider<List<Lesson>>(
     await rootBundle.loadString('assets/content/lessons.json'),
   ),
 );
+
+/// World title matches, the latest first.
+final championsProvider = FutureProvider<List<ChampionMatch>>((ref) async {
+  // loadString would start an isolate for a file of this size.
+  final data = await rootBundle.load('assets/content/champions.json');
+  return ChampionMatch.parseAll(utf8.decode(Uint8List.sublistView(data)));
+});
 
 /// Replaced in tests.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);

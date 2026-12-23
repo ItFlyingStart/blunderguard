@@ -144,6 +144,21 @@ class TrainScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
+          Text(l10n.champions, style: heading),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: const RoundIcon(
+                Icons.emoji_events,
+                color: AppColors.gold,
+              ),
+              title: Text(l10n.championGames),
+              subtitle: Text(l10n.championGamesHelp),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.champions),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text(l10n.puzzlesByTopic, style: heading),
           for (final topic in PuzzleTopic.values)
             Card(

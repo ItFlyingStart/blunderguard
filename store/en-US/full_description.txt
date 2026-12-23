@@ -14,6 +14,7 @@ TRAIN EVERY DAY
 
 LESSONS AND PLAY
 • 21 short interactive lessons on threats, tactics, endgames and traps
+• All 143 games of the world title matches since 2016, with the key moves for you to find
 • Play the computer at 8 levels, from beginner to very strong
 
 PRIVATE AND FREE
@@ -23,4 +24,4 @@ PRIVATE AND FREE
 • Works with TalkBack and large text
 • English and Dutch
 
-BlunderGuard is free software under the GPL-3.0 licence. Puzzles come from the Lichess database. BlunderGuard is not affiliated with Lichess or Stockfish.
+BlunderGuard is free software under the GPL-3.0 licence. Puzzles and title games come from Lichess. BlunderGuard is not affiliated with Lichess or Stockfish.

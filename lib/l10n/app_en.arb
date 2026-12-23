@@ -530,7 +530,7 @@
   "privacyTitle": "Privacy",
   "privacyText": "BlunderGuard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.",
   "aboutTitle": "About BlunderGuard",
-  "aboutText": "BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles from the Lichess database.",
+  "aboutText": "BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles and championship games from Lichess.",
   "sourceCode": "Source code: {url}",
   "@sourceCode": {
     "placeholders": {
@@ -585,5 +585,184 @@
         "type": "String"
       }
     }
-  }
+  },
+  "champions": "Learn from champions",
+  "championGames": "World championship games",
+  "championGamesHelp": "Replay the title matches since 2016 and find the key moves yourself.",
+  "openTitle": "World Championship {year}",
+  "@openTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "womenTitle": "Women’s World Championship {year}",
+  "@womenTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "matchScore": "{score} in {place}",
+  "@matchScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "tieBreakScore": "Tie-break: {score}",
+  "@tieBreakScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "gameNumber": "Game {number}",
+  "@gameNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tieBreakGame": "Tie-break {number}",
+  "@tieBreakGame": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "gameAndResult": "{players}, {result}",
+  "@gameAndResult": {
+    "placeholders": {
+      "players": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "famousGame": "Famous game",
+  "keyMoments": "Key moments",
+  "keyMomentCount": "{count, plural, =0{No key moments to practise} =1{1 key moment} other{{count} key moments}}",
+  "@keyMomentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiseMoments": "Find the key moves yourself",
+  "noKeyMoments": "This game was so balanced that no single move stood out. Replay it to see how both sides avoid trouble.",
+  "momentLabel": "Move {number}, {side, select, white{White} other{Black}} to play",
+  "@momentLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "momentProgress": "Key moment {current} of {total}",
+  "@momentProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "momentTask": "{player} is to move. What would you play?",
+  "@momentTask": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "sameAsChampion": "You played the same move as {player}!",
+  "@sameAsChampion": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "goodAsChampion": "Just as good as {player}’s move, {move}.",
+  "@goodAsChampion": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "betterThanChampion": "You found what {player} missed! The game went {move}.",
+  "@betterThanChampion": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "championFound": "{player} found {move}.",
+  "@championFound": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "championMissed": "The best move was {best}. {player} missed it and played {move}.",
+  "@championMissed": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      },
+      "player": {
+        "type": "String"
+      },
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "otherMoves": "Any other move gives away at least {loss}% winning chances.",
+  "@otherMoves": {
+    "placeholders": {
+      "loss": {
+        "type": "int"
+      }
+    }
+  },
+  "bestLine": "Best play: {line}",
+  "@bestLine": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "closeApp": "Close app"
 }

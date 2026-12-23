@@ -1,0 +1,363 @@
+[
+  {
+    "id": "2026-gukesh-sindarov",
+    "year": 2026,
+    "women": false,
+    "place": {
+      "en": "Geneva",
+      "nl": "Genève"
+    },
+    "names": {
+      "Sindarov, Javokhir": "Sindarov",
+      "Gukesh D": "Gukesh"
+    },
+    "story": {
+      "en": "Sindarov won three games and lost one, and took the title with a game to spare. Watch how he waits for his opponent to go too far.",
+      "nl": "Sindarov won drie partijen, verloor er één en pakte de titel met nog een partij te gaan. Let op hoe hij wacht tot zijn tegenstander te ver gaat."
+    },
+    "notes": {
+      "5": {
+        "en": "The first win of the match. White’s far pawn on h6 ties Black down, and the rook breaks in behind the pawns. Remember: in a rook ending, an active rook is worth more than a pawn.",
+        "nl": "De eerste winst van de match. De verre pion op h6 bindt zwart, en de toren dringt binnen achter de pionnen. Onthoud: in een toreneindspel is een actieve toren meer waard dan een pion."
+      },
+      "6": {
+        "en": "Over in 25 moves. Black gives up a rook for a knight on f3 and takes over the centre. Remember: active pieces can be worth more than material.",
+        "nl": "Klaar in 25 zetten. Zwart geeft op f3 een toren voor een paard en neemt het centrum over. Onthoud: actieve stukken kunnen meer waard zijn dan materiaal."
+      },
+      "11": {
+        "en": "Gukesh’s only win, with Black, which kept the match alive. His passed pawn decides the rook ending.",
+        "nl": "De enige winst van Gukesh, met zwart, waardoor de match open bleef. Zijn vrijpion beslist het toreneindspel."
+      },
+      "12": {
+        "en": "The deciding blow. White attacks on the g-file while his own king stands in the middle. Remember: before you attack, look at your own king.",
+        "nl": "De beslissende klap. Wit valt aan over de g-lijn terwijl zijn eigen koning in het midden staat. Onthoud: kijk naar je eigen koning voordat je aanvalt."
+      }
+    }
+  },
+  {
+    "id": "w2025-ju-tan",
+    "year": 2025,
+    "women": true,
+    "place": {
+      "en": "Shanghai and Chongqing",
+      "nl": "Shanghai en Chongqing"
+    },
+    "names": {
+      "Ju, Wenjun": "Ju",
+      "Tan, Zhongyi": "Tan"
+    },
+    "story": {
+      "en": "Tan won the second game, but Ju won five of the next six and kept her title.",
+      "nl": "Tan won de tweede partij, maar Ju won er vijf van de volgende zes en behield haar titel."
+    },
+    "notes": {
+      "3": {
+        "en": "Ju hits back at once. After 87 moves her passed pawn on the h-file cannot be stopped. Remember: be patient when you are better.",
+        "nl": "Ju slaat meteen terug. Na 87 zetten is haar vrijpion op de h-lijn niet te stoppen. Onthoud: heb geduld als je beter staat."
+      },
+      "6": {
+        "en": "A lesson in pawn races. Count the moves before you let the pawns run.",
+        "nl": "Een les in pionnenraces. Tel de zetten voordat je de pionnen laat lopen."
+      },
+      "8": {
+        "en": "Ju’s fourth win in a row. Her last pawn walks to h2 and White has no answer.",
+        "nl": "De vierde overwinning op rij van Ju. Haar laatste pion loopt naar h2 en wit heeft geen antwoord."
+      }
+    }
+  },
+  {
+    "id": "2024-ding-gukesh",
+    "year": 2024,
+    "women": false,
+    "place": {
+      "en": "Singapore",
+      "nl": "Singapore"
+    },
+    "names": {
+      "Gukesh D": "Gukesh",
+      "Ding, Liren": "Ding"
+    },
+    "story": {
+      "en": "Level after 13 games. Gukesh won the last one and became world champion at 18, the youngest ever to win the undisputed title.",
+      "nl": "Gelijk na 13 partijen. Gukesh won de laatste en werd met 18 jaar de jongste onbetwiste wereldkampioen ooit."
+    },
+    "notes": {
+      "1": {
+        "en": "Ding wins the opening game with Black. White’s attack on the kingside leaves his own king open.",
+        "nl": "Ding wint de eerste partij met zwart. Door de aanval van wit op de koningsvleugel komt zijn eigen koning open te staan."
+      },
+      "11": {
+        "en": "A sudden end. White takes the knight on c6 with his queen. If the pawn takes back, the rook on b8 falls. Remember: look at what a pawn protects before it moves.",
+        "nl": "Een plotseling einde. Wit slaat het paard op c6 met zijn dame. Slaat de pion terug, dan valt de toren op b8. Onthoud: kijk wat een pion beschermt voordat hij van zijn plaats gaat."
+      },
+      "12": {
+        "en": "Ding strikes back the next day. His passed d-pawn cuts Black’s army in two.",
+        "nl": "Ding slaat een dag later terug. Zijn vrije d-pion snijdt het leger van zwart in tweeën."
+      },
+      "14": {
+        "en": "The most famous mistake of recent years. In a drawn ending White offers rooks with 55. Rf2, but then the bishops come off too and the pawn ending is lost. Remember: before every trade, look at what is left.",
+        "nl": "De beroemdste fout van de laatste jaren. In een remise-eindspel biedt wit met 55. Rf2 de torens aan, maar dan gaan ook de lopers eraf en is het pionneneindspel verloren. Onthoud: kijk vóór elke ruil wat er overblijft."
+      }
+    }
+  },
+  {
+    "id": "w2023-ju-lei",
+    "year": 2023,
+    "women": true,
+    "place": {
+      "en": "Shanghai and Chongqing",
+      "nl": "Shanghai en Chongqing"
+    },
+    "names": {
+      "Ju, Wenjun": "Ju",
+      "Lei, Tingjie": "Lei"
+    },
+    "story": {
+      "en": "Lei took the lead in the fifth game. Ju levelled in the eighth and won the very last game to keep her title.",
+      "nl": "Lei nam de leiding in de vijfde partij. Ju maakte gelijk in de achtste en won de allerlaatste partij, waardoor ze haar titel behield."
+    },
+    "notes": {
+      "5": {
+        "en": "Lei takes the lead. Her rook and bishop work together and pick up the pawns one by one.",
+        "nl": "Lei neemt de leiding. Haar toren en loper werken samen en halen de pionnen één voor één op."
+      },
+      "8": {
+        "en": "Ju levels the match. At the end White gives a rook, because the pawn on h7 will become a queen.",
+        "nl": "Ju maakt gelijk. Aan het eind geeft wit een toren, omdat de pion op h7 een dame wordt."
+      },
+      "12": {
+        "en": "Everything depended on this game. Ju’s king, knights and passed d-pawn march forward together.",
+        "nl": "Alles hing van deze partij af. De koning, de paarden en de vrije d-pion van Ju trekken samen op."
+      }
+    }
+  },
+  {
+    "id": "2023-ding-nepomniachtchi",
+    "year": 2023,
+    "women": false,
+    "place": {
+      "en": "Astana",
+      "nl": "Astana"
+    },
+    "names": {
+      "Ding, Liren": "Ding",
+      "Nepomniachtchi, Ian": "Nepomniachtchi"
+    },
+    "story": {
+      "en": "A wild match with six decisive games. Nepomniachtchi led three times, and Ding came back three times. Ding won the title in the last rapid game.",
+      "nl": "Een wilde match met zes beslissende partijen. Nepomniachtchi stond drie keer voor en Ding kwam drie keer terug. Ding won de titel in de laatste rapidpartij."
+    },
+    "notes": {
+      "2": {
+        "en": "Black gives a rook for a bishop on g5 and gets a pawn to c2. Remember: a pawn one step from promotion ties up everything.",
+        "nl": "Zwart geeft op g5 een toren voor een loper en krijgt een pion op c2. Onthoud: een pion vlak voor promotie bindt alles."
+      },
+      "4": {
+        "en": "White’s knight lands on f5 and his passed pawns roll. Black cannot guard every square.",
+        "nl": "Het paard van wit komt op f5 en zijn vrijpionnen rollen door. Zwart kan niet elk veld bewaken."
+      },
+      "6": {
+        "en": "With 41. d5 White shuts out the bishop and builds a mating net around the king. Remember: a good attack also takes away the escape squares.",
+        "nl": "Met 41. d5 sluit wit de loper buiten en bouwt hij een matnet rond de koning. Onthoud: een goede aanval neemt ook de vluchtvelden weg."
+      },
+      "12": {
+        "en": "Both sides miss chances under pressure. White comes back from a worse position and levels the match again.",
+        "nl": "Beide spelers missen kansen onder druk. Wit komt terug uit een mindere stelling en maakt weer gelijk."
+      },
+      "18": {
+        "en": "The game that decided the title. With 46… Rg6 Ding pins his own rook to avoid a draw, and then his passed pawns win. Remember: do not take a draw when you can safely play on.",
+        "nl": "De partij die de titel besliste. Met 46… Rg6 zet Ding zijn eigen toren in een penning om remise te vermijden, en daarna winnen zijn vrijpionnen. Onthoud: neem geen remise als je veilig door kunt spelen."
+      }
+    }
+  },
+  {
+    "id": "2021-carlsen-nepomniachtchi",
+    "year": 2021,
+    "women": false,
+    "place": {
+      "en": "Dubai",
+      "nl": "Dubai"
+    },
+    "names": {
+      "Carlsen, Magnus": "Carlsen",
+      "Nepomniachtchi, Ian": "Nepomniachtchi"
+    },
+    "story": {
+      "en": "Even for five games. Then Carlsen won a game of 136 moves, and three of the next five.",
+      "nl": "Vijf partijen lang gelijk. Toen won Carlsen een partij van 136 zetten, en daarna drie van de volgende vijf."
+    },
+    "notes": {
+      "6": {
+        "en": "With 136 moves, the longest game ever played in a world title match up to then. A rook, a knight and pawns slowly beat a queen. Remember: pieces that protect each other are strong.",
+        "nl": "Met 136 zetten was dit de langste partij die tot dan toe in een titelmatch was gespeeld. Een toren, een paard en pionnen winnen langzaam van een dame. Onthoud: stukken die elkaar dekken zijn sterk."
+      },
+      "8": {
+        "en": "One careless pawn move lets the white queen in with check, and she collects the pawns.",
+        "nl": "Eén onvoorzichtige pionzet laat de witte dame met schaak binnen, en zij haalt de pionnen op."
+      },
+      "9": {
+        "en": "After 27. c5? c6! the white bishop on b7 has no way out. Remember: check that your piece can come back before you send it far away.",
+        "nl": "Na 27. c5? c6! kan de witte loper op b7 niet meer weg. Onthoud: kijk of je stuk terug kan voordat je het ver weg stuurt."
+      }
+    }
+  },
+  {
+    "id": "w2020-ju-goryachkina",
+    "year": 2020,
+    "women": true,
+    "place": {
+      "en": "Shanghai and Vladivostok",
+      "nl": "Shanghai en Vladivostok"
+    },
+    "names": {
+      "Ju, Wenjun": "Ju",
+      "Goryachkina, Aleksandra": "Goryachkina"
+    },
+    "story": {
+      "en": "Six decisive games in twelve. Goryachkina won the last one to force a tie-break, and there Ju kept her title.",
+      "nl": "Zes beslissende partijen van de twaalf. Goryachkina won de laatste en dwong een tiebreak af, waarin Ju haar titel behield."
+    },
+    "notes": {
+      "4": {
+        "en": "A model pawn ending. White’s king walks around the pawns and wins them. Remember: in the endgame the king is a fighting piece.",
+        "nl": "Een pionneneindspel uit het boekje. De witte koning loopt om de pionnen heen en wint ze. Onthoud: in het eindspel is de koning een vechter."
+      },
+      "10": {
+        "en": "Ju’s passed c-pawn decides a rook ending, helped by her king.",
+        "nl": "De vrije c-pion van Ju beslist een toreneindspel, met hulp van haar koning."
+      },
+      "12": {
+        "en": "Goryachkina had to win to stay in the match, and she did: queen and rook break open the black king.",
+        "nl": "Goryachkina moest winnen om in de match te blijven, en dat deed ze: dame en toren breken de zwarte koningsstelling open."
+      },
+      "15": {
+        "en": "The decisive rapid game. White’s pawns on e6 and f6 storm the king.",
+        "nl": "De beslissende rapidpartij. De witte pionnen op e6 en f6 bestormen de koning."
+      }
+    }
+  },
+  {
+    "id": "2018-carlsen-caruana",
+    "year": 2018,
+    "women": false,
+    "place": {
+      "en": "London",
+      "nl": "Londen"
+    },
+    "names": {
+      "Carlsen, Magnus": "Carlsen",
+      "Caruana, Fabiano": "Caruana"
+    },
+    "story": {
+      "en": "All twelve classical games were drawn, for the first time in the history of the title. Carlsen then won all three rapid games.",
+      "nl": "Alle twaalf klassieke partijen werden remise, voor het eerst in de geschiedenis van de titel. Daarna won Carlsen alle drie de rapidpartijen."
+    },
+    "notes": {
+      "1": {
+        "en": "A draw in 115 moves. Carlsen presses with Black and misses a win; Caruana defends for hours. Remember: a bad position is not a lost game.",
+        "nl": "Remise in 115 zetten. Carlsen drukt met zwart en mist de winst; Caruana verdedigt urenlang. Onthoud: een slechte stelling is nog geen verloren partij."
+      },
+      "14": {
+        "en": "White’s pawn reaches c7 but gets lost there. Remember: a passed pawn needs its pieces close by.",
+        "nl": "De witte pion bereikt c7, maar gaat daar verloren. Onthoud: een vrijpion heeft zijn stukken dichtbij nodig."
+      },
+      "15": {
+        "en": "Caruana has to win and takes risks. Carlsen calmly pushes his c-pawn to a new queen.",
+        "nl": "Caruana moet winnen en neemt risico. Carlsen brengt zijn c-pion rustig naar een nieuwe dame."
+      }
+    }
+  },
+  {
+    "id": "w2018-tan-ju",
+    "year": 2018,
+    "women": true,
+    "place": {
+      "en": "Shanghai and Chongqing",
+      "nl": "Shanghai en Chongqing"
+    },
+    "names": {
+      "Ju, Wenjun": "Ju",
+      "Tan, Zhongyi": "Tan"
+    },
+    "story": {
+      "en": "Five of the first six games were decisive. Ju won three of them and then held on to take the title.",
+      "nl": "Vijf van de eerste zes partijen waren beslissend. Ju won er drie, hield daarna stand en pakte de titel."
+    },
+    "notes": {
+      "3": {
+        "en": "Ju wins in 27 moves. The black king stays in the middle and the white rooks come in over the d-file. Remember: castle in time.",
+        "nl": "Ju wint in 27 zetten. De zwarte koning blijft in het midden en de witte torens komen binnen over de d-lijn. Onthoud: rokeer op tijd."
+      },
+      "4": {
+        "en": "Tan strikes back with an attack on the king. At the end she even gives up her queen.",
+        "nl": "Tan slaat terug met een aanval op de koning. Aan het eind geeft ze zelfs haar dame."
+      },
+      "6": {
+        "en": "A queen ending of great patience: Tan wins after 125 moves.",
+        "nl": "Een dame-eindspel vol geduld: Tan wint na 125 zetten."
+      }
+    }
+  },
+  {
+    "id": "2016-carlsen-karjakin",
+    "year": 2016,
+    "women": false,
+    "place": {
+      "en": "New York",
+      "nl": "New York"
+    },
+    "names": {
+      "Carlsen, Magnus": "Carlsen",
+      "Karjakin, Sergey": "Karjakin"
+    },
+    "story": {
+      "en": "Karjakin defended very well and even took the lead. Carlsen levelled, and won the rapid games.",
+      "nl": "Karjakin verdedigde uitstekend en kwam zelfs voor. Carlsen maakte gelijk en won de rapidpartijen."
+    },
+    "notes": {
+      "8": {
+        "en": "Carlsen tries too hard to win a level position and loses. The black pawn on the a-file decides. Remember: do not force matters when nothing is there.",
+        "nl": "Carlsen wil een gelijke stelling te graag winnen en verliest. De zwarte pion op de a-lijn beslist. Onthoud: forceer niets als er niets is."
+      },
+      "10": {
+        "en": "Carlsen has to win, and does so after 75 moves of slow pressure.",
+        "nl": "Carlsen moet winnen, en dat lukt na 75 zetten van langzame druk."
+      },
+      "16": {
+        "en": "One of the most beautiful finishes in a title match: a queen sacrifice, and whichever way Black takes, it is mate. Find it yourself!",
+        "nl": "Een van de mooiste slotzetten in een titelmatch: een dameoffer waarna zwart mat gaat, hoe hij ook slaat. Vind het zelf!"
+      }
+    }
+  },
+  {
+    "id": "w2016-muzychuk-hou",
+    "year": 2016,
+    "women": true,
+    "place": {
+      "en": "Lviv",
+      "nl": "Lviv"
+    },
+    "names": {
+      "Hou, Yifan": "Hou",
+      "Muzychuk, Mariya": "Muzychuk"
+    },
+    "story": {
+      "en": "Hou won three games without losing one and took back the title.",
+      "nl": "Hou won drie partijen, verloor er geen en heroverde de titel."
+    },
+    "notes": {
+      "2": {
+        "en": "White opens the lines to the king with her f-pawn, and ends with a capture on e6 with check.",
+        "nl": "Wit opent met haar f-pion de lijnen naar de koning en slaat aan het eind met schaak op e6."
+      },
+      "6": {
+        "en": "A pawn slips through to f1 and becomes a queen. Remember: count your opponent’s pawn moves too.",
+        "nl": "Een pion glipt door naar f1 en wordt dame. Onthoud: tel ook de pionzetten van je tegenstander."
+      },
+      "9": {
+        "en": "The win that settled the match. White has passed pawns on the a-file and the d-file, and Black cannot stop them both.",
+        "nl": "De winst die de match besliste. Wit heeft vrijpionnen op de a-lijn en de d-lijn, en zwart kan ze niet allebei stoppen."
+      }
+    }
+  }
+]

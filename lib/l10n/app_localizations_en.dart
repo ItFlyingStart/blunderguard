@@ -788,7 +788,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutText =>
-      'BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles from the Lichess database.';
+      'BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles and championship games from Lichess.';
 
   @override
   String sourceCode(String url) {
@@ -885,4 +885,131 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get champions => 'Learn from champions';
+
+  @override
+  String get championGames => 'World championship games';
+
+  @override
+  String get championGamesHelp =>
+      'Replay the title matches since 2016 and find the key moves yourself.';
+
+  @override
+  String openTitle(String year) {
+    return 'World Championship $year';
+  }
+
+  @override
+  String womenTitle(String year) {
+    return 'Women’s World Championship $year';
+  }
+
+  @override
+  String matchScore(String score, String place) {
+    return '$score in $place';
+  }
+
+  @override
+  String tieBreakScore(String score) {
+    return 'Tie-break: $score';
+  }
+
+  @override
+  String gameNumber(int number) {
+    return 'Game $number';
+  }
+
+  @override
+  String tieBreakGame(int number) {
+    return 'Tie-break $number';
+  }
+
+  @override
+  String gameAndResult(String players, String result) {
+    return '$players, $result';
+  }
+
+  @override
+  String get famousGame => 'Famous game';
+
+  @override
+  String get keyMoments => 'Key moments';
+
+  @override
+  String keyMomentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count key moments',
+      one: '1 key moment',
+      zero: 'No key moments to practise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practiseMoments => 'Find the key moves yourself';
+
+  @override
+  String get noKeyMoments =>
+      'This game was so balanced that no single move stood out. Replay it to see how both sides avoid trouble.';
+
+  @override
+  String momentLabel(int number, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {
+      'white': 'White',
+      'other': 'Black',
+    });
+    return 'Move $number, $_temp0 to play';
+  }
+
+  @override
+  String momentProgress(int current, int total) {
+    return 'Key moment $current of $total';
+  }
+
+  @override
+  String momentTask(String player) {
+    return '$player is to move. What would you play?';
+  }
+
+  @override
+  String sameAsChampion(String player) {
+    return 'You played the same move as $player!';
+  }
+
+  @override
+  String goodAsChampion(String player, String move) {
+    return 'Just as good as $player’s move, $move.';
+  }
+
+  @override
+  String betterThanChampion(String player, String move) {
+    return 'You found what $player missed! The game went $move.';
+  }
+
+  @override
+  String championFound(String player, String move) {
+    return '$player found $move.';
+  }
+
+  @override
+  String championMissed(String best, String player, String move) {
+    return 'The best move was $best. $player missed it and played $move.';
+  }
+
+  @override
+  String otherMoves(int loss) {
+    return 'Any other move gives away at least $loss% winning chances.';
+  }
+
+  @override
+  String bestLine(String line) {
+    return 'Best play: $line';
+  }
+
+  @override
+  String get closeApp => 'Close app';
 }

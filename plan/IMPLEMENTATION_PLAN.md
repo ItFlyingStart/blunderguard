@@ -151,6 +151,7 @@ Each milestone is a branch and pull request, and is finished only when its check
 - **Calculate ahead:** puzzles of 2, 3 or 4 moves, entered while the pieces stay where they are. Seeing the pieces counts as help. The results join the normal reviews, but do not change the training rating.
 - **Memory aids:** an image to remember for each of the 20 patterns, and a quiz that shows moves and asks for the pattern.
 - **Traps:** four lessons. `tool/content/verify_lessons.dart` checks with Stockfish that setting the trap costs nothing when the opponent sees it.
+- **Title matches:** all 143 games of the 11 world title matches from 2016 to 2026, open and women's. Every game can be replayed with White's winning chances, and Stockfish picked the moments where the player should find the move. The two women's knockout tournaments of 2017 and 2018 are not included. Results are not saved.
 
 ### Order
 

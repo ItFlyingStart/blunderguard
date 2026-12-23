@@ -5,6 +5,9 @@
 | `tool/content/puzzles.csv` | Selected from the [Lichess puzzle database](https://database.lichess.org/#puzzles), CC0 |
 | `assets/content/catalogue.db`, `manifest.json` | Built from `puzzles.csv` |
 | `assets/content/lessons.json` | Written for BlunderGuard, GPL-3.0 |
+| `tool/content/champions/*.pgn` | World title matches from [Lichess](https://lichess.org/page/world-championships), CC BY-SA 4.0, without comments |
+| `tool/content/champions/matches.json` | Stories and notes written for BlunderGuard |
+| `assets/content/champions.json` | Built from both, CC BY-SA 4.0 |
 | `tool/content/tablebase.json` | Lichess tablebase answers that prove the endgame lessons |
 
 The current selection comes from the database dated 1 December 2026
@@ -24,6 +27,19 @@ dart run tool/content/build_catalogue.dart
 
 A puzzle is kept only if it is legal, any claimed mate is mate, and Stockfish
 finds each solution move clearly better than every alternative.
+
+## Rebuild the title matches
+
+```sh
+dart run tool/content/build_champions.dart <stockfish>
+```
+
+Stockfish evaluates every position and picks the key moments: those where one
+or two moves are clearly better than the rest. That takes about half an hour,
+but evaluated games are kept in `build/champions/`, so changing a text is quick.
+
+To add a match, save its PGN in `tool/content/champions/`, describe it in
+`matches.json`, and add its result to `test/content/champions_test.dart`.
 
 ## Check the lessons
 

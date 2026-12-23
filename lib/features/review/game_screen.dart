@@ -19,6 +19,7 @@ import '../../domain/pgn_import.dart';
 import '../../engine/search.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/position_board.dart';
+import '../board/replay_controls.dart';
 import 'analysis_controller.dart';
 import 'tactic_text.dart';
 
@@ -156,7 +157,7 @@ class _GameReviewState extends ConsumerState<_GameReview> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12,
         children: [
-          _controls(l10n),
+          ReplayControls(ply: _ply, length: _parsed.moves.length, onGo: _go),
           CoachCard(
             title: _ply == 0 ? l10n.startPosition : _parsed.moveLabel(_ply - 1),
             children: [
@@ -178,28 +179,6 @@ class _GameReviewState extends ConsumerState<_GameReview> {
   }
 
   static int _percent(double chance) => (chance * 100).round();
-
-  Widget _controls(AppLocalizations l10n) {
-    final last = _parsed.moves.length;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        for (final (icon, label, target) in [
-          (Icons.first_page, l10n.firstPosition, 0),
-          (Icons.chevron_left, l10n.previousMove, _ply - 1),
-          (Icons.chevron_right, l10n.nextMove, _ply + 1),
-          (Icons.last_page, l10n.lastPosition, last),
-        ])
-          IconButton(
-            onPressed: target < 0 || target > last || target == _ply
-                ? null
-                : () => _go(target),
-            icon: Icon(icon),
-            tooltip: label,
-          ),
-      ],
-    );
-  }
 
   Widget _sideChoice(AppLocalizations l10n) => CoachCard(
     title: l10n.youPlayed,

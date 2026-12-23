@@ -1106,7 +1106,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutText.
   ///
   /// In en, this message translates to:
-  /// **'BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles from the Lichess database.'**
+  /// **'BlunderGuard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles and championship games from Lichess.'**
   String get aboutText;
 
   /// No description provided for @sourceCode.
@@ -1210,6 +1210,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{topic, select, hangingPiece{Picture a coat falling off its hook. Loose pieces drop off.} trappedPiece{Picture a bird in a cage. Close the door before you grab it.} defensiveMove{Picture an umbrella. Open it before the rain starts.} mateIn1{Picture a knock on the king’s door. Try every knock first.} mateIn2{Picture two steps, push and catch. The first check pushes, the second catches.} backRankMate{Picture a king locked in his own cellar. Give yours a window.} fork{Picture a dinner fork with two peas on it. One stab, two targets.} pin{Picture a butterfly pinned to a board. It cannot fly away.} skewer{Picture meat on a skewer. The big piece is in front, the small one behind.} discoveredAttack{Picture a curtain opening. The danger was behind it all along.} capturingDefender{Picture a castle without its guard. Remove the guard and walk in.} deflection{Picture a goalkeeper called away. The goal is empty.} attraction{Picture cheese in a mousetrap. Offer it and snap shut.} exposedKing{Picture a king without a coat in the snow. Keep the cold wind blowing.} kingsideAttack{Picture a crowd at one door. Bring one more than they can hold.} promotion{Picture a runner near the finish. Clear the track.} pawnEndgame{Picture a race. Count the steps before you run.} rookEndgame{Picture a watchdog. It works on open ground, not in its kennel.} queenEndgame{Picture a sheepdog. She drives the king with checks.} minorPieceEndgame{Picture a gatekeeper. One piece on the right square stops every pawn.} other{}}'**
   String topicMemory(String topic);
+
+  /// No description provided for @champions.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from champions'**
+  String get champions;
+
+  /// No description provided for @championGames.
+  ///
+  /// In en, this message translates to:
+  /// **'World championship games'**
+  String get championGames;
+
+  /// No description provided for @championGamesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay the title matches since 2016 and find the key moves yourself.'**
+  String get championGamesHelp;
+
+  /// No description provided for @openTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'World Championship {year}'**
+  String openTitle(String year);
+
+  /// No description provided for @womenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Women’s World Championship {year}'**
+  String womenTitle(String year);
+
+  /// No description provided for @matchScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} in {place}'**
+  String matchScore(String score, String place);
+
+  /// No description provided for @tieBreakScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Tie-break: {score}'**
+  String tieBreakScore(String score);
+
+  /// No description provided for @gameNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Game {number}'**
+  String gameNumber(int number);
+
+  /// No description provided for @tieBreakGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Tie-break {number}'**
+  String tieBreakGame(int number);
+
+  /// No description provided for @gameAndResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{players}, {result}'**
+  String gameAndResult(String players, String result);
+
+  /// No description provided for @famousGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Famous game'**
+  String get famousGame;
+
+  /// No description provided for @keyMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'Key moments'**
+  String get keyMoments;
+
+  /// No description provided for @keyMomentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No key moments to practise} =1{1 key moment} other{{count} key moments}}'**
+  String keyMomentCount(int count);
+
+  /// No description provided for @practiseMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the key moves yourself'**
+  String get practiseMoments;
+
+  /// No description provided for @noKeyMoments.
+  ///
+  /// In en, this message translates to:
+  /// **'This game was so balanced that no single move stood out. Replay it to see how both sides avoid trouble.'**
+  String get noKeyMoments;
+
+  /// No description provided for @momentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {number}, {side, select, white{White} other{Black}} to play'**
+  String momentLabel(int number, String side);
+
+  /// No description provided for @momentProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Key moment {current} of {total}'**
+  String momentProgress(int current, int total);
+
+  /// No description provided for @momentTask.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} is to move. What would you play?'**
+  String momentTask(String player);
+
+  /// No description provided for @sameAsChampion.
+  ///
+  /// In en, this message translates to:
+  /// **'You played the same move as {player}!'**
+  String sameAsChampion(String player);
+
+  /// No description provided for @goodAsChampion.
+  ///
+  /// In en, this message translates to:
+  /// **'Just as good as {player}’s move, {move}.'**
+  String goodAsChampion(String player, String move);
+
+  /// No description provided for @betterThanChampion.
+  ///
+  /// In en, this message translates to:
+  /// **'You found what {player} missed! The game went {move}.'**
+  String betterThanChampion(String player, String move);
+
+  /// No description provided for @championFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} found {move}.'**
+  String championFound(String player, String move);
+
+  /// No description provided for @championMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'The best move was {best}. {player} missed it and played {move}.'**
+  String championMissed(String best, String player, String move);
+
+  /// No description provided for @otherMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Any other move gives away at least {loss}% winning chances.'**
+  String otherMoves(int loss);
+
+  /// No description provided for @bestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Best play: {line}'**
+  String bestLine(String line);
+
+  /// No description provided for @closeApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Close app'**
+  String get closeApp;
 }
 
 class _AppLocalizationsDelegate

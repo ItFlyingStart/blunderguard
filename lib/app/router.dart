@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/puzzle.dart';
+import '../features/champions/champion_game_screen.dart';
+import '../features/champions/matches_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/lesson/lesson_screen.dart';
 import '../features/play/play_screen.dart';
@@ -30,6 +32,10 @@ abstract final class Routes {
   static String topic(PuzzleTopic topic) => '/training/${topic.name}';
   static String calculate(int moves) => '/calculate/$moves';
   static const patterns = '/patterns';
+  static const champions = '/champions';
+  static String match(String id) => '/champions/$id';
+  static String championGame(String match, int index) =>
+      '/champions/$match/$index';
   static String lesson(String id) => '/lesson/$id';
 }
 
@@ -70,6 +76,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.patterns,
         builder: (_, _) => const PatternQuizScreen(),
+      ),
+      GoRoute(path: Routes.champions, builder: (_, _) => const MatchesScreen()),
+      GoRoute(
+        path: '/champions/:id',
+        builder: (_, state) => MatchScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/champions/:id/:game',
+        builder: (_, state) => ChampionGameScreen(
+          matchId: state.pathParameters['id']!,
+          index: int.tryParse(state.pathParameters['game']!) ?? 0,
+        ),
       ),
       GoRoute(
         path: '/lesson/:id',

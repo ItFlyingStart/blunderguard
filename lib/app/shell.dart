@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,10 +28,18 @@ class AppShell extends StatelessWidget {
               : items[shell.currentIndex].$2,
         ),
         actions: [
-          IconButton(
-            onPressed: () => context.push(Routes.settings),
-            icon: const Icon(Icons.settings_outlined),
-            tooltip: l10n.settingsTitle,
+          PopupMenuButton<void>(
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                onTap: () => context.push(Routes.settings),
+                child: _MenuLine(Icons.settings_outlined, l10n.settingsTitle),
+              ),
+              // Games and exercises are saved as they go, so nothing is lost.
+              PopupMenuItem(
+                onTap: SystemNavigator.pop,
+                child: _MenuLine(Icons.close, l10n.closeApp),
+              ),
+            ],
           ),
         ],
       ),
@@ -46,4 +55,20 @@ class AppShell extends StatelessWidget {
       ),
     );
   }
+}
+
+class _MenuLine extends StatelessWidget {
+  const _MenuLine(this.icon, this.text);
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: 12,
+    children: [
+      Icon(icon),
+      Flexible(child: Text(text)),
+    ],
+  );
 }

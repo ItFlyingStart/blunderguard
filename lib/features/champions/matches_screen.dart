@@ -1,0 +1,146 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/artwork.dart';
+import '../../app/async_view.dart';
+import '../../app/providers.dart';
+import '../../app/router.dart';
+import '../../app/theme.dart';
+import '../../domain/champions.dart';
+import '../../l10n/app_localizations.dart';
+
+String matchTitle(AppLocalizations l10n, ChampionMatch match) => match.women
+    ? l10n.womenTitle('${match.year}')
+    : l10n.openTitle('${match.year}');
+
+String championGameTitle(AppLocalizations l10n, ChampionGame game) =>
+    game.tieBreak ? l10n.tieBreakGame(game.round) : l10n.gameNumber(game.round);
+
+String championResult(String result) => switch (result) {
+  '1-0' => '1–0',
+  '0-1' => '0–1',
+  _ => '½–½',
+};
+
+String _score(ChampionMatch match, {bool tieBreak = false}) => [
+  for (final player in match.players)
+    switch (match.points(player, tieBreak: tieBreak)) {
+      0.5 => '½',
+      final points => '${points.floor()}${points % 1 == 0 ? '' : '½'}',
+    },
+].join('–');
+
+/// Every world title match, the latest first.
+class MatchesScreen extends ConsumerWidget {
+  const MatchesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.championGames)),
+      body: SafeArea(
+        child: AsyncView(
+          value: ref.watch(championsProvider),
+          onRetry: () => ref.invalidate(championsProvider),
+          builder: (matches) => ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              for (final match in matches)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: const RoundIcon(
+                      Icons.emoji_events,
+                      color: AppColors.gold,
+                    ),
+                    title: Text(match.players.join(' – ')),
+                    subtitle: Text(
+                      '${matchTitle(l10n, match)}\n'
+                      '${l10n.matchScore(_score(match), match.place.forLanguage(language))}',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () =>
+                        unawaited(context.push(Routes.match(match.id))),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The story of one match and a list of its games.
+class MatchScreen extends ConsumerWidget {
+  const MatchScreen({required this.id, super.key});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    final match = ref
+        .watch(championsProvider)
+        .whenData((all) => all.firstWhere((m) => m.id == id));
+    return Scaffold(
+      appBar: AppBar(title: Text(match.value?.players.join(' – ') ?? '')),
+      body: SafeArea(
+        child: AsyncView(
+          value: match,
+          onRetry: () => ref.invalidate(championsProvider),
+          builder: (match) => ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              CoachCard(
+                title: matchTitle(l10n, match),
+                children: [
+                  Text(
+                    l10n.matchScore(
+                      _score(match),
+                      match.place.forLanguage(language),
+                    ),
+                  ),
+                  if (match.hasTieBreak)
+                    Text(l10n.tieBreakScore(_score(match, tieBreak: true))),
+                  Text(match.story.forLanguage(language)),
+                ],
+              ),
+              const SizedBox(height: 12),
+              for (final (index, game) in match.games.indexed)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    title: Text(
+                      '${championGameTitle(l10n, game)} · '
+                      '${championResult(game.result)}',
+                    ),
+                    subtitle: Text(
+                      '${l10n.gameTitle(game.white, game.black)}\n'
+                      '${l10n.keyMomentCount(game.moments.length)}',
+                    ),
+                    trailing: game.note == null
+                        ? const Icon(Icons.chevron_right)
+                        : Icon(
+                            Icons.star,
+                            color: AppColors.gold,
+                            semanticLabel: l10n.famousGame,
+                          ),
+                    onTap: () => unawaited(
+                      context.push(Routes.championGame(match.id, index)),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

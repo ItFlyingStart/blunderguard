@@ -793,7 +793,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aboutText =>
-      'BlunderGuard is vrije software onder de GNU General Public License, versie 3. Schaakanalyse door Stockfish. Puzzels uit de database van Lichess.';
+      'BlunderGuard is vrije software onder de GNU General Public License, versie 3. Schaakanalyse door Stockfish. Puzzels en kampioenspartijen van Lichess.';
 
   @override
   String sourceCode(String url) {
@@ -890,4 +890,131 @@ class AppLocalizationsNl extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get champions => 'Leer van kampioenen';
+
+  @override
+  String get championGames => 'Partijen om de wereldtitel';
+
+  @override
+  String get championGamesHelp =>
+      'Speel de titelmatches sinds 2016 na en vind zelf de belangrijkste zetten.';
+
+  @override
+  String openTitle(String year) {
+    return 'Wereldkampioenschap $year';
+  }
+
+  @override
+  String womenTitle(String year) {
+    return 'Wereldkampioenschap vrouwen $year';
+  }
+
+  @override
+  String matchScore(String score, String place) {
+    return '$score in $place';
+  }
+
+  @override
+  String tieBreakScore(String score) {
+    return 'Tiebreak: $score';
+  }
+
+  @override
+  String gameNumber(int number) {
+    return 'Partij $number';
+  }
+
+  @override
+  String tieBreakGame(int number) {
+    return 'Tiebreak $number';
+  }
+
+  @override
+  String gameAndResult(String players, String result) {
+    return '$players, $result';
+  }
+
+  @override
+  String get famousGame => 'Beroemde partij';
+
+  @override
+  String get keyMoments => 'Sleutelmomenten';
+
+  @override
+  String keyMomentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sleutelmomenten',
+      one: '1 sleutelmoment',
+      zero: 'Geen sleutelmomenten om te oefenen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get practiseMoments => 'Vind zelf de sleutelzetten';
+
+  @override
+  String get noKeyMoments =>
+      'Deze partij was zo in evenwicht dat geen enkele zet eruit sprong. Speel hem na en zie hoe beide spelers problemen voorkomen.';
+
+  @override
+  String momentLabel(int number, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {
+      'white': 'wit',
+      'other': 'zwart',
+    });
+    return 'Zet $number, $_temp0 aan zet';
+  }
+
+  @override
+  String momentProgress(int current, int total) {
+    return 'Sleutelmoment $current van $total';
+  }
+
+  @override
+  String momentTask(String player) {
+    return '$player is aan zet. Wat zou jij spelen?';
+  }
+
+  @override
+  String sameAsChampion(String player) {
+    return 'Je speelde dezelfde zet als $player!';
+  }
+
+  @override
+  String goodAsChampion(String player, String move) {
+    return 'Net zo goed als de zet van $player, $move.';
+  }
+
+  @override
+  String betterThanChampion(String player, String move) {
+    return 'Jij vond wat $player miste! In de partij volgde $move.';
+  }
+
+  @override
+  String championFound(String player, String move) {
+    return '$player vond $move.';
+  }
+
+  @override
+  String championMissed(String best, String player, String move) {
+    return 'De beste zet was $best. $player miste die en speelde $move.';
+  }
+
+  @override
+  String otherMoves(int loss) {
+    return 'Elke andere zet kost minstens $loss% winstkans.';
+  }
+
+  @override
+  String bestLine(String line) {
+    return 'Beste voortzetting: $line';
+  }
+
+  @override
+  String get closeApp => 'App sluiten';
 }

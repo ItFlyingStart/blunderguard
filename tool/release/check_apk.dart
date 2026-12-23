@@ -11,6 +11,7 @@ const maxMegabytes = 40;
 const _required = [
   'assets/flutter_assets/LICENSE',
   'assets/flutter_assets/assets/content/catalogue.db',
+  'assets/flutter_assets/assets/content/champions.json',
   'assets/flutter_assets/assets/content/lessons.json',
   'assets/flutter_assets/assets/images/home.webp',
   'libmultistockfish_light.so',
