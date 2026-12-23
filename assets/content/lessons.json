@@ -1,0 +1,641 @@
+[
+  {
+    "id": "opponent-threat",
+    "section": "threats",
+    "title": {
+      "en": "What is the threat?",
+      "nl": "Wat is de dreiging?"
+    },
+    "rule": {
+      "en": "Before you move, ask what your opponent wants to do next.",
+      "nl": "Vraag je vóór elke zet af wat je tegenstander wil doen."
+    },
+    "steps": [
+      {
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+        "goal": "stopMate",
+        "text": {
+          "en": "White's queen and bishop both aim at f7. Find a move that stops checkmate.",
+          "nl": "De witte dame en loper richten zich allebei op f7. Zoek een zet die schaakmat voorkomt."
+        },
+        "success": {
+          "en": "Now Qxf7 is no longer checkmate.",
+          "nl": "Nu is Dxf7 geen schaakmat meer."
+        }
+      }
+    ]
+  },
+  {
+    "id": "loose-piece",
+    "section": "threats",
+    "title": {
+      "en": "Loose pieces",
+      "nl": "Ongedekte stukken"
+    },
+    "rule": {
+      "en": "Loose pieces get lost. Look for a check that also attacks one.",
+      "nl": "Ongedekte stukken gaan verloren. Zoek een schaak dat er ook een aanvalt."
+    },
+    "steps": [
+      {
+        "fen": "4k3/p4ppp/5q2/8/1b6/8/PP3PPP/3Q2K1 w - - 0 1",
+        "goal": "move",
+        "claim": "best",
+        "accept": [
+          "d1a4"
+        ],
+        "text": {
+          "en": "Nothing defends the bishop on b4. Attack it with a check.",
+          "nl": "Niets verdedigt de loper op b4. Val hem aan met schaak."
+        },
+        "success": {
+          "en": "The king must deal with the check, and then you take the bishop.",
+          "nl": "De koning moet het schaak opheffen en daarna sla je de loper."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fork",
+    "section": "middlegame",
+    "title": {
+      "en": "The fork",
+      "nl": "De vork"
+    },
+    "rule": {
+      "en": "A fork attacks two pieces with one move. Look for knight checks first.",
+      "nl": "Een vork valt met één zet twee stukken aan. Kijk eerst naar paardschaaks."
+    },
+    "steps": [
+      {
+        "fen": "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1",
+        "goal": "move",
+        "claim": "best",
+        "accept": [
+          "d5e7"
+        ],
+        "text": {
+          "en": "Attack the king and queen at the same time.",
+          "nl": "Val de koning en de dame tegelijk aan."
+        },
+        "success": {
+          "en": "The king has to move, so the knight takes the queen.",
+          "nl": "De koning moet weg, dus het paard slaat de dame."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pin",
+    "section": "middlegame",
+    "title": {
+      "en": "The pin",
+      "nl": "De penning"
+    },
+    "rule": {
+      "en": "A piece pinned to its king cannot leave the line.",
+      "nl": "Een stuk dat voor zijn koning gepend staat, mag de lijn niet verlaten."
+    },
+    "steps": [
+      {
+        "fen": "4k3/5pp1/8/4q3/8/8/PP3KPP/7R w - - 0 1",
+        "goal": "move",
+        "claim": "best",
+        "accept": [
+          "h1e1"
+        ],
+        "text": {
+          "en": "The black queen and king stand on the same file. Use that.",
+          "nl": "De zwarte dame en koning staan op dezelfde lijn. Maak daar gebruik van."
+        },
+        "success": {
+          "en": "The queen cannot leave the e-file. Your king protects the rook, so the queen is lost.",
+          "nl": "De dame mag de e-lijn niet verlaten. Je koning dekt de toren, dus de dame gaat verloren."
+        }
+      }
+    ]
+  },
+  {
+    "id": "remove-defender",
+    "section": "middlegame",
+    "title": {
+      "en": "Remove the defender",
+      "nl": "Schakel de verdediger uit"
+    },
+    "rule": {
+      "en": "If a piece has one defender, try to capture that defender.",
+      "nl": "Heeft een stuk maar één verdediger, probeer die dan te slaan."
+    },
+    "steps": [
+      {
+        "fen": "6k1/pp3ppp/2n5/1B6/3b4/8/5PPP/3R2K1 w - - 0 1",
+        "goal": "move",
+        "claim": "best",
+        "accept": [
+          "b5c6"
+        ],
+        "text": {
+          "en": "Only the knight on c6 defends the bishop on d4. What do you do first?",
+          "nl": "Alleen het paard op c6 verdedigt de loper op d4. Wat doe je eerst?"
+        },
+        "success": {
+          "en": "With the knight gone, your rook wins the bishop.",
+          "nl": "Nu het paard weg is, wint je toren de loper."
+        }
+      }
+    ]
+  },
+  {
+    "id": "candidate-moves",
+    "section": "middlegame",
+    "title": {
+      "en": "Compare candidate moves",
+      "nl": "Vergelijk kandidaatzetten"
+    },
+    "rule": {
+      "en": "When you see a good move, look for a better one.",
+      "nl": "Zie je een goede zet, zoek dan een betere."
+    },
+    "steps": [
+      {
+        "fen": "6k1/5ppp/8/8/3q4/8/5PPP/3RR1K1 w - - 0 1",
+        "goal": "mate",
+        "text": {
+          "en": "You can win the queen on d4. Is there something even better?",
+          "nl": "Je kunt de dame op d4 winnen. Is er iets nog beters?"
+        },
+        "success": {
+          "en": "Checkmate beats winning a queen. That is why you check every forcing move first.",
+          "nl": "Schaakmat is beter dan damewinst. Bekijk daarom eerst alle dwingende zetten."
+        }
+      }
+    ]
+  },
+  {
+    "id": "king-safety",
+    "section": "middlegame",
+    "title": {
+      "en": "Give your king air",
+      "nl": "Geef je koning lucht"
+    },
+    "rule": {
+      "en": "Before your rooks leave the first rank, make sure your king has an escape square.",
+      "nl": "Zorg voor een vluchtveld voordat je torens de onderste rij verlaten."
+    },
+    "steps": [
+      {
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+        "goal": "mate",
+        "text": {
+          "en": "Black's own pawns block the king. Give checkmate.",
+          "nl": "De eigen pionnen sluiten de zwarte koning in. Geef schaakmat."
+        },
+        "success": {
+          "en": "This is a back-rank mate.",
+          "nl": "Dit heet mat op de onderste rij."
+        }
+      },
+      {
+        "fen": "4r1k1/5ppp/8/8/8/P7/1R3PPP/6K1 w - - 0 1",
+        "goal": "stopMate",
+        "text": {
+          "en": "Now you are the one in danger. Stop the back-rank mate.",
+          "nl": "Nu loop jij gevaar. Voorkom het mat op de onderste rij."
+        },
+        "success": {
+          "en": "Your king is safe. A pawn move such as h3 solves the problem for good.",
+          "nl": "Je koning is veilig. Een pionzet zoals h3 lost het probleem blijvend op."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pawn-breakthrough",
+    "section": "middlegame",
+    "title": {
+      "en": "The pawn breakthrough",
+      "nl": "De pionnendoorbraak"
+    },
+    "rule": {
+      "en": "Pawn structure decides who can make a passed pawn.",
+      "nl": "De pionnenstructuur bepaalt wie een vrijpion kan maken."
+    },
+    "steps": [
+      {
+        "fen": "8/ppp5/8/PPP3k1/8/8/8/7K w - - 0 1",
+        "goal": "move",
+        "claim": "best",
+        "accept": [
+          "b5b6"
+        ],
+        "text": {
+          "en": "Three pawns face three pawns. Give up two of them to create a passed pawn.",
+          "nl": "Drie pionnen staan tegenover drie pionnen. Offer er twee om een vrijpion te krijgen."
+        },
+        "success": {
+          "en": "However Black takes, one of your other pawns gets through.",
+          "nl": "Hoe zwart ook slaat, een van je andere pionnen komt erdoor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "ladder-mate",
+    "section": "endgame",
+    "title": {
+      "en": "The ladder mate",
+      "nl": "Trapmat"
+    },
+    "rule": {
+      "en": "One rook guards a rank while the other gives check.",
+      "nl": "De ene toren bewaakt een rij en de andere geeft schaak."
+    },
+    "steps": [
+      {
+        "fen": "8/8/6k1/8/8/8/R7/1R4K1 w - - 0 1",
+        "goal": "watch",
+        "claim": "win",
+        "line": [
+          "a2a5",
+          "g6f6",
+          "b1b6",
+          "f6e7",
+          "a5a7",
+          "e7d8",
+          "b6b8"
+        ],
+        "text": {
+          "en": "The rooks take turns and push the king to the edge.",
+          "nl": "De torens wisselen elkaar af en drijven de koning naar de rand."
+        }
+      },
+      {
+        "fen": "7k/R7/1R6/8/8/8/8/K7 w - - 0 1",
+        "goal": "mate",
+        "text": {
+          "en": "Finish the ladder.",
+          "nl": "Maak de trap af."
+        },
+        "success": {
+          "en": "One rook covers the seventh rank and the other gives mate on the eighth.",
+          "nl": "De ene toren bewaakt de zevende rij en de andere geeft mat op de achtste."
+        }
+      }
+    ]
+  },
+  {
+    "id": "queen-mate",
+    "section": "endgame",
+    "title": {
+      "en": "Mate with king and queen",
+      "nl": "Mat met koning en dame"
+    },
+    "rule": {
+      "en": "Bring your king close, then give mate. Beware of stalemate.",
+      "nl": "Breng eerst je koning dichterbij en geef dan mat. Pas op voor pat."
+    },
+    "steps": [
+      {
+        "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+        "goal": "mate",
+        "text": {
+          "en": "Give checkmate. Your king must protect the queen.",
+          "nl": "Geef schaakmat. Je koning moet de dame dekken."
+        },
+        "success": {
+          "en": "Your king protects the queen, so Black cannot take her.",
+          "nl": "Je koning dekt de dame, dus zwart kan haar niet slaan."
+        }
+      },
+      {
+        "fen": "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1",
+        "goal": "mate",
+        "text": {
+          "en": "There is more than one mate here. Find one.",
+          "nl": "Hier is meer dan één mat mogelijk. Vind er een."
+        },
+        "success": {
+          "en": "Any checkmate is good enough.",
+          "nl": "Elk schaakmat is goed."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rook-mate",
+    "section": "endgame",
+    "title": {
+      "en": "Mate with king and rook",
+      "nl": "Mat met koning en toren"
+    },
+    "rule": {
+      "en": "Put the kings face to face, then give check from the side.",
+      "nl": "Zet de koningen tegenover elkaar en geef dan schaak vanaf de zijkant."
+    },
+    "steps": [
+      {
+        "fen": "6k1/R7/5K2/8/8/8/8/8 w - - 0 1",
+        "goal": "watch",
+        "claim": "win",
+        "line": [
+          "a7b7",
+          "g8h8",
+          "f6g6",
+          "h8g8",
+          "b7b8"
+        ],
+        "text": {
+          "en": "A quiet waiting move forces the king into position.",
+          "nl": "Een rustige wachtzet dwingt de koning naar het juiste veld."
+        }
+      },
+      {
+        "fen": "6k1/8/6K1/8/8/8/8/R7 w - - 0 1",
+        "goal": "mate",
+        "text": {
+          "en": "The kings face each other. Give mate.",
+          "nl": "De koningen staan tegenover elkaar. Geef mat."
+        },
+        "success": {
+          "en": "Your king covers every square in front of Black's king.",
+          "nl": "Je koning bewaakt alle velden voor de zwarte koning."
+        }
+      }
+    ]
+  },
+  {
+    "id": "opposition",
+    "section": "endgame",
+    "title": {
+      "en": "The opposition",
+      "nl": "De oppositie"
+    },
+    "rule": {
+      "en": "When kings face each other, the side that does not have to move is better off.",
+      "nl": "Staan de koningen tegenover elkaar, dan is het gunstig als de ander moet zetten."
+    },
+    "steps": [
+      {
+        "fen": "8/4k3/8/8/4PK2/8/8/8 w - - 0 1",
+        "goal": "move",
+        "claim": "win",
+        "accept": [
+          "f4e5"
+        ],
+        "text": {
+          "en": "Put your king in front of the pawn, facing Black's king.",
+          "nl": "Zet je koning voor de pion, tegenover de zwarte koning."
+        },
+        "success": {
+          "en": "Black must move, so the king has to step aside and let yours through.",
+          "nl": "Zwart moet zetten. De koning gaat dus opzij en laat de jouwe door."
+        }
+      },
+      {
+        "fen": "8/4k3/4P3/3K4/8/8/8/8 b - - 0 1",
+        "goal": "move",
+        "claim": "draw",
+        "accept": [
+          "e7e8"
+        ],
+        "text": {
+          "en": "Now defend. Only one king move draws.",
+          "nl": "Nu verdedig jij. Maar één koningszet houdt remise."
+        },
+        "success": {
+          "en": "Step straight back. If White's king comes forward, you can face it.",
+          "nl": "Ga recht achteruit. Komt de witte koning naar voren, dan kun je ertegenover gaan staan."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pawn-square",
+    "section": "endgame",
+    "title": {
+      "en": "The square of the pawn",
+      "nl": "Het vierkant van de pion"
+    },
+    "rule": {
+      "en": "If the king can step into the pawn's square, it catches the pawn.",
+      "nl": "Kan de koning het vierkant van de pion binnenstappen, dan haalt hij de pion in."
+    },
+    "steps": [
+      {
+        "fen": "8/8/8/1P3k2/8/8/8/7K w - - 0 1",
+        "goal": "move",
+        "claim": "win",
+        "accept": [
+          "b5b6"
+        ],
+        "text": {
+          "en": "Can the pawn win the race? Act now.",
+          "nl": "Wint de pion de race? Doe het nu."
+        },
+        "success": {
+          "en": "The king is one step too late.",
+          "nl": "De koning komt één stap te laat."
+        }
+      },
+      {
+        "fen": "8/8/8/1P3k2/8/8/8/7K b - - 0 1",
+        "goal": "move",
+        "claim": "draw",
+        "accept": [
+          "f5e6",
+          "f5e5"
+        ],
+        "text": {
+          "en": "The same position, but you are Black. Catch the pawn.",
+          "nl": "Dezelfde stelling, maar jij hebt zwart. Haal de pion in."
+        },
+        "success": {
+          "en": "Your king is inside the square and catches the pawn.",
+          "nl": "Je koning staat in het vierkant en haalt de pion in."
+        }
+      }
+    ]
+  },
+  {
+    "id": "active-rook",
+    "section": "endgame",
+    "title": {
+      "en": "Use your rook actively",
+      "nl": "Gebruik je toren actief"
+    },
+    "rule": {
+      "en": "A rook is strongest when it can give checks from a distance.",
+      "nl": "Een toren is het sterkst als hij van afstand schaak kan geven."
+    },
+    "steps": [
+      {
+        "fen": "R7/P4k2/8/8/8/8/6K1/r7 w - - 0 1",
+        "goal": "move",
+        "claim": "win",
+        "accept": [
+          "a8h8"
+        ],
+        "text": {
+          "en": "Your rook blocks your own pawn. Find the winning idea.",
+          "nl": "Je toren staat je eigen pion in de weg. Vind het winnende idee."
+        },
+        "success": {
+          "en": "If Black takes the pawn, Rh7+ wins the rook behind the king.",
+          "nl": "Slaat zwart de pion, dan wint Th7+ de toren achter de koning."
+        }
+      }
+    ]
+  },
+  {
+    "id": "lucena",
+    "section": "endgame",
+    "title": {
+      "en": "Lucena: build a bridge",
+      "nl": "Lucena: bouw een brug"
+    },
+    "rule": {
+      "en": "With your king in front of the pawn, use your rook to block the checks.",
+      "nl": "Staat je koning voor de pion, gebruik je toren dan om de schaaks te blokkeren."
+    },
+    "steps": [
+      {
+        "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+        "goal": "watch",
+        "claim": "win",
+        "line": [
+          "c1d1",
+          "d8e7",
+          "d1d4",
+          "a2a1",
+          "b8c7",
+          "a1c1",
+          "c7b6",
+          "c1b1",
+          "b6c6",
+          "b1c1",
+          "c6b5",
+          "c1b1",
+          "d4b4"
+        ],
+        "text": {
+          "en": "Drive the king away, then put the rook on the fourth rank. It will block the last check.",
+          "nl": "Verdrijf de koning en zet je toren op de vierde rij. Daar blokkeert hij het laatste schaak."
+        }
+      },
+      {
+        "fen": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 0 1",
+        "goal": "move",
+        "claim": "win",
+        "accept": [
+          "c6b5"
+        ],
+        "alsoWorks": [
+          "c6b6",
+          "c6d5"
+        ],
+        "text": {
+          "en": "Black checks from behind. Walk towards your rook.",
+          "nl": "Zwart geeft schaak van achteren. Loop naar je toren toe."
+        },
+        "success": {
+          "en": "Next, your rook blocks the check and the pawn promotes.",
+          "nl": "Straks blokkeert je toren het schaak en promoveert de pion."
+        }
+      }
+    ]
+  },
+  {
+    "id": "philidor",
+    "section": "endgame",
+    "title": {
+      "en": "Philidor: hold the draw",
+      "nl": "Philidor: houd remise"
+    },
+    "rule": {
+      "en": "Keep your rook on the sixth rank until the pawn advances. Then check from behind.",
+      "nl": "Houd je toren op de zesde rij tot de pion oprukt. Geef daarna schaak van achteren."
+    },
+    "steps": [
+      {
+        "fen": "4k3/7R/8/3KP3/8/r7/8/8 b - - 0 1",
+        "goal": "move",
+        "claim": "draw",
+        "accept": [
+          "a3a6"
+        ],
+        "alsoWorks": [
+          "a3a1",
+          "a3a2",
+          "a3a4",
+          "a3a5",
+          "a3b3",
+          "a3c3",
+          "a3e3",
+          "a3f3",
+          "a3g3",
+          "e8d8",
+          "e8f8"
+        ],
+        "text": {
+          "en": "Stop White's king from reaching the sixth rank.",
+          "nl": "Voorkom dat de witte koning de zesde rij bereikt."
+        },
+        "success": {
+          "en": "The rook on the sixth rank keeps the king out.",
+          "nl": "De toren op de zesde rij houdt de koning tegen."
+        }
+      },
+      {
+        "fen": "4k3/7R/r3P3/3K4/8/8/8/8 b - - 0 1",
+        "goal": "move",
+        "claim": "draw",
+        "accept": [
+          "a6a1"
+        ],
+        "alsoWorks": [
+          "a6a2",
+          "a6a3",
+          "a6a4",
+          "a6a5",
+          "a6b6",
+          "e8d8",
+          "e8f8"
+        ],
+        "text": {
+          "en": "The pawn has advanced, so the king has no shelter. Go behind it.",
+          "nl": "De pion is opgerukt, dus de koning kan nergens schuilen. Ga erachter staan."
+        },
+        "success": {
+          "en": "Now you can keep giving checks from a distance.",
+          "nl": "Nu kun je van afstand schaak blijven geven."
+        }
+      }
+    ]
+  },
+  {
+    "id": "best-reply",
+    "section": "review",
+    "title": {
+      "en": "Find the strongest reply",
+      "nl": "Zoek het sterkste antwoord"
+    },
+    "rule": {
+      "en": "After choosing a move, look for your opponent's best answer before you play it.",
+      "nl": "Zoek na je keuze eerst het beste antwoord van je tegenstander en speel dan pas."
+    },
+    "steps": [
+      {
+        "fen": "3r2k1/5ppp/8/8/8/1p6/5PPP/1R4K1 w - - 0 1",
+        "goal": "stopMate",
+        "text": {
+          "en": "The pawn on b3 looks free. What would Black reply? Play a safe move.",
+          "nl": "De pion op b3 lijkt gratis. Wat zou zwart antwoorden? Doe een veilige zet."
+        },
+        "success": {
+          "en": "Taking on b3 would have allowed Rd1 mate.",
+          "nl": "Slaan op b3 had Td1 mat toegelaten."
+        }
+      }
+    ]
+  }
+]

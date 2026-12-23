@@ -1,0 +1,37 @@
+# Bundled content
+
+| File | Origin |
+|---|---|
+| `tool/content/puzzles.csv` | Selected from the [Lichess puzzle database](https://database.lichess.org/#puzzles), CC0 |
+| `assets/content/catalogue.db`, `manifest.json` | Built from `puzzles.csv` |
+| `assets/content/lessons.json` | Written for BlunderGuard, GPL-3.0 |
+| `tool/content/tablebase.json` | Lichess tablebase answers that prove the endgame lessons |
+
+The current selection comes from the database dated 1 December 2026
+(SHA-256 `5ca83388981ff2f480ebc2e18f532bef820ec89312ec0583cd5c19a9d52ef12a`).
+It was checked with Stockfish 19.
+
+## Rebuild the puzzles
+
+You need `lichess_db_puzzle.csv.zst`, a desktop Stockfish, and Python with the
+`zstandard` package.
+
+```sh
+python tool/content/select_candidates.py lichess_db_puzzle.csv.zst candidates.csv
+dart run tool/content/verify_puzzles.dart <stockfish> candidates.csv tool/content/puzzles.csv
+dart run tool/content/build_catalogue.dart
+```
+
+A puzzle is kept only if it is legal, any claimed mate is mate, and Stockfish
+finds each solution move clearly better than every alternative.
+
+## Check the lessons
+
+After changing `lessons.json`:
+
+```sh
+dart run tool/content/verify_lessons.dart <stockfish>
+```
+
+This needs an internet connection for the tablebase. `flutter test` then
+compares the lessons with the recorded answers, without a connection.

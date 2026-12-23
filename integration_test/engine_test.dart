@@ -1,6 +1,6 @@
 import 'package:blunderguard/engine/engine_service.dart';
 import 'package:blunderguard/engine/search.dart';
-import 'package:blunderguard/engine/uci_transport.dart';
+import 'package:blunderguard/engine/stockfish_transport.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';

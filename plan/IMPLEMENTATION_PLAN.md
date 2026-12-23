@@ -84,6 +84,8 @@ Each milestone is a branch and pull request, and is finished only when its check
 3. Write the result to a compact SQLite asset with source and licence recorded.
 4. Write short lessons for the curriculum. Verify every lesson position, including Lucena and Philidor, by engine or tablebase.
 
+**Result:** 4,958 puzzles over 20 topics and 4 rating bands, and 17 lessons in English and Dutch. Only easy trapped-piece puzzles (600–900) fell short: 21 instead of 63 met the quality limits.
+
 **Done when:** 100% of bundled puzzles replay legally, claimed mates are mate, and a rebuild from the same input gives the same content.
 
 ### M2. Trainer and memory

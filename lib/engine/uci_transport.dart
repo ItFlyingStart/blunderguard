@@ -1,5 +1,3 @@
-import 'package:multistockfish/multistockfish.dart';
-
 /// A running UCI engine process, reduced to lines in and lines out.
 ///
 /// The real implementation only works on Android and iOS. Tests on the host use
@@ -15,22 +13,3 @@ abstract interface class UciTransport {
 }
 
 typedef UciTransportFactory = Future<UciTransport> Function();
-
-/// Stockfish with its small embedded network, so it needs no download.
-class StockfishTransport implements UciTransport {
-  StockfishTransport._(this._engine);
-
-  final Stockfish _engine;
-
-  static Future<UciTransport> start() async =>
-      StockfishTransport._(await Stockfish.create());
-
-  @override
-  Stream<String> get lines => _engine.stdout;
-
-  @override
-  void send(String command) => _engine.stdin = command;
-
-  @override
-  Future<void> dispose() => _engine.dispose();
-}
