@@ -10,8 +10,14 @@ void main() {
   late TestApp app;
   setUp(() => app = TestApp());
 
-  Future<void> openTopic(WidgetTester tester, String name) async {
+  Future<void> openTopic(
+    WidgetTester tester,
+    String name, {
+    String category = 'Puzzles by topic',
+  }) async {
     await tester.tap(navigation(1));
+    await tester.pumpAndSettle();
+    await tapText(tester, category);
     await tester.pumpAndSettle();
     await tapText(tester, name);
     await tester.pumpAndSettle(const Duration(milliseconds: 700));
@@ -136,7 +142,7 @@ void main() {
     await app.pump(tester);
     await tester.tap(navigation(1));
     await tester.pumpAndSettle();
-    await tapText(tester, 'Endgame');
+    await tapText(tester, 'Lessons');
     await tester.pumpAndSettle();
     await tapText(tester, 'Philidor: hold the draw');
     await tester.pumpAndSettle();
@@ -152,6 +158,9 @@ void main() {
     await tester.tap(find.text('Finish'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(RegExp(r'^1 of \d+ done$')), findsOneWidget);
   });
 
   testWidgets('the trainer fits small, wide and large-text screens', (
@@ -182,7 +191,11 @@ void main() {
     tester,
   ) async {
     await app.pump(tester);
-    await openTopic(tester, 'Calculate 2 moves ahead');
+    await openTopic(
+      tester,
+      'Calculate 2 moves ahead',
+      category: 'Calculate and remember',
+    );
     PositionBoard board() => tester.widget(find.byType(PositionBoard));
     final start = board().position.fen;
     await playMove(tester, 'd5e7');
@@ -201,7 +214,11 @@ void main() {
     tester,
   ) async {
     await app.pump(tester);
-    await openTopic(tester, 'Calculate 2 moves ahead');
+    await openTopic(
+      tester,
+      'Calculate 2 moves ahead',
+      category: 'Calculate and remember',
+    );
     await playMove(tester, 'd5e7');
     await tapText(tester, 'Show the pieces');
     await tester.pumpAndSettle();
@@ -212,7 +229,11 @@ void main() {
   testWidgets('calculating works with TalkBack', (tester) async {
     final semantics = tester.ensureSemantics();
     await app.pump(tester);
-    await openTopic(tester, 'Calculate 2 moves ahead');
+    await openTopic(
+      tester,
+      'Calculate 2 moves ahead',
+      category: 'Calculate and remember',
+    );
     for (final square in ['d5, white knight', 'e7, empty', 'e7, empty']) {
       tester.semantics.tap(find.semantics.byLabel(square));
       await tester.pumpAndSettle();
@@ -225,7 +246,11 @@ void main() {
 
   testWidgets('the pattern quiz explains the answer', (tester) async {
     await app.pump(tester);
-    await openTopic(tester, 'Recognise the pattern');
+    await openTopic(
+      tester,
+      'Recognise the pattern',
+      category: 'Calculate and remember',
+    );
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tapText(tester, 'Forks');
     await tester.pumpAndSettle();

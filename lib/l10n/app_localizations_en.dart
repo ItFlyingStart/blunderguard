@@ -887,14 +887,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get champions => 'Learn from champions';
-
-  @override
   String get championGames => 'World championship games';
-
-  @override
-  String get championGamesHelp =>
-      'Replay the title matches since 2016 and find the key moves yourself.';
 
   @override
   String openTitle(String year) {
@@ -1025,14 +1018,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get momentMissed => 'Not found yet';
 
   @override
-  String get basics => 'Start here';
-
-  @override
   String get notation => 'Read and write moves';
-
-  @override
-  String get notationHelp =>
-      'Learn to read and write moves such as Nf3 and O-O in seven short games.';
 
   @override
   String get notationIntro =>
@@ -1268,14 +1254,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get repetition => 'Repeat until it sticks';
-
-  @override
   String get woodpecker => 'Woodpecker training';
-
-  @override
-  String get woodpeckerHelp =>
-      'One set of puzzles, again and again, faster every round.';
 
   @override
   String get woodpeckerIntro =>
@@ -1300,7 +1279,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(level, {
       'easy': 'Easy',
       'medium': 'Medium',
-      'other': 'Hard',
+      'hard': 'Hard',
+      'expert': 'Very hard',
+      'other': 'Master',
     });
     return '$_temp0';
   }
@@ -1413,5 +1394,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String woodpeckerTimeBefore(String now, String before) {
     return '$now. Last round: $before.';
+  }
+
+  @override
+  String woodpeckerRatings(int from, int to) {
+    return 'Puzzle rating $from to $to';
+  }
+
+  @override
+  String trainMotto(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'notation': 'Seven short games',
+      'lessons': 'One idea at a time',
+      'topics': '20 patterns to know',
+      'woodpecker': 'Faster every round',
+      'ahead': 'See it before you play it',
+      'other': 'Find the key moves',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String topicGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'safety': 'Keep your pieces safe',
+      'mate': 'Checkmate',
+      'tactics': 'Win material',
+      'other': 'Endgames',
+    });
+    return '$_temp0';
   }
 }

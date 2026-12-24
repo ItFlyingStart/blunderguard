@@ -42,7 +42,10 @@ for topic, themes in TOPICS.items():
     for theme in themes:
         TOPICS_BY_THEME.setdefault(theme, []).append(topic)
 
-BANDS = [(600, 900), (900, 1200), (1200, 1500), (1500, 1800)]
+BANDS = [(600, 900), (900, 1200), (1200, 1500), (1500, 1800),
+         (1800, 2100), (2100, 2400)]
+# These choose first, so that adding harder bands does not change them.
+FIRST_BANDS = 4
 CANDIDATES_PER_CELL = 90
 # Kept while reading, so that puzzles claimed by another topic can be replaced.
 POOL_PER_CELL = 900
@@ -84,10 +87,10 @@ def main(source, target):
                     elif entry > pool[0]:
                         heapq.heapreplace(pool, entry)
 
-    # The scarcest cells choose first. One puzzle per game and position.
+    # Then the scarcest cells choose first. One puzzle per game and position.
     seen = set()
     chosen = {}
-    for cell in sorted(pools, key=lambda c: (len(pools[c]), c)):
+    for cell in sorted(pools, key=lambda c: (c[1] >= FIRST_BANDS, len(pools[c]), c)):
         picked = chosen[cell] = []
         for _, row in sorted(pools[cell], reverse=True):
             game = row[8].split("#")[0].removesuffix("/black")

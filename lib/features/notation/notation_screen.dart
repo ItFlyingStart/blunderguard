@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/artwork.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart';
@@ -24,6 +25,11 @@ class NotationScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            PictureBanner(
+              Artwork.notation,
+              l10n.trainMotto(Artwork.notation.name),
+            ),
+            const SizedBox(height: 16),
             Text(l10n.notationIntro),
             const SizedBox(height: 12),
             for (final level in NotationLevel.values)

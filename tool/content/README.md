@@ -28,6 +28,9 @@ dart run tool/content/build_catalogue.dart
 A puzzle is kept only if it is legal, any claimed mate is mate, and Stockfish
 finds each solution move clearly better than every alternative.
 
+Puzzles that are already in `puzzles.csv` stay as they are, so that players keep
+their progress. Delete that file first to check everything again.
+
 ## Rebuild the title matches
 
 ```sh

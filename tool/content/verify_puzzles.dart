@@ -1,6 +1,9 @@
 /// Keeps the candidates that follow the rules of chess and have one clearly
 /// best solution according to Stockfish.
 ///
+/// A topic and rating band that the target file already has stays as it is, so
+/// that players keep their progress. Delete the file to check everything.
+///
 /// Usage: dart run tool/content/verify_puzzles.dart stockfish.exe
 ///            candidates.csv tool/content/puzzles.csv
 library;
@@ -17,12 +20,12 @@ import 'package:dartchess/dartchess.dart' show Position;
 import 'process_transport.dart';
 import 'puzzle_csv.dart';
 
-const nodes = 150000;
+int nodes(int band) => band < 1800 ? 150000 : 500000;
 
 /// How much better than the second-best move a solution must be.
 const minimumGap = 0.15;
 
-/// 5,000 puzzles over 20 topics and 4 rating bands.
+/// About 7,500 puzzles over 20 topics and 6 rating bands.
 int quota(int band) => band == 600 || band == 1200 ? 63 : 62;
 
 Future<void> main(List<String> args) async {
@@ -32,19 +35,28 @@ Future<void> main(List<String> args) async {
     cells.putIfAbsent((row.puzzle.topic!, row.band), () => []).add(row);
   }
 
+  final approved = <(PuzzleTopic, int), List<PuzzleRow>>{};
+  if (File(target).existsSync()) {
+    for (final row in readPuzzles(target)) {
+      approved.putIfAbsent((row.puzzle.topic!, row.band), () => []).add(row);
+    }
+  }
+
   final engines = [
     for (var i = 0; i < max(1, Platform.numberOfProcessors ~/ 2); i++)
       EngineService(() => ProcessTransport.start(stockfish)),
   ];
   var next = 0;
-  Future<SearchResult> search(String fen) => engines[next++ % engines.length]
-      .search(SearchRequest(fen: fen, nodes: nodes, multiPv: 2))
-      .result;
+  Future<SearchResult> search(String fen, int nodes) =>
+      engines[next++ % engines.length]
+          .search(SearchRequest(fen: fen, nodes: nodes, multiPv: 2))
+          .result;
 
   final rejected = <String, int>{};
   var checked = 0;
 
   Future<List<PuzzleRow>> fill((PuzzleTopic, int) cell) async {
+    if (approved[cell] case final rows?) return rows;
     final candidates = cells[cell]!;
     final wanted = quota(cell.$2);
     final kept = <PuzzleRow>[];
@@ -53,7 +65,8 @@ Future<void> main(List<String> args) async {
       final batch = candidates.skip(i).take(wanted - kept.length).toList();
       i += batch.length;
       final problems = await Future.wait([
-        for (final row in batch) _problem(row.puzzle, search),
+        for (final row in batch)
+          _problem(row.puzzle, (fen) => search(fen, nodes(cell.$2))),
       ]);
       for (final (index, problem) in problems.indexed) {
         checked++;
@@ -76,7 +89,9 @@ Future<void> main(List<String> args) async {
       for (final row in rows) row.line,
   ];
   File(target).writeAsStringSync('${[puzzleHeader, ...lines].join('\n')}\n');
-  stdout.writeln('kept ${lines.length} of $checked checked; $rejected');
+  stdout.writeln(
+    '${lines.length} puzzles; checked $checked, rejected $rejected',
+  );
   for (final (i, key) in keys.indexed) {
     if (results[i].length < quota(key.$2)) {
       stdout.writeln('SHORT ${key.$1.name} ${key.$2}: ${results[i].length}');

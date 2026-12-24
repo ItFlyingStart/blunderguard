@@ -5,17 +5,21 @@ import 'puzzle.dart';
 
 /// How hard the puzzles in a set are, as Lichess ratings.
 enum WoodpeckerLevel {
-  easy(0, 1000),
+  easy(600, 1000),
   medium(1000, 1400),
-  hard(1400, 4000);
+  hard(1400, 1800),
+  expert(1800, 2100),
+  master(2100, 2400);
 
   const WoodpeckerLevel(this.minRating, this.maxRating);
 
   final int minRating;
   final int maxRating;
 
-  static WoodpeckerLevel forRating(int rating) =>
-      values.lastWhere((level) => rating >= level.minRating);
+  static WoodpeckerLevel forRating(int rating) => values.lastWhere(
+    (level) => rating >= level.minRating,
+    orElse: () => easy,
+  );
 }
 
 /// Days for each round, by the size of the set. Every round takes about half

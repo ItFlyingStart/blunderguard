@@ -1,27 +1,33 @@
 import 'package:dartchess/dartchess.dart';
 
 /// What a puzzle trains. The names are stored in the puzzle catalogue.
+enum TopicGroup { safety, mate, tactics, endgame }
+
 enum PuzzleTopic {
-  hangingPiece,
-  trappedPiece,
-  defensiveMove,
-  mateIn1,
-  mateIn2,
-  backRankMate,
-  fork,
-  pin,
-  skewer,
-  discoveredAttack,
-  capturingDefender,
-  deflection,
-  attraction,
-  exposedKing,
-  kingsideAttack,
-  promotion,
-  pawnEndgame,
-  rookEndgame,
-  queenEndgame,
-  minorPieceEndgame,
+  hangingPiece(TopicGroup.safety),
+  trappedPiece(TopicGroup.safety),
+  defensiveMove(TopicGroup.safety),
+  mateIn1(TopicGroup.mate),
+  mateIn2(TopicGroup.mate),
+  backRankMate(TopicGroup.mate),
+  fork(TopicGroup.tactics),
+  pin(TopicGroup.tactics),
+  skewer(TopicGroup.tactics),
+  discoveredAttack(TopicGroup.tactics),
+  capturingDefender(TopicGroup.tactics),
+  deflection(TopicGroup.tactics),
+  attraction(TopicGroup.tactics),
+  exposedKing(TopicGroup.mate),
+  kingsideAttack(TopicGroup.mate),
+  promotion(TopicGroup.endgame),
+  pawnEndgame(TopicGroup.endgame),
+  rookEndgame(TopicGroup.endgame),
+  queenEndgame(TopicGroup.endgame),
+  minorPieceEndgame(TopicGroup.endgame);
+
+  const PuzzleTopic(this.group);
+
+  final TopicGroup group;
 }
 
 enum PuzzleSource { catalogue, mistake }

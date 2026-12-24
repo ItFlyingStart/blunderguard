@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:blunderguard/data/catalogue.dart';
 import 'package:blunderguard/data/catalogue_loader.dart';
 import 'package:blunderguard/domain/puzzle.dart';
+import 'package:blunderguard/domain/woodpecker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -42,7 +44,7 @@ void main() {
       for (final row in readPuzzles('tool/content/puzzles.csv'))
         row.puzzle.id: row.puzzle,
     };
-    expect(source.length, greaterThan(4900));
+    expect(source.length, greaterThan(7000));
     var seen = 0;
     for (final topic in PuzzleTopic.values) {
       for (final puzzle in await catalogue.byTopic(topic)) {
@@ -67,7 +69,7 @@ void main() {
     final counts = await catalogue.countByTopic();
     expect(counts.keys.toSet(), PuzzleTopic.values.toSet());
     for (final topic in PuzzleTopic.values) {
-      for (final rating in [600, 900, 1200, 1500]) {
+      for (final rating in [600, 900, 1200, 1500, 1800, 2100]) {
         final puzzles = await catalogue.byTopic(
           topic,
           minRating: rating,
@@ -75,6 +77,24 @@ void main() {
         );
         expect(puzzles.length, greaterThan(15), reason: '$topic $rating');
       }
+    }
+  });
+
+  test('has enough puzzles for the largest set at every difficulty', () async {
+    for (final level in WoodpeckerLevel.values) {
+      final set = woodpeckerSet(
+        {
+          for (final topic in PuzzleTopic.values)
+            topic: await catalogue.byTopic(
+              topic,
+              minRating: level.minRating,
+              maxRating: level.maxRating - 1,
+            ),
+        },
+        woodpeckerDays.keys.last,
+        Random(1),
+      );
+      expect(set, hasLength(woodpeckerDays.keys.last), reason: level.name);
     }
   });
 

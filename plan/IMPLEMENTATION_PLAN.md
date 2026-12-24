@@ -13,7 +13,7 @@ Written 23 December 2026 from `plan/BlunderGuard`. This file replaces the milest
 | Board | `chessground`, replacing the hand-built grid | Default |
 | Engine | `multistockfish`, `light` flavour: Stockfish 19 with a ~1 MB embedded net, no download | Default |
 | State and storage | Riverpod and Drift (SQLite) | Default |
-| Puzzles | About 5,000 Lichess puzzles (CC0), bundled | Default |
+| Puzzles | About 7,400 Lichess puzzles (CC0), bundled | Default |
 | Languages | English and Dutch in 1.0 | Default |
 | Accounts, ads, analytics, network | None; no `INTERNET` permission | Default |
 | Application ID | `com.itflyingstart.blunderguard`; fixed forever at the first Play upload | Default, confirm before M7 |
@@ -155,6 +155,8 @@ Each milestone is a branch and pull request, and is finished only when its check
 - **Notation course:** seven short levels to read and write moves, with a memory picture for every sign. Exercises use positions from the title matches; the last level plays Morphy's opera game from its notation. The best number of stars is saved as an attempt. Replayed games also show each move in words.
 - **Stronger opponents:** the first levels were too easy, so the old levels 3, 5, 6 and 7 became 1 to 4, and level 8 is now Stockfish without a limit. In matches of 16 to 24 games between neighbours, at 0.1 second a move, each level scored 75–100% against the one below.
 - **Woodpecker training:** a fixed set of 50, 100 or 200 mixed puzzles, solved in 5 to 7 rounds that each take about half the days of the one before. The first wrong move counts as missed. Every round shows the score and the seconds per puzzle. Results are saved as attempts, but do not count for the daily goal, the reviews or the training rating.
+- **Harder puzzles:** 2,480 puzzles rated 1800 to 2400, 62 for each topic and band, checked with more engine time. The first 4,958 puzzles did not change, so saved progress stays valid. Woodpecker training has two more difficulties, and the training rating can rise to 2600.
+- **Train section:** six picture tiles instead of one long list. Lessons, puzzle topics and calculation each have their own page.
 
 ### Order
 

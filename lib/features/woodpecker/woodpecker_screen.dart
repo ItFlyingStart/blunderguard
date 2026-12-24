@@ -69,6 +69,11 @@ class _NewSetState extends ConsumerState<_NewSet> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        PictureBanner(
+          Artwork.woodpecker,
+          l10n.trainMotto(Artwork.woodpecker.name),
+        ),
+        const SizedBox(height: 16),
         Text(l10n.woodpeckerIntro),
         const SizedBox(height: 16),
         CoachCard(
@@ -105,6 +110,7 @@ class _NewSetState extends ConsumerState<_NewSet> {
                   ),
               ],
             ),
+            Text(l10n.woodpeckerRatings(level.minRating, level.maxRating)),
           ],
         ),
         const SizedBox(height: 16),
@@ -159,6 +165,11 @@ class _Rounds extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        PictureBanner(
+          Artwork.woodpecker,
+          l10n.trainMotto(Artwork.woodpecker.name),
+        ),
+        const SizedBox(height: 16),
         CoachCard(
           title: current.finished
               ? l10n.woodpeckerRoundDone(current.number)

@@ -5,7 +5,12 @@ import 'package:material_ui/material_ui.dart';
 /// Pictures made by `art/render_art.py`.
 enum Artwork {
   home,
-  train,
+  notation,
+  lessons,
+  topics,
+  woodpecker,
+  ahead,
+  champions,
   play,
   review,
   progress,

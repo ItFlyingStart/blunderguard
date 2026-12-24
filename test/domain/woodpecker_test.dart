@@ -47,6 +47,17 @@ void main() {
     expect(ratings, [...ratings]..sort());
   });
 
+  test('suggests a difficulty for every training rating', () {
+    expect([400, 800, 1000, 1500, 1900, 2600].map(WoodpeckerLevel.forRating), [
+      WoodpeckerLevel.easy,
+      WoodpeckerLevel.easy,
+      WoodpeckerLevel.medium,
+      WoodpeckerLevel.hard,
+      WoodpeckerLevel.expert,
+      WoodpeckerLevel.master,
+    ]);
+  });
+
   test('every round has at most as many days as the one before', () {
     for (final days in woodpeckerDays.values) {
       expect(days, [...days]..sort((a, b) => b.compareTo(a)));

@@ -16,6 +16,7 @@ import '../features/review/game_screen.dart';
 import '../features/review/import_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/train/category_screens.dart';
 import '../features/train/pattern_quiz_screen.dart';
 import '../features/train/puzzle_screen.dart';
 import '../features/train/train_screen.dart';
@@ -36,6 +37,9 @@ abstract final class Routes {
   static String mistake(int id) => '/mistake/$id';
   static String topic(PuzzleTopic topic) => '/training/${topic.name}';
   static String calculate(int moves) => '/calculate/$moves';
+  static const lessons = '/lessons';
+  static const topics = '/topics';
+  static const ahead = '/ahead';
   static const patterns = '/patterns';
   static const woodpecker = '/woodpecker';
   static const woodpeckerRound = '/woodpecker/round';
@@ -82,6 +86,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           int.tryParse(state.pathParameters['moves']!) ?? 2,
         ),
       ),
+      GoRoute(path: Routes.lessons, builder: (_, _) => const LessonsScreen()),
+      GoRoute(path: Routes.topics, builder: (_, _) => const TopicsScreen()),
+      GoRoute(path: Routes.ahead, builder: (_, _) => const AheadScreen()),
       GoRoute(
         path: Routes.patterns,
         builder: (_, _) => const PatternQuizScreen(),

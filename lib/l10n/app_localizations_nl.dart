@@ -892,14 +892,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get champions => 'Leer van kampioenen';
-
-  @override
   String get championGames => 'Partijen om de wereldtitel';
-
-  @override
-  String get championGamesHelp =>
-      'Speel de titelmatches sinds 2016 na en vind zelf de belangrijkste zetten.';
 
   @override
   String openTitle(String year) {
@@ -1030,14 +1023,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get momentMissed => 'Nog niet gevonden';
 
   @override
-  String get basics => 'Begin hier';
-
-  @override
   String get notation => 'Zetten lezen en schrijven';
-
-  @override
-  String get notationHelp =>
-      'Leer in zeven korte spelletjes zetten zoals Nf3 en O-O lezen en schrijven.';
 
   @override
   String get notationIntro =>
@@ -1273,14 +1259,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get repetition => 'Herhalen tot het blijft hangen';
-
-  @override
   String get woodpecker => 'Spechttraining';
-
-  @override
-  String get woodpeckerHelp =>
-      'Eén set puzzels, steeds opnieuw, elke ronde sneller.';
 
   @override
   String get woodpeckerIntro =>
@@ -1305,7 +1284,9 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(level, {
       'easy': 'Makkelijk',
       'medium': 'Gemiddeld',
-      'other': 'Moeilijk',
+      'hard': 'Moeilijk',
+      'expert': 'Zeer moeilijk',
+      'other': 'Meester',
     });
     return '$_temp0';
   }
@@ -1418,5 +1399,39 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String woodpeckerTimeBefore(String now, String before) {
     return '$now. Vorige ronde: $before.';
+  }
+
+  @override
+  String woodpeckerRatings(int from, int to) {
+    return 'Puzzelrating $from tot $to';
+  }
+
+  @override
+  String trainMotto(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'notation': 'Zeven korte spelletjes',
+      'lessons': 'Eén idee tegelijk',
+      'topics': '20 patronen om te kennen',
+      'woodpecker': 'Elke ronde sneller',
+      'ahead': 'Zie het voor je het speelt',
+      'other': 'Vind de beslissende zetten',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDone(int done, int total) {
+    return '$done van $total klaar';
+  }
+
+  @override
+  String topicGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'safety': 'Houd je stukken veilig',
+      'mate': 'Schaakmat',
+      'tactics': 'Win materiaal',
+      'other': 'Eindspelen',
+    });
+    return '$_temp0';
   }
 }

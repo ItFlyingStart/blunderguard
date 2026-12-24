@@ -1211,23 +1211,11 @@ abstract class AppLocalizations {
   /// **'{topic, select, hangingPiece{Picture a coat falling off its hook. Loose pieces drop off.} trappedPiece{Picture a bird in a cage. Close the door before you grab it.} defensiveMove{Picture an umbrella. Open it before the rain starts.} mateIn1{Picture a knock on the king’s door. Try every knock first.} mateIn2{Picture two steps, push and catch. The first check pushes, the second catches.} backRankMate{Picture a king locked in his own cellar. Give yours a window.} fork{Picture a dinner fork with two peas on it. One stab, two targets.} pin{Picture a butterfly pinned to a board. It cannot fly away.} skewer{Picture meat on a skewer. The big piece is in front, the small one behind.} discoveredAttack{Picture a curtain opening. The danger was behind it all along.} capturingDefender{Picture a castle without its guard. Remove the guard and walk in.} deflection{Picture a goalkeeper called away. The goal is empty.} attraction{Picture cheese in a mousetrap. Offer it and snap shut.} exposedKing{Picture a king without a coat in the snow. Keep the cold wind blowing.} kingsideAttack{Picture a crowd at one door. Bring one more than they can hold.} promotion{Picture a runner near the finish. Clear the track.} pawnEndgame{Picture a race. Count the steps before you run.} rookEndgame{Picture a watchdog. It works on open ground, not in its kennel.} queenEndgame{Picture a sheepdog. She drives the king with checks.} minorPieceEndgame{Picture a gatekeeper. One piece on the right square stops every pawn.} other{}}'**
   String topicMemory(String topic);
 
-  /// No description provided for @champions.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn from champions'**
-  String get champions;
-
   /// No description provided for @championGames.
   ///
   /// In en, this message translates to:
   /// **'World championship games'**
   String get championGames;
-
-  /// No description provided for @championGamesHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Replay the title matches since 2016 and find the key moves yourself.'**
-  String get championGamesHelp;
 
   /// No description provided for @openTitle.
   ///
@@ -1385,23 +1373,11 @@ abstract class AppLocalizations {
   /// **'Not found yet'**
   String get momentMissed;
 
-  /// No description provided for @basics.
-  ///
-  /// In en, this message translates to:
-  /// **'Start here'**
-  String get basics;
-
   /// No description provided for @notation.
   ///
   /// In en, this message translates to:
   /// **'Read and write moves'**
   String get notation;
-
-  /// No description provided for @notationHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn to read and write moves such as Nf3 and O-O in seven short games.'**
-  String get notationHelp;
 
   /// No description provided for @notationIntro.
   ///
@@ -1613,23 +1589,11 @@ abstract class AppLocalizations {
   /// **'{hint, select, piece{Who? Start with the letter of the piece.} pawn{Who? A pawn has no letter, so start with the square where it lands.} pawnTakes{Who? A pawn that takes starts with the street it comes from.} castle{The king and rook move together. Does the rook jump two squares or three?} which{Good so far! Two pieces can go there. Add the street or floor of the one that moves.} takes{Good so far! Whack! Something is taken.} square{Good so far! Where does it land? First the street, then the floor.} promotion{Good so far! What does the pawn become? Write = and the letter.} check{Good so far! Wow! The king is in check.} mate{Good so far! Wow! The king cannot escape.} other{This is already complete. Nothing has to be added.}}'**
   String writingHint(String hint);
 
-  /// No description provided for @repetition.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat until it sticks'**
-  String get repetition;
-
   /// No description provided for @woodpecker.
   ///
   /// In en, this message translates to:
   /// **'Woodpecker training'**
   String get woodpecker;
-
-  /// No description provided for @woodpeckerHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'One set of puzzles, again and again, faster every round.'**
-  String get woodpeckerHelp;
 
   /// No description provided for @woodpeckerIntro.
   ///
@@ -1664,7 +1628,7 @@ abstract class AppLocalizations {
   /// No description provided for @woodpeckerLevel.
   ///
   /// In en, this message translates to:
-  /// **'{level, select, easy{Easy} medium{Medium} other{Hard}}'**
+  /// **'{level, select, easy{Easy} medium{Medium} hard{Hard} expert{Very hard} other{Master}}'**
   String woodpeckerLevel(String level);
 
   /// No description provided for @woodpeckerSchedule.
@@ -1792,6 +1756,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{now}. Last round: {before}.'**
   String woodpeckerTimeBefore(String now, String before);
+
+  /// No description provided for @woodpeckerRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle rating {from} to {to}'**
+  String woodpeckerRatings(int from, int to);
+
+  /// No description provided for @trainMotto.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, notation{Seven short games} lessons{One idea at a time} topics{20 patterns to know} woodpecker{Faster every round} ahead{See it before you play it} other{Find the key moves}}'**
+  String trainMotto(String category);
+
+  /// No description provided for @lessonsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String lessonsDone(int done, int total);
+
+  /// No description provided for @topicGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, safety{Keep your pieces safe} mate{Checkmate} tactics{Win material} other{Endgames}}'**
+  String topicGroup(String group);
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import 'package:blunderguard/app/artwork.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/data/game_repository.dart';
 import 'package:blunderguard/domain/pgn_import.dart';
@@ -50,7 +51,7 @@ Future<void> _visitAll(
     await check(name);
   }
   await open(navigation(1));
-  await open(find.byIcon(Icons.abc));
+  await open(find.byKey(const ValueKey(Artwork.notation)));
   await check('notation');
   // Finding squares, choosing a notation and writing one.
   for (final number in ['1', '5', '6']) {
@@ -61,7 +62,15 @@ Future<void> _visitAll(
     await back();
   }
   await back();
-  await open(find.byIcon(Icons.repeat));
+  for (final category in [Artwork.lessons, Artwork.topics]) {
+    await open(find.byKey(ValueKey(category)));
+    await check(category.name);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
+    await check('${category.name}, further down');
+    await back();
+  }
+  await open(find.byKey(const ValueKey(Artwork.woodpecker)));
   await check('new set');
   await open(find.byType(FilledButton));
   await check('rounds');
@@ -71,6 +80,8 @@ Future<void> _visitAll(
   await check('puzzle');
   await back();
   await back();
+  await open(find.byKey(const ValueKey(Artwork.ahead)));
+  await check('ahead');
   for (final finder in [
     find.byKey(const ValueKey(2)),
     find.byIcon(Icons.lightbulb),
@@ -79,7 +90,8 @@ Future<void> _visitAll(
     await check('puzzle');
     await back();
   }
-  await open(find.byIcon(Icons.emoji_events));
+  await back();
+  await open(find.byKey(const ValueKey(Artwork.champions)));
   await check('matches');
   await open(find.text('Gukesh – Ding'));
   await check('match');

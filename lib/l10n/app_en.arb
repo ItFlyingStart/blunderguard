@@ -586,9 +586,7 @@
       }
     }
   },
-  "champions": "Learn from champions",
   "championGames": "World championship games",
-  "championGamesHelp": "Replay the title matches since 2016 and find the key moves yourself.",
   "openTitle": "World Championship {year}",
   "@openTitle": {
     "placeholders": {
@@ -778,9 +776,7 @@
   },
   "momentFound": "Found",
   "momentMissed": "Not found yet",
-  "basics": "Start here",
   "notation": "Read and write moves",
-  "notationHelp": "Learn to read and write moves such as Nf3 and O-O in seven short games.",
   "notationIntro": "Chess notation is a secret code that anyone can learn. Every move is a tiny story: who moves, where to, and what happens.",
   "notationLevel": "{level, select, squares{Find the address} pieces{Who is moving?} signs{Swords and prison bars} special{Special moves} name{Crack the code} write{Write it yourself} other{Read a whole game}}",
   "@notationLevel": {
@@ -984,15 +980,13 @@
       }
     }
   },
-  "repetition": "Repeat until it sticks",
   "woodpecker": "Woodpecker training",
-  "woodpeckerHelp": "One set of puzzles, again and again, faster every round.",
   "woodpeckerIntro": "A woodpecker taps the same spot until it is through. You solve the same puzzles round after round, each in about half the days, until you see the patterns at a glance.",
   "woodpeckerTips": "Work out the whole line before you move: your first try counts. Accuracy comes first, speed follows by itself.",
   "woodpeckerCredit": "Based on the training method of Hans Tikkanen and Axel Smith. The puzzles come from Lichess.",
   "woodpeckerSize": "How many puzzles?",
   "woodpeckerDifficulty": "How hard?",
-  "woodpeckerLevel": "{level, select, easy{Easy} medium{Medium} other{Hard}}",
+  "woodpeckerLevel": "{level, select, easy{Easy} medium{Medium} hard{Hard} expert{Very hard} other{Master}}",
   "@woodpeckerLevel": {
     "placeholders": {
       "level": {
@@ -1119,6 +1113,44 @@
         "type": "String"
       },
       "before": {
+        "type": "String"
+      }
+    }
+  },
+  "woodpeckerRatings": "Puzzle rating {from} to {to}",
+  "@woodpeckerRatings": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "trainMotto": "{category, select, notation{Seven short games} lessons{One idea at a time} topics{20 patterns to know} woodpecker{Faster every round} ahead{See it before you play it} other{Find the key moves}}",
+  "@trainMotto": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonsDone": "{done} of {total} done",
+  "@lessonsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "topicGroup": "{group, select, safety{Keep your pieces safe} mate{Checkmate} tactics{Win material} other{Endgames}}",
+  "@topicGroup": {
+    "placeholders": {
+      "group": {
         "type": "String"
       }
     }

@@ -63,6 +63,11 @@ class MatchesScreen extends ConsumerWidget {
           builder: (matches) => ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              PictureBanner(
+                Artwork.champions,
+                l10n.trainMotto(Artwork.champions.name),
+              ),
+              const SizedBox(height: 16),
               for (final match in matches)
                 Card(
                   clipBehavior: Clip.antiAlias,

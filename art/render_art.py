@@ -1,7 +1,7 @@
 """Models and renders the pictures in the app.
 
 Usage: blender -b --factory-startup -P art/render_art.py -- SCENE out.png [samples] [percent]
-where SCENE is home, train, play, review, progress or badge.
+where SCENE is one of the names in assets/images.
 """
 
 import math
@@ -277,12 +277,153 @@ def home():
     board(), studio(), banner()
 
 
-def train():
-    """A pawn, and the queen it can become."""
-    turned("pawn", PAWN, gold, (.25, 0, 0), 1.08)
-    turned("queen", QUEEN, gold, (-1.35, 5.4, 0), 1.0)
+def solid(name, outline, depth, look, holes=()):
+    """A flat shape with thickness and rounded edges, standing upright."""
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions, curve.fill_mode = "2D", "BOTH"
+    curve.extrude, curve.bevel_depth, curve.bevel_resolution = depth / 2, .05, 4
+    for line in (outline, *holes):
+        path = curve.splines.new("POLY")
+        path.points.add(len(line) - 1)
+        for point, (x, y) in zip(path.points, line):
+            point.co = (x, y, 0, 1)
+        path.use_cyclic_u = True
+    curve.materials.append(look)
+    shape = bpy.data.objects.new(name, curve)
+    scene.collection.objects.link(shape)
+    shape.rotation_euler = (math.radians(90), 0, 0)
+    return shape
+
+
+def notation():
+    """The address of a square, in letters as tall as a pawn."""
+    bpy.ops.object.text_add(location=(-.12, 0, .06), rotation=(math.radians(90), 0, math.radians(10)))
+    text = bpy.context.object
+    text.data.body, text.data.align_x, text.data.size = "e4", "CENTER", 2.5
+    text.data.extrude, text.data.bevel_depth, text.data.bevel_resolution = .2, .045, 4
+    text.data.materials.append(gold)
+    turned("pawn", PAWN, steel, (-1.9, 3.4, 0))
+    turned("rook", ROOK, dark, (-5.0, 6.6, 0))
+    turned("king", KING, dark, (2.6, 5.4, 0))
+    board(), studio(), banner()
+
+
+def lessons():
+    """A pawn that has studied."""
+    turned("pawn", PAWN, gold, (0, 0, 0), 1.08)
+    cap = bpy.data.objects.new("cap", None)
+    scene.collection.objects.link(cap)
+    cloth = material("cloth", linear("1f5a96"), 0, .5)
+    bpy.ops.mesh.primitive_cylinder_add(radius=.42, depth=.3, vertices=64, location=(0, 0, 0))
+    skull = bpy.context.object
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, .17), rotation=(0, 0, math.radians(38)), scale=(1.35, 1.35, .06))
+    top = bpy.context.object
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.07, location=(0, 0, .22))
+    button = bpy.context.object
+    corner = Vector((.955 * math.cos(math.radians(-7)), .955 * math.sin(math.radians(-7)), 0)) * .93
+    cord = turned("cord", [(.022, 0), (.022, corner.length)], gold, (0, 0, .225))
+    cord.rotation_euler = (0, math.radians(90), math.radians(-7))
+    tassel = turned("tassel", [(.09, 0), (.075, .3), (.05, .36), (.022, .4), (.022, .78)], gold, (corner.x, corner.y, -.55))
+    for part, look in ((skull, cloth), (top, cloth), (button, gold)):
+        part.data.materials.append(look)
+        bevel = part.modifiers.new("bevel", "BEVEL")
+        bevel.width, bevel.segments = .015, 3
+    for part in (skull, top, button, cord, tassel):
+        part.parent = cap
+    cap.location, cap.rotation_euler = (0, 0, 2.3), (math.radians(10), math.radians(-6), 0)
+    turned("queen", QUEEN, dark, (-1.9, 5.4, 0))
     turned("rook", ROOK, dark, (-5.0, 6.6, 0))
     turned("rook", ROOK, dark, (3.4, 5.0, 0))
+    board(), studio(), banner()
+
+
+def jigsaw(size=1.5):
+    """One piece of a jigsaw puzzle: two tabs, two gaps."""
+    h, r = size / 2, size * .17
+    side = [(-h, h)]
+    # A tab on the top edge, seen from left to right.
+    for a in np.linspace(230, -50, 28):
+        side.append((r * math.cos(math.radians(a)), h + r * .95 + r * math.sin(math.radians(a))))
+    line = []
+    for turn, inward in ((0, False), (1, False), (2, True), (3, True)):
+        for x, y in side:
+            y = 2 * h - y if inward else y
+            for _ in range(turn):
+                x, y = y, -x
+            line.append((x, y))
+    return line
+
+
+def topics():
+    """The piece that completes the puzzle."""
+    piece = solid("piece", jigsaw(1.55), .26, gold)
+    piece.location, piece.rotation_euler = (-.12, 0, 1.12), (math.radians(90), math.radians(-12), math.radians(16))
+    other = solid("piece", jigsaw(1.5), .26, steel)
+    other.location, other.rotation_euler = (-1.9, 2.6, .2), (math.radians(4), 0, math.radians(30))
+    turned("king", KING, dark, (-2.8, 6.0, 0))
+    turned("rook", ROOK, dark, (3.0, 5.0, 0))
+    board(), studio(), banner()
+
+
+def woodpecker():
+    """Round and round the same piece."""
+    turned("rook", ROOK, gold, (0, 0, 0), 1.1)
+    ring = bpy.data.objects.new("ring", None)
+    scene.collection.objects.link(ring)
+    look = material("arrow", EMERALD, .7, .25)
+    radius = 1.0
+    for start in (20, 200):
+        curve = bpy.data.curves.new("arrow", "CURVE")
+        curve.dimensions, curve.bevel_depth, curve.bevel_resolution, curve.use_fill_caps = "3D", .075, 8, True
+        angles = np.radians(np.linspace(start, start + 125, 48))
+        path = curve.splines.new("POLY")
+        path.points.add(len(angles) - 1)
+        for point, a in zip(path.points, angles):
+            point.co = (radius * math.cos(a), radius * math.sin(a), 0, 1)
+        curve.materials.append(look)
+        arrow = bpy.data.objects.new("arrow", curve)
+        scene.collection.objects.link(arrow)
+        end = angles[-1]
+        tip = turned("tip", [(.21, 0), (.01, .42)], look, (radius * math.cos(end), radius * math.sin(end), 0))
+        tip.rotation_euler = (math.radians(-90), 0, end)
+        for part in (arrow, tip):
+            part.parent = ring
+    ring.location, ring.rotation_euler = (0, 0, 1.32), (math.radians(20), math.radians(-8), 0)
+    turned("pawn", PAWN, dark, (-2.2, 4.4, 0))
+    turned("rook", ROOK, dark, (-5.0, 6.6, 0))
+    turned("king", KING, dark, (3.0, 5.4, 0))
+    board(), studio(), banner()
+
+
+def ahead():
+    """A queen, and where she will be in two moves."""
+    turned("queen", QUEEN, gold, (.2, 0, 0), .86)
+    for i, place in enumerate(((-1.15, 1.7, 0), (-2.7, 3.6, 0))):
+        ghost = material("ghost", linear("6db3ff"), 0, .2)
+        shader = ghost.node_tree.nodes["Principled BSDF"]
+        shader.inputs["Alpha"].default_value = .34 - .12 * i
+        shader.inputs["Emission Color"].default_value = linear("6db3ff")
+        shader.inputs["Emission Strength"].default_value = .55
+        turned("ghost", QUEEN, ghost, place, .86)
+    turned("rook", ROOK, dark, (3.2, 5.0, 0))
+    board(), studio(), banner()
+
+
+def champions():
+    """The cup."""
+    turned("cup", [(.62, 0), (.64, .05), (.64, .28), (.56, .34), (.30, .42), (.16, .62), (.13, .82), (.20, .92),
+                   (.20, .98), (.13, 1.04), (.30, 1.16), (.58, 1.36), (.74, 1.68), (.80, 2.1), (.84, 2.5),
+                   (.88, 2.54), (.80, 2.54), (.74, 2.1), (.66, 1.72), (.01, 1.4)], gold, (0, 0, 0), 1.06)
+    for side in (-1, 1):
+        bpy.ops.mesh.primitive_torus_add(major_radius=.34, minor_radius=.055, major_segments=64, minor_segments=16,
+                                         location=(side * .88, 0, 2.1), rotation=(math.radians(90), 0, 0))
+        handle = bpy.context.object
+        handle.scale = (.8, 1.25, 1)
+        handle.data.materials.append(gold)
+        handle.data.shade_smooth()
+    turned("king", KING, steel, (-2.0, 3.6, 0))
+    turned("king", KING, dark, (3.0, 5.4, 0))
+    turned("pawn", PAWN, dark, (-5.0, 6.0, 0))
     board(), studio(), banner()
 
 
@@ -375,7 +516,8 @@ world = bpy.data.worlds.new("night")
 scene.world = world
 world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = NAVY
-{"home": home, "train": train, "play": play, "review": review, "progress": progress, "badge": badge}[scene_name]()
+{"home": home, "notation": notation, "lessons": lessons, "topics": topics, "woodpecker": woodpecker, "ahead": ahead,
+ "champions": champions, "play": play, "review": review, "progress": progress, "badge": badge}[scene_name]()
 
 scene.render.engine = "CYCLES"
 preferences = bpy.context.preferences.addons["cycles"].preferences
