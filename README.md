@@ -7,7 +7,7 @@ Play or import a game, let Stockfish find your mistakes, see the reason behind
 them, and practise those positions until they stick. Everything works offline,
 without an account.
 
-More: [implementation plan](plan/IMPLEMENTATION_PLAN.md) · [releasing](docs/RELEASE.md) ·
+More: [implementation plan](plan/IMPLEMENTATION_PLAN.md) · [Google Play](GooglePlay/README.md) ·
 [assets and licences](docs/ASSETS.md) · [privacy](docs/PRIVACY.md)
 
 ## Develop

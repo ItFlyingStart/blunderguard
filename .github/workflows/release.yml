@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag such as v1.0.0 to build a signed bundle for Google Play. The tag
-# has to match the version in pubspec.yaml. See docs/RELEASE.md.
+# has to match the version in pubspec.yaml. See GooglePlay/README.md.
 on:
   push:
     tags: ['v*']
