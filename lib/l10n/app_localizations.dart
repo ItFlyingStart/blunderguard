@@ -1612,6 +1612,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hint, select, piece{Who? Start with the letter of the piece.} pawn{Who? A pawn has no letter, so start with the square where it lands.} pawnTakes{Who? A pawn that takes starts with the street it comes from.} castle{The king and rook move together. Does the rook jump two squares or three?} which{Good so far! Two pieces can go there. Add the street or floor of the one that moves.} takes{Good so far! Whack! Something is taken.} square{Good so far! Where does it land? First the street, then the floor.} promotion{Good so far! What does the pawn become? Write = and the letter.} check{Good so far! Wow! The king is in check.} mate{Good so far! Wow! The king cannot escape.} other{This is already complete. Nothing has to be added.}}'**
   String writingHint(String hint);
+
+  /// No description provided for @repetition.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat until it sticks'**
+  String get repetition;
+
+  /// No description provided for @woodpecker.
+  ///
+  /// In en, this message translates to:
+  /// **'Woodpecker training'**
+  String get woodpecker;
+
+  /// No description provided for @woodpeckerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'One set of puzzles, again and again, faster every round.'**
+  String get woodpeckerHelp;
+
+  /// No description provided for @woodpeckerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A woodpecker taps the same spot until it is through. You solve the same puzzles round after round, each in about half the days, until you see the patterns at a glance.'**
+  String get woodpeckerIntro;
+
+  /// No description provided for @woodpeckerTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Work out the whole line before you move: your first try counts. Accuracy comes first, speed follows by itself.'**
+  String get woodpeckerTips;
+
+  /// No description provided for @woodpeckerCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the training method of Hans Tikkanen and Axel Smith. The puzzles come from Lichess.'**
+  String get woodpeckerCredit;
+
+  /// No description provided for @woodpeckerSize.
+  ///
+  /// In en, this message translates to:
+  /// **'How many puzzles?'**
+  String get woodpeckerSize;
+
+  /// No description provided for @woodpeckerDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'How hard?'**
+  String get woodpeckerDifficulty;
+
+  /// No description provided for @woodpeckerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, easy{Easy} medium{Medium} other{Hard}}'**
+  String woodpeckerLevel(String level);
+
+  /// No description provided for @woodpeckerSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'{rounds} rounds, in days: {days}'**
+  String woodpeckerSchedule(int rounds, String days);
+
+  /// No description provided for @woodpeckerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start round 1'**
+  String get woodpeckerStart;
+
+  /// No description provided for @woodpeckerContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue round {round}'**
+  String woodpeckerContinue(int round);
+
+  /// No description provided for @woodpeckerNextRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Start round {round}'**
+  String woodpeckerNextRound(int round);
+
+  /// No description provided for @woodpeckerNextHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Same puzzles, now in 1 day.} other{Same puzzles, now in {days} days.}} Feel free to rest for a day first.'**
+  String woodpeckerNextHelp(int days);
+
+  /// No description provided for @woodpeckerRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} of {total}'**
+  String woodpeckerRound(int round, int total);
+
+  /// No description provided for @woodpeckerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} puzzles done'**
+  String woodpeckerDone(int done, int total);
+
+  /// No description provided for @woodpeckerDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Last day} other{{days} days left}}: about {count} a day'**
+  String woodpeckerDaysLeft(int days, int count);
+
+  /// No description provided for @woodpeckerLate.
+  ///
+  /// In en, this message translates to:
+  /// **'The days for this round are over. No problem: finish it at your own pace.'**
+  String get woodpeckerLate;
+
+  /// No description provided for @woodpeckerScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {done} correct'**
+  String woodpeckerScore(int correct, int done);
+
+  /// No description provided for @woodpeckerPace.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds per puzzle'**
+  String woodpeckerPace(int seconds);
+
+  /// No description provided for @woodpeckerRoundDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round} finished!'**
+  String woodpeckerRoundDone(int round);
+
+  /// No description provided for @woodpeckerComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished every round. These patterns are yours now!'**
+  String get woodpeckerComplete;
+
+  /// No description provided for @woodpeckerNewSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new set'**
+  String get woodpeckerNewSet;
+
+  /// No description provided for @woodpeckerStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop with this set'**
+  String get woodpeckerStop;
+
+  /// No description provided for @woodpeckerStopConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop with this set? You will no longer see its rounds, and you start a new set at round 1.'**
+  String get woodpeckerStopConfirm;
+
+  /// No description provided for @woodpeckerStopYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get woodpeckerStopYes;
+
+  /// No description provided for @woodpeckerMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed. Follow the arrow to play the solution.'**
+  String get woodpeckerMissed;
+
+  /// No description provided for @woodpeckerMissedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'This one counts as missed. You will meet it again next round.'**
+  String get woodpeckerMissedDone;
+
+  /// No description provided for @woodpeckerTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =1{1 second} other{{seconds} seconds}}'**
+  String woodpeckerTime(int seconds);
+
+  /// No description provided for @woodpeckerTimeBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{now}. Last round: {before}.'**
+  String woodpeckerTimeBefore(String now, String before);
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,4 @@
-import 'dart:math' show max;
+import 'dart:math' show Random, max;
 
 import 'package:drift/drift.dart';
 
@@ -9,6 +9,7 @@ import '../domain/puzzle.dart';
 import '../domain/scheduler.dart';
 import '../domain/skill.dart';
 import '../domain/training_rating.dart';
+import '../domain/woodpecker.dart';
 import 'catalogue.dart';
 import 'database.dart';
 import 'game_repository.dart';
@@ -49,6 +50,7 @@ class ProgressRepository {
   static const _lessonPrefix = 'lesson:';
   static const _momentPrefix = 'champion:';
   static const _notationPrefix = 'notation:';
+  static const _woodpeckerPrefix = 'woodpecker:';
 
   /// Null if the card's puzzle or game no longer exists.
   Future<Puzzle?> puzzleFor(String cardId, Catalogue catalogue) async {
@@ -141,11 +143,15 @@ class ProgressRepository {
   Future<void> _setTrainingRating(int value) =>
       _db.setSetting(SettingKey.trainingRating, '$value');
 
-  /// Exercises finished today, not counting lessons.
+  /// Exercises finished today, not counting lessons or Woodpecker rounds,
+  /// which have a schedule of their own.
   Future<int> doneToday() async {
     final now = _now();
     final rows = await _attemptsSince(DateTime(now.year, now.month, now.day));
-    return rows.map((a) => a.cardId).toSet().length;
+    return {
+      for (final row in rows)
+        if (!row.cardId.startsWith(_woodpeckerPrefix)) row.cardId,
+    }.length;
   }
 
   Future<List<Attempt>> _attemptsSince(DateTime from) =>
@@ -441,6 +447,102 @@ class ProgressRepository {
         }
         return stars;
       });
+
+  /// Chooses a new set and starts its first round, replacing any set before.
+  Future<void> startWoodpecker(
+    Catalogue catalogue, {
+    required WoodpeckerLevel level,
+    required int size,
+    required Random random,
+  }) async {
+    final puzzles = woodpeckerSet(
+      {
+        for (final topic in PuzzleTopic.values)
+          topic: await catalogue.byTopic(
+            topic,
+            minRating: level.minRating,
+            maxRating: level.maxRating - 1,
+          ),
+      },
+      size,
+      random,
+    );
+    if (puzzles.isEmpty) return;
+    final now = _now();
+    await _saveWoodpecker(
+      WoodpeckerPlan(
+        id: now.millisecondsSinceEpoch,
+        puzzles: [for (final puzzle in puzzles) puzzle.id],
+        days: woodpeckerDays[size]!,
+        starts: [now],
+      ),
+    );
+  }
+
+  Future<void> nextWoodpeckerRound(WoodpeckerProgress progress) async {
+    if (!progress.current.finished || progress.complete) return;
+    await _saveWoodpecker(progress.plan.nextRound(_now()));
+  }
+
+  Future<void> stopWoodpecker() => _saveWoodpecker(null);
+
+  Future<void> _saveWoodpecker(WoodpeckerPlan? plan) =>
+      _db.setSetting(SettingKey.woodpecker, plan?.toJson());
+
+  Future<void> recordWoodpecker(
+    WoodpeckerProgress progress,
+    String puzzle, {
+    required bool correct,
+    required Duration time,
+  }) => _db
+      .into(_db.attempts)
+      .insert(
+        AttemptsCompanion.insert(
+          cardId:
+              '${_woodpeckerCards(progress.plan)}'
+              '${progress.current.number}/$puzzle',
+          attemptedAt: _now(),
+          correctFirstTry: correct,
+          durationMs: time.inMilliseconds,
+          scheduled: false,
+        ),
+      );
+
+  static String _woodpeckerCards(WoodpeckerPlan plan) =>
+      '$_woodpeckerPrefix${plan.id}/';
+
+  /// The current set, or null when none was started.
+  Future<WoodpeckerProgress?> woodpecker(Catalogue catalogue) async {
+    final text = await _db.readSetting(SettingKey.woodpecker);
+    final saved = text == null ? null : WoodpeckerPlan.tryParse(text);
+    if (saved == null) return null;
+    final plan = saved.keeping((await catalogue.topicsById()).containsKey);
+    if (plan.puzzles.isEmpty) return null;
+    final prefix = _woodpeckerCards(plan);
+    final rows =
+        await (_db.select(_db.attempts)
+              ..where((a) => a.cardId.like('$prefix%'))
+              ..orderBy([(a) => OrderingTerm(expression: a.id)]))
+            .get();
+    final results = <(int, String), WoodpeckerResult>{};
+    for (final row in rows) {
+      final [round, puzzle] = row.cardId.substring(prefix.length).split('/');
+      // Only the first try in a round counts.
+      results.putIfAbsent(
+        (int.parse(round), puzzle),
+        () => (
+          correct: row.correctFirstTry,
+          time: Duration(milliseconds: row.durationMs),
+        ),
+      );
+    }
+    return WoodpeckerProgress(plan, results);
+  }
+
+  /// Emits whenever [woodpecker] may have changed.
+  Stream<void> watchWoodpecker() => _db.tableUpdates(
+    TableUpdateQuery.onAllTables([_db.attempts, _db.settings]),
+  );
 
   /// Emits whenever something that [skills] or [achievements] use changes.
   Stream<void> watchChanges() => _db.tableUpdates(

@@ -1271,4 +1271,152 @@ class AppLocalizationsNl extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get repetition => 'Herhalen tot het blijft hangen';
+
+  @override
+  String get woodpecker => 'Spechttraining';
+
+  @override
+  String get woodpeckerHelp =>
+      'Eén set puzzels, steeds opnieuw, elke ronde sneller.';
+
+  @override
+  String get woodpeckerIntro =>
+      'Een specht tikt op dezelfde plek tot hij erdoor is. Je lost dezelfde puzzels ronde na ronde op, steeds in ongeveer de helft van de dagen, tot je de patronen in één oogopslag ziet.';
+
+  @override
+  String get woodpeckerTips =>
+      'Reken de hele variant uit voordat je zet: je eerste poging telt. Eerst nauwkeurig, de snelheid komt vanzelf.';
+
+  @override
+  String get woodpeckerCredit =>
+      'Gebaseerd op de trainingsmethode van Hans Tikkanen en Axel Smith. De puzzels komen van Lichess.';
+
+  @override
+  String get woodpeckerSize => 'Hoeveel puzzels?';
+
+  @override
+  String get woodpeckerDifficulty => 'Hoe moeilijk?';
+
+  @override
+  String woodpeckerLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'easy': 'Makkelijk',
+      'medium': 'Gemiddeld',
+      'other': 'Moeilijk',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String woodpeckerSchedule(int rounds, String days) {
+    return '$rounds rondes, in dagen: $days';
+  }
+
+  @override
+  String get woodpeckerStart => 'Start ronde 1';
+
+  @override
+  String woodpeckerContinue(int round) {
+    return 'Verder met ronde $round';
+  }
+
+  @override
+  String woodpeckerNextRound(int round) {
+    return 'Start ronde $round';
+  }
+
+  @override
+  String woodpeckerNextHelp(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dezelfde puzzels, nu in $days dagen.',
+      one: 'Dezelfde puzzels, nu in 1 dag.',
+    );
+    return '$_temp0 Neem gerust eerst een dag rust.';
+  }
+
+  @override
+  String woodpeckerRound(int round, int total) {
+    return 'Ronde $round van $total';
+  }
+
+  @override
+  String woodpeckerDone(int done, int total) {
+    return '$done van de $total puzzels gedaan';
+  }
+
+  @override
+  String woodpeckerDaysLeft(int days, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Nog $days dagen',
+      one: 'Laatste dag',
+    );
+    return '$_temp0: ongeveer $count per dag';
+  }
+
+  @override
+  String get woodpeckerLate =>
+      'De dagen voor deze ronde zijn om. Geen probleem: maak hem rustig af.';
+
+  @override
+  String woodpeckerScore(int correct, int done) {
+    return '$correct van $done goed';
+  }
+
+  @override
+  String woodpeckerPace(int seconds) {
+    return '$seconds seconden per puzzel';
+  }
+
+  @override
+  String woodpeckerRoundDone(int round) {
+    return 'Ronde $round klaar!';
+  }
+
+  @override
+  String get woodpeckerComplete =>
+      'Je hebt alle rondes gedaan. Deze patronen zitten erin!';
+
+  @override
+  String get woodpeckerNewSet => 'Kies een nieuwe set';
+
+  @override
+  String get woodpeckerStop => 'Stop met deze set';
+
+  @override
+  String get woodpeckerStopConfirm =>
+      'Stoppen met deze set? Je ziet de rondes dan niet meer en een nieuwe set begint bij ronde 1.';
+
+  @override
+  String get woodpeckerStopYes => 'Stoppen';
+
+  @override
+  String get woodpeckerMissed =>
+      'Gemist. Volg de pijl om de oplossing te spelen.';
+
+  @override
+  String get woodpeckerMissedDone =>
+      'Deze telt als gemist. Je komt hem in de volgende ronde weer tegen.';
+
+  @override
+  String woodpeckerTime(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: '$seconds seconden',
+      one: '1 seconde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String woodpeckerTimeBefore(String now, String before) {
+    return '$now. Vorige ronde: $before.';
+  }
 }

@@ -61,6 +61,16 @@ Future<void> _visitAll(
     await back();
   }
   await back();
+  await open(find.byIcon(Icons.repeat));
+  await check('new set');
+  await open(find.byType(FilledButton));
+  await check('rounds');
+  await open(find.byType(FilledButton));
+  await check('puzzle');
+  await open(find.byType(OutlinedButton));
+  await check('puzzle');
+  await back();
+  await back();
   for (final finder in [
     find.byKey(const ValueKey(2)),
     find.byIcon(Icons.lightbulb),

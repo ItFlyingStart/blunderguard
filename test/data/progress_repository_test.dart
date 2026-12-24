@@ -1,9 +1,12 @@
+import 'dart:math';
+
 import 'package:blunderguard/data/catalogue.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/data/progress_repository.dart';
 import 'package:blunderguard/domain/achievement.dart';
 import 'package:blunderguard/domain/notation.dart';
 import 'package:blunderguard/domain/puzzle.dart';
+import 'package:blunderguard/domain/woodpecker.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support.dart';
@@ -206,5 +209,54 @@ void main() {
       NotationLevel.signs: 2,
       NotationLevel.write: 3,
     });
+  });
+
+  test('a Woodpecker set is repeated round after round', () async {
+    expect(await progress.woodpecker(catalogue), isNull);
+    await progress.startWoodpecker(
+      catalogue,
+      level: WoodpeckerLevel.easy,
+      size: 50,
+      random: Random(1),
+    );
+    var state = (await progress.woodpecker(catalogue))!;
+    // Two topics with twelve puzzles below 1000 each.
+    expect(state.remaining, hasLength(24));
+    final first = state.remaining.first;
+    for (final id in state.remaining) {
+      await progress.recordWoodpecker(
+        state,
+        id,
+        correct: id != first,
+        time: const Duration(seconds: 20),
+      );
+    }
+    // A second try in the same round changes nothing.
+    await progress.recordWoodpecker(
+      state,
+      first,
+      correct: true,
+      time: Duration.zero,
+    );
+    state = (await progress.woodpecker(catalogue))!;
+    expect((state.current.finished, state.current.correct), (true, 23));
+
+    now = now.add(const Duration(days: 1));
+    await progress.nextWoodpeckerRound(state);
+    state = (await progress.woodpecker(catalogue))!;
+    expect((state.current.number, state.current.done), (2, 0));
+    expect(state.remaining, hasLength(24));
+    expect(state.previous(first)!.correct, isFalse);
+    // An unfinished round cannot be skipped.
+    await progress.nextWoodpeckerRound(state);
+    expect((await progress.woodpecker(catalogue))!.rounds, hasLength(2));
+
+    // It has its own schedule, so the daily puzzles stay as they were.
+    now = now.subtract(const Duration(days: 1));
+    expect(await progress.doneToday(), 0);
+    expect(await progress.dueCards(), isEmpty);
+    expect((await progress.summary()).dayStreak, 1);
+    await progress.stopWoodpecker();
+    expect(await progress.woodpecker(catalogue), isNull);
   });
 }

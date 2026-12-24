@@ -19,6 +19,8 @@ import '../features/settings/settings_screen.dart';
 import '../features/train/pattern_quiz_screen.dart';
 import '../features/train/puzzle_screen.dart';
 import '../features/train/train_screen.dart';
+import '../features/woodpecker/woodpecker_runner.dart';
+import '../features/woodpecker/woodpecker_screen.dart';
 import 'shell.dart';
 
 abstract final class Routes {
@@ -35,6 +37,8 @@ abstract final class Routes {
   static String topic(PuzzleTopic topic) => '/training/${topic.name}';
   static String calculate(int moves) => '/calculate/$moves';
   static const patterns = '/patterns';
+  static const woodpecker = '/woodpecker';
+  static const woodpeckerRound = '/woodpecker/round';
   static const notation = '/notation';
   static String notationLevel(NotationLevel level) => '/notation/${level.name}';
   static const champions = '/champions';
@@ -81,6 +85,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.patterns,
         builder: (_, _) => const PatternQuizScreen(),
+      ),
+      GoRoute(
+        path: Routes.woodpecker,
+        builder: (_, _) => const WoodpeckerScreen(),
+      ),
+      GoRoute(
+        path: Routes.woodpeckerRound,
+        builder: (_, _) => const WoodpeckerRunnerScreen(),
       ),
       GoRoute(path: Routes.notation, builder: (_, _) => const NotationScreen()),
       GoRoute(

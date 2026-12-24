@@ -129,6 +129,18 @@ class TrainScreen extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 24),
+          Text(l10n.repetition, style: heading),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: const RoundIcon(Icons.repeat, color: AppColors.flame),
+              title: Text(l10n.woodpecker),
+              subtitle: Text(l10n.woodpeckerHelp),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.woodpecker),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text(l10n.thinkAhead, style: heading),
           for (final moves in [2, 3, 4])
             Card(

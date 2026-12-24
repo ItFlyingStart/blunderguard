@@ -983,5 +983,144 @@
         "type": "String"
       }
     }
+  },
+  "repetition": "Repeat until it sticks",
+  "woodpecker": "Woodpecker training",
+  "woodpeckerHelp": "One set of puzzles, again and again, faster every round.",
+  "woodpeckerIntro": "A woodpecker taps the same spot until it is through. You solve the same puzzles round after round, each in about half the days, until you see the patterns at a glance.",
+  "woodpeckerTips": "Work out the whole line before you move: your first try counts. Accuracy comes first, speed follows by itself.",
+  "woodpeckerCredit": "Based on the training method of Hans Tikkanen and Axel Smith. The puzzles come from Lichess.",
+  "woodpeckerSize": "How many puzzles?",
+  "woodpeckerDifficulty": "How hard?",
+  "woodpeckerLevel": "{level, select, easy{Easy} medium{Medium} other{Hard}}",
+  "@woodpeckerLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "woodpeckerSchedule": "{rounds} rounds, in days: {days}",
+  "@woodpeckerSchedule": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "woodpeckerStart": "Start round 1",
+  "woodpeckerContinue": "Continue round {round}",
+  "@woodpeckerContinue": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerNextRound": "Start round {round}",
+  "@woodpeckerNextRound": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerNextHelp": "{days, plural, =1{Same puzzles, now in 1 day.} other{Same puzzles, now in {days} days.}} Feel free to rest for a day first.",
+  "@woodpeckerNextHelp": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerRound": "Round {round} of {total}",
+  "@woodpeckerRound": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerDone": "{done} of {total} puzzles done",
+  "@woodpeckerDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerDaysLeft": "{days, plural, =1{Last day} other{{days} days left}}: about {count} a day",
+  "@woodpeckerDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerLate": "The days for this round are over. No problem: finish it at your own pace.",
+  "woodpeckerScore": "{correct} of {done} correct",
+  "@woodpeckerScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerPace": "{seconds} seconds per puzzle",
+  "@woodpeckerPace": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerRoundDone": "Round {round} finished!",
+  "@woodpeckerRoundDone": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerComplete": "You finished every round. These patterns are yours now!",
+  "woodpeckerNewSet": "Choose a new set",
+  "woodpeckerStop": "Stop with this set",
+  "woodpeckerStopConfirm": "Stop with this set? You will no longer see its rounds, and you start a new set at round 1.",
+  "woodpeckerStopYes": "Stop",
+  "woodpeckerMissed": "Missed. Follow the arrow to play the solution.",
+  "woodpeckerMissedDone": "This one counts as missed. You will meet it again next round.",
+  "woodpeckerTime": "{seconds, plural, =1{1 second} other{{seconds} seconds}}",
+  "@woodpeckerTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "woodpeckerTimeBefore": "{now}. Last round: {before}.",
+  "@woodpeckerTimeBefore": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
   }
 }

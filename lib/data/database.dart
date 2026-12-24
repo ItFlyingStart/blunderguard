@@ -5,7 +5,8 @@ import 'database.steps.dart';
 part 'database.g.dart';
 
 /// One try at a puzzle, a mistake from the player's own games, a lesson, a
-/// key moment of a title game or a level of the notation course.
+/// key moment of a title game, a level of the notation course or a puzzle in a
+/// Woodpecker round.
 class Attempts extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get cardId => text()();
@@ -97,7 +98,13 @@ class Settings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-enum SettingKey { language, trainingRating, currentGame, playerName }
+enum SettingKey {
+  language,
+  trainingRating,
+  currentGame,
+  playerName,
+  woodpecker,
+}
 
 @DriftDatabase(
   tables: [Attempts, Reviews, Games, Evaluations, Mistakes, Settings],

@@ -18,6 +18,7 @@ import '../domain/notation.dart';
 import '../domain/pattern_quiz.dart';
 import '../domain/puzzle.dart';
 import '../domain/skill.dart';
+import '../domain/woodpecker.dart';
 import '../engine/engine_service.dart';
 import '../engine/stockfish_transport.dart';
 
@@ -219,5 +220,36 @@ final notationProvider = FutureProvider.autoDispose
         games: [for (final match in matches) ...match.games],
         mates: await catalogue.byTopic(PuzzleTopic.mateIn1, maxRating: 1000),
         random: ref.read(randomProvider),
+      );
+    });
+
+final _woodpeckerChangesProvider = StreamProvider<int>((ref) {
+  var count = 0;
+  return ref.watch(progressProvider).watchWoodpecker().map((_) => ++count);
+});
+
+/// Null when no set was started.
+final woodpeckerProvider = FutureProvider<WoodpeckerProgress?>((ref) async {
+  ref.watch(_woodpeckerChangesProvider);
+  final progress = ref.watch(progressProvider);
+  return progress.woodpecker(await ref.watch(catalogueProvider.future));
+});
+
+typedef WoodpeckerSession = ({
+  WoodpeckerProgress progress,
+  List<Puzzle> puzzles,
+});
+
+/// What is left of the current round, read once.
+final woodpeckerSessionProvider =
+    FutureProvider.autoDispose<WoodpeckerSession?>((ref) async {
+      final catalogue = await ref.read(catalogueProvider.future);
+      final progress = await ref.read(progressProvider).woodpecker(catalogue);
+      if (progress == null) return null;
+      return (
+        progress: progress,
+        puzzles: [
+          for (final id in progress.remaining) ?await catalogue.puzzle(id),
+        ],
       );
     });
