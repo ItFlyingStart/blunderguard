@@ -21,7 +21,7 @@ example: "Do step 1 of the Google Play guide".
 |---|---|
 | [1. Finish the app](#1-finish-the-app) | Claude |
 | [2. Try it on your phone](#2-try-it-on-your-phone) | You |
-| [3. Make the code public](#3-make-the-code-public) | You |
+| [3. Make the code public](#3-make-the-code-public) | You and Claude |
 | [4. Create the signing key](#4-create-the-signing-key) | You |
 | [5. Give the key to GitHub](#5-give-the-key-to-github) | You |
 | [6. Create the developer account](#6-create-the-developer-account) | You |
@@ -44,15 +44,6 @@ Ask Claude to do these:
 - [ ] Retake the Train screenshots in English and Dutch. They show the old
       screen.
 - [ ] Run the tests on the emulator, and check GitHub's result for `main`.
-- [ ] If you want it, replace your email address in the commit history. See the
-      choice below.
-
-**Your choice: the email address in the commits.** Every commit contains your
-personal email address, and anyone can read it once the code is public. Claude
-can replace it with the private address that GitHub gives you (**Settings >
-Emails > Keep my email addresses private**). This rewrites the history and
-replaces it on GitHub, so do it before step 3. Afterwards people may already
-have copies.
 
 ## 2. Try it on your phone
 
@@ -74,14 +65,22 @@ first tester gets the app.
 
 Everything in the repository becomes visible: all files, the full history, all
 branches, issues and the results under **Actions**. On 25 December 2026 a search
-through the files and history found no passwords, keys or personal data, apart
-from the email address in the commits.
+through the files and history found no passwords, keys or personal data. The
+commits now use your private GitHub address.
 
-- [ ] Ask Claude to repeat that search, if things have changed since then.
-- [ ] Make your choice about the email address in step 1.
+GitHub still keeps the old commits, with your personal email address, for anyone
+who knows their number, and the old **Actions** results show those numbers. So
+do not switch the present repository to public. Replace it with a new one:
+
+- [ ] Ask Claude to check that the project folder on your computer is complete
+      and up to date, and to repeat the search for private data.
 - [ ] On GitHub, open the repository `blunderguard` and go to **Settings >
-      General**. At the bottom, under **Danger Zone**, choose **Change
-      visibility > Change to public** and confirm.
+      General**. At the bottom, under **Danger Zone**, choose **Delete this
+      repository**. This removes the old Actions results and any issues and
+      secrets for good; the code stays on your computer.
+- [ ] Create a new repository, also named `blunderguard`. Choose **Public** and
+      leave it empty: no README, licence or .gitignore.
+- [ ] Ask Claude to push the code to it.
 - [ ] Open <https://github.com/ItFlyingStart/blunderguard> in a private browser
       window. The code and `docs/PRIVACY.md` must be visible without signing in.
 - [ ] Check that **Issues** is on under **Settings > General > Features**. The
