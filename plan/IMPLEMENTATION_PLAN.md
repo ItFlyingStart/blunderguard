@@ -190,7 +190,7 @@ I will otherwise use the defaults above. I will stop only for spending, legal te
 | Stockfish unstable on some phones | Prove it first in M0; fallback package behind the same interface |
 | Explanations sound confident but are wrong | Tested detectors with a precision threshold; silence when unsure |
 | Analysis drains the battery | Fixed limits, foreground only, cancel and resume; measure on the Pixel |
-| GPL obligations missed | The repository stays private. Publish the source of each release separately, before the **first tester** gets a build |
+| GPL obligations missed | Make the repository public before the **first tester** gets a build, not at launch |
 | Asset licences | At least one bundled chessground piece set has its own restrictive licence; ship only reviewed sets |
 | Flutter's Material library is moving to `material_ui` | Settled in M0: the app uses `material_ui`, as do go_router and the current Flutter template |
 

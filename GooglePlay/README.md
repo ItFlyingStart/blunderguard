@@ -1,16 +1,17 @@
 # Publishing Blunder Guard on Google Play
 
 Everything you need, in order. Nothing here has been started, so you can stop or
-wait at any point. Written on 24 December 2026; Google may have moved a menu or
+wait at any point. Last changed on 25 December 2026; Google may have moved a menu or
 changed a rule since then.
 
 **What it takes**
 
 | | |
 |---|---|
-| Money | US$25 once, for the developer account. Everything else can be free |
+| Price of the app | Free, open source, without ads or purchases |
+| Your costs | US$25 once, for the Google developer account. Publishing the code on GitHub is free |
 | Longest wait | A closed test of at least 14 days with at least 12 testers |
-| Cannot be undone | The app ID `com.itflyingstart.blunderguard` is fixed after the first upload |
+| Cannot be undone | Once the code is public, others may copy it. The app ID `com.itflyingstart.blunderguard` is fixed after the first upload |
 
 **You** means only you can do it: it involves a password, money, your identity,
 a legal declaration or publishing. **Claude** means you can ask for it, for
@@ -20,7 +21,7 @@ example: "Do step 1 of the Google Play guide".
 |---|---|
 | [1. Finish the app](#1-finish-the-app) | Claude |
 | [2. Try it on your phone](#2-try-it-on-your-phone) | You |
-| [3. Create the public source repository](#3-create-the-public-source-repository) | You, then Claude |
+| [3. Make the code public](#3-make-the-code-public) | You |
 | [4. Create the signing key](#4-create-the-signing-key) | You |
 | [5. Give the key to GitHub](#5-give-the-key-to-github) | You |
 | [6. Create the developer account](#6-create-the-developer-account) | You |
@@ -38,18 +39,20 @@ The identity check in step 6 can take a while, so you can start it early.
 
 Ask Claude to do these:
 
-- [ ] Change the source link in Settings and the contact link in
-      [the privacy policy](../docs/PRIVACY.md) to
-      `https://github.com/ItFlyingStart/blunderguard-source`. They now point to
-      the private repository, which other people cannot open.
 - [ ] Add a link to the privacy policy in Settings. Google wants it in the app
       as well as in the store.
-- [ ] Write a script that makes a clean copy of the source for each release,
-      without the history, planning files or anything personal. Check that the
-      app builds from that copy.
 - [ ] Retake the Train screenshots in English and Dutch. They show the old
       screen.
 - [ ] Run the tests on the emulator, and check GitHub's result for `main`.
+- [ ] If you want it, replace your email address in the commit history. See the
+      choice below.
+
+**Your choice: the email address in the commits.** Every commit contains your
+personal email address, and anyone can read it once the code is public. Claude
+can replace it with the private address that GitHub gives you (**Settings >
+Emails > Keep my email addresses private**). This rewrites the history and
+replaces it on GitHub, so do it before step 3. Afterwards people may already
+have copies.
 
 ## 2. Try it on your phone
 
@@ -63,21 +66,29 @@ This test version has a different signature from the one in Google Play. Save a
 backup in the app and remove the test version before you install from Google
 Play. Then restore the backup.
 
-## 3. Create the public source repository
+## 3. Make the code public
 
-Your own repository stays private. The app uses Stockfish, dartchess and
-chessground, which are under the GPL. So everyone who gets the app, testers
-included, must be able to get the source of that version. A second repository
-holds only that source and the privacy policy.
+The app is free software under the GNU GPL, version 3. Everyone who gets the
+app, testers included, must be able to get its source. So do this before the
+first tester gets the app.
 
-- [ ] **You:** on GitHub, choose **New repository**. Name it
-      `blunderguard-source`, choose **Public**, and leave it empty.
-- [ ] **You:** ask Claude to show exactly what would be uploaded.
-- [ ] **Claude:** upload it, after you agree.
-- [ ] **You:** open the repository in a private browser window. The source and
-      `docs/PRIVACY.md` must be visible without signing in.
+Everything in the repository becomes visible: all files, the full history, all
+branches, issues and the results under **Actions**. On 25 December 2026 a search
+through the files and history found no passwords, keys or personal data, apart
+from the email address in the commits.
 
-Do this before the first tester gets the app.
+- [ ] Ask Claude to repeat that search, if things have changed since then.
+- [ ] Make your choice about the email address in step 1.
+- [ ] On GitHub, open the repository `blunderguard` and go to **Settings >
+      General**. At the bottom, under **Danger Zone**, choose **Change
+      visibility > Change to public** and confirm.
+- [ ] Open <https://github.com/ItFlyingStart/blunderguard> in a private browser
+      window. The code and `docs/PRIVACY.md` must be visible without signing in.
+- [ ] Check that **Issues** is on under **Settings > General > Features**. The
+      privacy policy sends people there with questions.
+
+Others may now read, change and share the code under the same licence. Only
+people you invite can change your repository.
 
 ## 4. Create the signing key
 
@@ -104,8 +115,8 @@ a chat with Claude.
 
 ## 5. Give the key to GitHub
 
-GitHub builds the signed app, so it needs the key. Secrets are stored encrypted
-and cannot be read back.
+GitHub builds the signed app, so it needs the key. Secrets are stored encrypted,
+cannot be read back, and stay hidden in a public repository.
 
 - [ ] Copy the key as text. This command puts it on the clipboard:
 
@@ -113,7 +124,7 @@ and cannot be read back.
 [Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\blunderguard-key\upload.jks")) | Set-Clipboard
 ```
 
-- [ ] Open the private repository `blunderguard` on GitHub. Go to **Settings >
+- [ ] Open the repository `blunderguard` on GitHub. Go to **Settings >
       Secrets and variables > Actions** and choose **New repository secret**.
       Add these four:
 
@@ -127,8 +138,7 @@ and cannot be read back.
 - [ ] Copy something else afterwards, so that the key leaves the clipboard. If
       clipboard history is on, press Windows+V and delete it there too.
 
-Use **repository** secrets. *Environment* secrets do not work in a private
-repository on GitHub's free plan.
+Never put these values in a file in the repository: everyone can read those.
 
 ## 6. Create the developer account
 
@@ -150,7 +160,7 @@ Check in Play Console which of your details will be public before you publish.
 
 - [ ] Ask Claude to release version 1.0.0. Claude pushes the tag `v1.0.0` after
       you say yes, and GitHub then runs all tests and builds the app.
-- [ ] Open **Actions** in the private repository, then the finished **Release**
+- [ ] Open **Actions** in the repository, then the finished **Release**
       run. Download `blunderguard-v1.0.0` at the bottom of the page and unzip
       it. Inside is `app-release.aab`.
 
@@ -184,7 +194,7 @@ This build has never run with a real key. If it fails, ask Claude to look at it.
 
 | Form | Suggested answer |
 |---|---|
-| Privacy policy | `https://github.com/ItFlyingStart/blunderguard-source/blob/main/docs/PRIVACY.md` |
+| Privacy policy | `https://github.com/ItFlyingStart/blunderguard/blob/main/docs/PRIVACY.md` |
 | Ads | No |
 | App access | Everything is available without signing in |
 | Content rating | Board game. No violence, chat, purchases, gambling or location |
@@ -233,7 +243,8 @@ starts again at day one.
 
 - [ ] After 14 days, choose **Apply for production access** on the dashboard and
       answer the questions about the test. Wait for Google's approval.
-- [ ] Check that the version you publish is also in `blunderguard-source`.
+- [ ] Check that the tag of the version you publish, such as `v1.0.0`, is on
+      GitHub. It shows exactly which source belongs to the app.
 - [ ] Go to **Production**, choose the countries, create a release with the
       tested build, and send it for review.
 
@@ -256,8 +267,7 @@ Dutch:
 1. **Claude:** raise `version` in `pubspec.yaml`, for example from `1.0.0+1` to
    `1.0.1+2`. The number after `+` must go up each time.
 2. **Claude:** run all checks and merge to `main`.
-3. **Claude, after your yes:** upload the source to `blunderguard-source`, and
-   push the matching tag, such as `v1.0.1`.
+3. **Claude, after your yes:** push the matching tag, such as `v1.0.1`.
 4. **You:** download the build from GitHub and upload it in Play Console, first
    to internal testing and then to production.
 
