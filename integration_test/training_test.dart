@@ -38,6 +38,8 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
     }
+    // Drawing on and on, for example because of a sound, empties the battery.
+    expect(tester.binding.hasScheduledFrame, isFalse);
     expect(find.byIcon(Icons.lightbulb_outline), findsNothing);
     final review = await container.read(progressProvider).review(puzzle.cardId);
     expect(review!.streak, 1);

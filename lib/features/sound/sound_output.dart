@@ -55,7 +55,7 @@ class DeviceSound implements SoundOutput {
   void effect(String asset, double volume) => _quietly(() async {
     var player = _effects[asset];
     if (player == null) {
-      player = _effects[asset] = AudioPlayer();
+      player = _effects[asset] = newPlayer();
       await player.setPlayerMode(PlayerMode.lowLatency);
       await player.setAudioContext(_context(AndroidAudioFocus.none));
       await player.setReleaseMode(ReleaseMode.stop);
@@ -102,6 +102,11 @@ class DeviceSound implements SoundOutput {
     _surroundings.dispose();
     _music.dispose();
   }
+
+  /// A player that does not follow its position. Doing so draws the screen again
+  /// and again for as long as a sound plays, and for short sounds even longer:
+  /// they never tell that they have ended.
+  static AudioPlayer newPlayer() => AudioPlayer()..positionUpdater = null;
 
   static AudioContext _context(AndroidAudioFocus focus) => AudioContext(
     android: AudioContextAndroid(
@@ -155,7 +160,7 @@ class _Fader {
     DeviceSound._quietly(() async {
       var player = _player;
       if (player == null) {
-        player = _player = AudioPlayer();
+        player = _player = DeviceSound.newPlayer();
         player.onPlayerComplete.listen((_) => _onEnd());
         await player.setAudioContext(DeviceSound._context(_focus));
         await player.setReleaseMode(_mode);

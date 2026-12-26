@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart' show DateFormat;
+import 'package:intl/intl.dart' show DateFormat, toBeginningOfSentenceCase;
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/artwork.dart';
@@ -35,6 +35,10 @@ String stepTitle(AppLocalizations l10n, PlanStep step) => l10n.planStep(
 /// A day such as "Monday", in the language of the app.
 String weekday(BuildContext context, DateTime day) =>
     DateFormat.EEEE(Localizations.localeOf(context).languageCode).format(day);
+
+/// The same at the start of a line. Dutch writes days without a capital.
+String weekdayTitle(BuildContext context, DateTime day) =>
+    toBeginningOfSentenceCase(weekday(context, day));
 
 /// Opens the part of the app where [step] is done.
 void openStep(BuildContext context, WidgetRef ref, PlanStep step) {

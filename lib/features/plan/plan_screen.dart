@@ -137,7 +137,7 @@ class _ProposalState extends ConsumerState<_Proposal> {
                 // The 1st of January 2024 was a Monday.
                 for (var day = 1; day <= 7; day++)
                   FilterChip(
-                    label: Text(weekday(context, DateTime(2024, 1, day))),
+                    label: Text(weekdayTitle(context, DateTime(2024, 1, day))),
                     selected: _choices.days.contains(day),
                     onSelected: (on) => setState(() {
                       final days = {..._choices.days};
@@ -173,7 +173,7 @@ class _ProposalState extends ConsumerState<_Proposal> {
             if (sessions.isEmpty) Text(l10n.planNoDays),
             for (final (index, day) in sessions.indexed) ...[
               CoachCard(
-                title: weekday(context, day),
+                title: weekdayTitle(context, day),
                 children: [
                   for (final step in _choices.steps(player, index))
                     StepTile(step: step, why: index == 0),
@@ -310,7 +310,7 @@ class _DayLine extends StatelessWidget {
     };
     return IconLine(
       icon,
-      '${weekday(context, day)}: '
+      '${weekdayTitle(context, day)}: '
       '${AppLocalizations.of(context).planDay(status.name)}',
       color: color,
     );
