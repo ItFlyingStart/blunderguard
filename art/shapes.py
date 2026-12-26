@@ -152,7 +152,8 @@ def turned(name, profile, material, place=(0, 0, 0), size=1.0, segments=96, roun
     bevel = piece.modifiers.new("bevel", "BEVEL")
     bevel.width, bevel.segments, bevel.angle_limit = .025, rounding, math.radians(25)
     mesh.shade_smooth()
-    mesh.materials.append(material)
+    if material:
+        mesh.materials.append(material)
     return piece
 
 

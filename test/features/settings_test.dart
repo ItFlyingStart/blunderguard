@@ -40,6 +40,8 @@ void main() {
         100,
         scrollable: find.byType(Scrollable).last,
       );
+      await tester.ensureVisible(find.text(text));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(text));
       await tester.pumpAndSettle();
     }

@@ -15,6 +15,7 @@ import 'board3d_settings.dart';
 import 'board_camera.dart';
 import 'board_changes.dart';
 import 'board_scene.dart';
+import 'looks.dart';
 
 /// A board in 3D. Tap a piece and then its destination; drag to look around.
 /// Calls [onUnavailable] when this device cannot show it.
@@ -49,6 +50,7 @@ class _Board3DState extends ConsumerState<Board3D>
       if (status.isCompleted) _finish();
     });
   final _view = s3.SceneViewController();
+  Look? _look;
   BoardScene? _scene;
   BoardChanges? _changes;
 
@@ -65,16 +67,29 @@ class _Board3DState extends ConsumerState<Board3D>
   void initState() {
     super.initState();
     _aim();
-    unawaited(_load());
+    ref.listenManual(
+      lookProvider,
+      fireImmediately: true,
+      (_, look) => look.whenOrNull(
+        data: (look) => unawaited(_load(look)),
+        error: (_, _) => widget.onUnavailable(),
+      ),
+    );
   }
 
-  Future<void> _load() async {
+  Future<void> _load(Look look) async {
+    if (look == _look) return;
+    _look = look;
     await _setting.starting();
     try {
-      final scene = await BoardScene.load();
-      if (!mounted) return scene.dispose();
-      setState(() => _scene = scene..show(widget.position.board));
-      _highlight();
+      final scene = await BoardScene.load(look);
+      // The player may have left, or chosen something else by now.
+      if (!mounted || look != _look) return scene.dispose();
+      _motion.stop();
+      _scene?.dispose();
+      setState(() => _scene = scene);
+      _settle();
+      _proven?.cancel();
       _proven = Timer(const Duration(seconds: 3), _setting.started);
     } on Object {
       // Anything that goes wrong here means the same: no 3D on this device.
@@ -183,7 +198,7 @@ class _Board3DState extends ConsumerState<Board3D>
   });
 
   /// Choosing a fixed place also undoes any dragging.
-  void _look(BoardView view) => setState(() {
+  void _lookFrom(BoardView view) => setState(() {
     _turned = 0;
     _degrees = view.degrees;
     _aim();
@@ -251,7 +266,7 @@ class _Board3DState extends ConsumerState<Board3D>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(boardViewProvider, (_, view) => _look(view));
+    ref.listen(boardViewProvider, (_, view) => _lookFrom(view));
     final scene = _scene;
     return SizedBox.square(
       key: const ValueKey('board3d'),
@@ -265,10 +280,10 @@ class _Board3DState extends ConsumerState<Board3D>
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
-                      gradient: const LinearGradient(
+                      gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0xff7d9db5), Color(0xff2f4d66)],
+                        colors: scene.look.place.sky,
                       ),
                     ),
                   ),

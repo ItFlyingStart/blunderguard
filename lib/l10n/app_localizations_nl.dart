@@ -1467,4 +1467,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get promoteTo => 'Laat de pion promoveren tot';
+
+  @override
+  String get lookTitle => 'Bord en stukken';
+
+  @override
+  String get lookHelp => 'Kies de omgeving en de legers van het 3D-bord.';
+
+  @override
+  String get lookPlace => 'Bord';
+
+  @override
+  String get lookWhite => 'Witte stukken';
+
+  @override
+  String get lookBlack => 'Zwarte stukken';
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/notation.dart';
 import '../domain/puzzle.dart';
+import '../features/board3d/look_screen.dart';
 import '../features/champions/champion_game_screen.dart';
 import '../features/champions/matches_screen.dart';
 import '../features/home/home_screen.dart';
@@ -37,6 +38,7 @@ abstract final class Routes {
   static String mistake(int id) => '/mistake/$id';
   static String topic(PuzzleTopic topic) => '/training/${topic.name}';
   static String calculate(int moves) => '/calculate/$moves';
+  static const look = '/look';
   static const lessons = '/lessons';
   static const topics = '/topics';
   static const ahead = '/ahead';
@@ -86,6 +88,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           int.tryParse(state.pathParameters['moves']!) ?? 2,
         ),
       ),
+      GoRoute(path: Routes.look, builder: (_, _) => const LookScreen()),
       GoRoute(path: Routes.lessons, builder: (_, _) => const LessonsScreen()),
       GoRoute(path: Routes.topics, builder: (_, _) => const TopicsScreen()),
       GoRoute(path: Routes.ahead, builder: (_, _) => const AheadScreen()),

@@ -1828,6 +1828,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Promote the pawn to'**
   String get promoteTo;
+
+  /// No description provided for @lookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Board and pieces'**
+  String get lookTitle;
+
+  /// No description provided for @lookHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the surroundings and the armies of the 3D board.'**
+  String get lookHelp;
+
+  /// No description provided for @lookPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get lookPlace;
+
+  /// No description provided for @lookWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White pieces'**
+  String get lookWhite;
+
+  /// No description provided for @lookBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black pieces'**
+  String get lookBlack;
 }
 
 class _AppLocalizationsDelegate

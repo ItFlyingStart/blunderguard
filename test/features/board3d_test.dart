@@ -1,10 +1,18 @@
+import 'dart:convert';
+import 'dart:io' as io;
+import 'dart:typed_data';
+
+import 'package:blunderguard/app/app.dart';
+import 'package:blunderguard/app/router.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/features/board/position_board.dart';
 import 'package:blunderguard/features/board3d/board3d_settings.dart';
 import 'package:blunderguard/features/board3d/board_3d.dart';
 import 'package:blunderguard/features/board3d/board_camera.dart';
 import 'package:blunderguard/features/board3d/board_changes.dart';
+import 'package:blunderguard/features/board3d/looks.dart';
 import 'package:dartchess/dartchess.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vector_math/vector_math.dart' as vm;
@@ -99,6 +107,90 @@ void main() {
       expect(a1.dy > h8.dy, side == Side.white);
       expect(a1.dx < h8.dx, side == Side.white);
     }
+  });
+
+  test('every theme has its files, both names and all its colours', () {
+    final looks = Looks(
+      jsonDecode(io.File('assets/board3d/looks.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    Set<String> nodes(String path) {
+      final bytes = io.File(path).readAsBytesSync();
+      final length = ByteData.sublistView(
+        bytes,
+        12,
+      ).getUint32(0, Endian.little);
+      final json = jsonDecode(
+        utf8.decode(bytes.sublist(20, 20 + length)),
+      ) as Map<String, dynamic>;
+      return {
+        for (final node in json['nodes'] as List)
+          (node as Map<String, dynamic>)['name'] as String,
+      };
+    }
+
+    for (final theme in [...looks.places, ...looks.armies]) {
+      expect(io.File(theme.picture).existsSync(), isTrue, reason: theme.id);
+      expect(theme.name(const Locale('en')), isNotEmpty);
+      expect(theme.name(const Locale('nl')), isNotEmpty);
+    }
+    for (final place in looks.places) {
+      if (place.model case final model?) {
+        final slots = {for (final name in nodes(model)) name.split('_').last};
+        expect(place.colours.keys, containsAll(slots), reason: place.id);
+      }
+    }
+    for (final army in looks.armies) {
+      final parts = [for (final name in nodes(army.model)) name.split('_')];
+      expect(
+        {for (final part in parts) part.first},
+        {for (final role in Role.values) role.name},
+        reason: army.id,
+      );
+      for (final side in Side.values) {
+        expect(
+          army.colours[side]!.keys,
+          containsAll({
+            for (final part in parts) part.elementAtOrNull(1) ?? 'side',
+          }),
+          reason: '${army.id} $side',
+        );
+      }
+    }
+    expect({
+      for (final p in looks.places) p.id,
+    }, hasLength(looks.places.length));
+    expect({
+      for (final a in looks.armies) a.id,
+    }, hasLength(looks.armies.length));
+
+    final look = looks.parse('winter,vikings,robots');
+    expect('$look', 'winter,vikings,robots');
+    expect('${looks.parse('gone,vikings')}', 'classic,vikings,classic');
+    expect('${looks.parse(null)}', 'classic,classic,classic');
+  });
+
+  testWidgets('a board and an army for each side can be chosen', (
+    tester,
+  ) async {
+    final app = TestApp();
+    await app.pump(tester);
+    ProviderScope.containerOf(tester.element(find.byType(BlunderGuardApp)))
+        .read(routerProvider)
+        .go(Routes.look);
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Winter kingdom');
+    await tester.pumpAndSettle();
+    // Offered for White first, and then for Black.
+    final vikings = find.text('Vikings').first;
+    await tester.ensureVisible(vikings);
+    await tester.pumpAndSettle();
+    await tester.tap(vikings);
+    await tester.pumpAndSettle();
+    expect(
+      await app.db.readSetting(SettingKey.boardLook),
+      'winter,vikings,classic',
+    );
   });
 
   group('without 3D graphics', () {

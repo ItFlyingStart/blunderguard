@@ -14,7 +14,7 @@ const _required = [
   'assets/flutter_assets/assets/content/champions.json',
   'assets/flutter_assets/assets/content/lessons.json',
   'assets/flutter_assets/assets/images/home.webp',
-  'flutter_scene_generated/scene.pieces.',
+  'flutter_scene_generated/scene.army_classic.',
   'libmultistockfish_light.so',
   'piece_sets/cburnett/',
 ];

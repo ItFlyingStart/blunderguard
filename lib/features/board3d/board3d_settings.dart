@@ -17,7 +17,9 @@ enum BoardMotion {
 enum BoardView {
   angled(54),
   low(38),
-  top(89.5);
+
+  // Not quite straight down, so that figures can still be told apart.
+  top(74);
 
   const BoardView(this.degrees);
 

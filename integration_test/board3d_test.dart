@@ -1,8 +1,11 @@
+import 'dart:math' show max;
+
 import 'package:blunderguard/app/providers.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/features/board3d/board3d_settings.dart';
 import 'package:blunderguard/features/board3d/board_3d.dart';
 import 'package:blunderguard/features/board3d/board_camera.dart';
+import 'package:blunderguard/features/board3d/looks.dart';
 import 'package:blunderguard/l10n/app_localizations.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
@@ -121,6 +124,19 @@ void main() {
       'a2a1q',
       promoteTo: 'Black queen',
     );
+
+    // Every board and army loads and is drawn.
+    final looks = await ProviderScope.containerOf(tester.element(board))
+        .read(looksProvider.future);
+    final count = max(looks.places.length, looks.armies.length);
+    for (var i = 1; i < count; i++) {
+      final army = looks.armies[i % looks.armies.length];
+      final place = looks.places[i % looks.places.length];
+      await db.setSetting(SettingKey.boardLook, '${Look(place, army, army)}');
+      await frames(tester, 1500);
+      expect(failed, isFalse, reason: '${place.id} ${army.id}');
+      expect(tester.takeException(), isNull, reason: '${place.id} ${army.id}');
+    }
 
     // Drawn long enough without trouble, so the next start may use it again.
     await frames(tester, 3500);

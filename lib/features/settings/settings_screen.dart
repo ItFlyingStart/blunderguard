@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../app/router.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
 import '../board3d/board3d_settings.dart';
@@ -45,6 +47,12 @@ class SettingsScreen extends ConsumerWidget {
                 onChanged: (on) => unawaited(
                   ref.read(board3dProvider.notifier).choose(on: on),
                 ),
+              ),
+              ListTile(
+                title: Text(l10n.lookTitle),
+                subtitle: Text(l10n.lookHelp),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => unawaited(context.push(Routes.look)),
               ),
               ListTile(
                 title: Text(l10n.boardMotionTitle),

@@ -191,6 +191,12 @@ class _GameView extends ConsumerWidget {
                     icon: const Icon(Icons.cameraswitch_outlined),
                     label: Text(l10n.changeView),
                   ),
+                if (in3d)
+                  OutlinedButton.icon(
+                    onPressed: () => unawaited(context.push(Routes.look)),
+                    icon: const Icon(Icons.palette_outlined),
+                    label: Text(l10n.lookTitle),
+                  ),
               ],
             )
           else ...[

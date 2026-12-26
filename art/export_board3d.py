@@ -1,9 +1,10 @@
-"""Models the chess set of the 3D board, with few enough faces for a phone.
+"""Models everything on the 3D board, with few enough faces for a phone.
 
-Usage: blender -b --factory-startup -P art/export_board3d.py -- out.glb
+Usage: blender -b --factory-startup -P art/export_board3d.py -- NAME out.glb
+NAME is classic, vikings, robots or winter.
 
 One square is one unit wide. Every piece stands on the origin; the app adds the
-materials, places the pieces and draws the board.
+materials, places the pieces and draws the board itself.
 """
 
 import math
@@ -13,9 +14,12 @@ import sys
 import bpy
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import figures  # noqa: E402
+import winter  # noqa: E402
+from armies import ARMIES  # noqa: E402
 from shapes import BISHOP, FOOT, KING, PAWN, QUEEN, ROOK, knight_head, turned  # noqa: E402
 
-out = sys.argv[sys.argv.index("--") + 1]
+name, out = sys.argv[sys.argv.index("--") + 1:]
 SCALE = .38
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -91,24 +95,37 @@ def knight():
     return [head, body([*FOOT, (.74, .56), (.80, .60), (.80, .68), (.72, .72)])]
 
 
-for shape in (pawn, knight, bishop, rook, queen, king):
-    parts = shape()
-    bpy.ops.object.select_all(action="DESELECT")
-    for part in parts:
-        part.select_set(True)
-        if not part.data.materials:
-            part.data.materials.append(plain)
-    bpy.context.view_layer.objects.active = parts[0]
-    bpy.ops.object.convert(target="MESH")
-    bpy.ops.object.join()
-    piece = bpy.context.object
-    piece.name = piece.data.name = shape.__name__
-    piece.scale = (SCALE,) * 3
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38))
-    piece.data.uv_layers.new() if not piece.data.uv_layers else None
-    piece.data.calc_loop_triangles()
-    print("PIECE", shape.__name__, len(piece.data.loop_triangles), "triangles", [round(d, 2) for d in piece.dimensions])
+def classic():
+    for shape in (pawn, knight, bishop, rook, queen, king):
+        parts = shape()
+        bpy.ops.object.select_all(action="DESELECT")
+        for part in parts:
+            part.select_set(True)
+            if not part.data.materials:
+                part.data.materials.append(plain)
+        bpy.context.view_layer.objects.active = parts[0]
+        bpy.ops.object.convert(target="MESH")
+        bpy.ops.object.join()
+        piece = bpy.context.object
+        piece.name = piece.data.name = shape.__name__
+        piece.scale = (SCALE,) * 3
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38))
+        piece.data.uv_layers.new() if not piece.data.uv_layers else None
+        piece.data.calc_loop_triangles()
+        print("PIECE", shape.__name__, len(piece.data.loop_triangles), "triangles", [round(d, 2) for d in piece.dimensions])
+
+
+if name == "classic":
+    classic()
+elif name == "winter":
+    winter.build()
+    figures.join("winter", angle=20)
+    winter.check()
+else:
+    for role, build in ARMIES[name].items():
+        build()
+        figures.join(role, SCALE)
 
 bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_apply=True, export_animations=False,
                           export_texcoords=False, export_yup=True)

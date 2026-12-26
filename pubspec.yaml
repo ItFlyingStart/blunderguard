@@ -43,6 +43,8 @@ flutter:
     - LICENSE
     - assets/content/
     - assets/images/
+    - assets/images/board3d/
+    - assets/board3d/looks.json
     - flutter_scene_generated/
     - path: flutter_scene_generated/metal_ios/
       platforms:

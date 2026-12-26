@@ -106,6 +106,7 @@ enum SettingKey {
   woodpecker,
   board3d,
   boardMotion,
+  boardLook,
 }
 
 @DriftDatabase(

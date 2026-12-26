@@ -8,13 +8,17 @@ import 'package:vector_math/vector_math.dart' as vm;
 import '../../app/theme.dart';
 import 'board_camera.dart';
 import 'board_changes.dart';
+import 'looks.dart';
+
+/// The geometry of a model for each slot, which is a part with its own colour.
+typedef _Parts = Map<String, s3.Geometry>;
 
 /// The build leaves out the lighting code for everything else.
 final _features = s3.SceneFeatures.define(const {s3.SceneFeature.shadows});
 
 /// Everything on the 3D board. It only shows positions and knows no rules.
 class BoardScene {
-  BoardScene._(this._models) {
+  BoardScene._(this.look, this._armies, _Parts scenery) {
     final tile = s3.CuboidGeometry(vm.Vector3(1, 0.1, 1));
     for (final square in Square.values) {
       final node = _tiles[square] = s3.Node(
@@ -28,38 +32,95 @@ class BoardScene {
         s3.Node(
           mesh: s3.Mesh(
             s3.CuboidGeometry(vm.Vector3(8.7, 0.3, 8.7)),
-            _paint(const Color(0xff24405a), roughness: 0.4, metal: 0.2),
+            _paint(look.place.frame, roughness: 0.4, metal: 0.2),
           ),
         )..position = vm.Vector3(0, -0.17, 0),
       )
-      ..environmentIntensity = 0.75
+      ..environmentIntensity = look.place.ambient
       ..directionalLight = s3.DirectionalLight(
         direction: vm.Vector3(-0.5, -1, -0.4),
-        intensity: 2.8,
+        intensity: look.place.strength,
         castsShadow: true,
         shadowCascadeCount: 1,
         shadowMaxDistance: 40,
       );
+    scene.directionalLight!.setColor(look.place.lamp.toRgba());
+    if (scenery.isNotEmpty) {
+      scene.add(s3.Node(mesh: _mesh(scenery, look.place.colours)));
+    }
   }
 
   /// Throws when this device cannot draw in 3D.
-  static Future<BoardScene> load() async {
+  static Future<BoardScene> load(Look look) async {
     await s3.Scene.initializeStaticResources();
-    final set = await s3.loadScene('assets/board3d/pieces.glb');
-    return BoardScene._({
-      for (final role in Role.values)
-        role: set.getChildByName(role.name)!.mesh!.primitives.first.geometry,
-    });
+    final armies = {
+      for (final army in {look.white, look.black})
+        army.id: await _parts(army.model),
+    };
+    return BoardScene._(
+      look,
+      {
+        Side.white: _army(armies[look.white.id]!, look.white, Side.white),
+        Side.black: _army(armies[look.black.id]!, look.black, Side.black),
+      },
+      switch (look.place.model) {
+        final model? => (await _parts(model)).values.single,
+        null => const {},
+      },
+    );
   }
 
+  /// The parts of every model in a file, whose nodes are named model_slot.
+  static Future<Map<String, _Parts>> _parts(String asset) async {
+    final models = <String, _Parts>{};
+    for (final node in (await s3.loadScene(asset)).children) {
+      final [model, ...slot] = node.name.split('_');
+      (models[model] ??= {})[slot.firstOrNull ?? 'side'] =
+          node.mesh!.primitives.first.geometry;
+    }
+    return models;
+  }
+
+  static Map<Role, s3.Mesh> _army(
+    Map<String, _Parts> models,
+    Army army,
+    Side side,
+  ) => {
+    for (final role in Role.values)
+      role: _mesh(models[role.name]!, army.colours[side]!, shiny: true),
+  };
+
+  static s3.Mesh _mesh(
+    _Parts parts,
+    Map<String, Color> colours, {
+    bool shiny = false,
+  }) => s3.Mesh.primitives(
+    primitives: [
+      for (final MapEntry(key: slot, value: geometry) in parts.entries)
+        s3.MeshPrimitive(geometry, _slot(slot, colours[slot]!, shiny)),
+    ],
+  );
+
+  static s3.Material _slot(String slot, Color colour, bool shiny) =>
+      switch (slot) {
+        'glow' =>
+          _paint(colour)
+            ..setEmissiveColor(colour.toRgba())
+            ..emissiveStrength = 1.2,
+        'metal' => _paint(colour, roughness: 0.35, metal: 0.6),
+        'ice' || 'water' => _paint(colour, roughness: 0.15),
+        _ => _paint(colour, roughness: shiny ? 0.36 : 0.9),
+      };
+
+  final Look look;
   final scene = s3.Scene();
-  final Map<Role, s3.Geometry> _models;
+  final Map<Side, Map<Role, s3.Mesh>> _armies;
   final _tiles = <Square, s3.Node>{};
   final _pieces = <Square, s3.Node>{};
   final _marks = <s3.Node>[];
   Map<Square, s3.Material> _coloured = const {};
 
-  static s3.Material _paint(
+  static s3.PhysicallyBasedMaterial _paint(
     Color colour, {
     double roughness = 0.55,
     double metal = 0,
@@ -68,16 +129,12 @@ class BoardScene {
     ..roughnessFactor = roughness
     ..metallicFactor = metal;
 
-  final _sides = {
-    Side.white: _paint(const Color(0xffead9b0), roughness: 0.32),
-    Side.black: _paint(const Color(0xff2b3f55), roughness: 0.28, metal: 0.35),
-  };
-  final _light = _paint(AppColors.lightSquare);
-  final _dark = _paint(AppColors.darkSquare);
-  final _last = _paint(const Color(0xff63b89f));
+  late final _light = _paint(look.place.light);
+  late final _dark = _paint(look.place.dark);
+  late final _last = _paint(look.place.last);
   final _selected = _paint(AppColors.gold);
   final _check = _paint(AppColors.mistake);
-  final _mark = _paint(const Color(0xff1f8f79));
+  late final _mark = _paint(look.place.mark);
   final _dot = s3.CylinderGeometry(
     topRadius: 0.15,
     bottomRadius: 0.15,
@@ -89,13 +146,9 @@ class BoardScene {
       (square.file + square.rank).isOdd ? _light : _dark;
 
   s3.Node _piece(Piece piece, Square square) {
-    // Knights show their profile; the others look the same from all sides.
-    final turn = switch (piece) {
-      Piece(role: Role.knight, color: Side.white) => -0.45,
-      Piece(role: Role.knight) => pi - 0.45,
-      _ => 0.0,
-    };
-    return s3.Node(mesh: s3.Mesh(_models[piece.role]!, _sides[piece.color]!))
+    // Everyone faces the opponent, turned a little to show more than a back.
+    final turn = piece.color == Side.white ? -0.45 : pi - 0.45;
+    return s3.Node(mesh: _armies[piece.color]![piece.role]!.clone())
       ..position = squareCentre(square)
       ..rotation = vm.Quaternion.axisAngle(vm.Vector3(0, 1, 0), turn);
   }

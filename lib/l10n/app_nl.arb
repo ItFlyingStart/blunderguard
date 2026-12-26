@@ -288,5 +288,10 @@
   "boardMotionTitle": "Beweging op het 3D-bord",
   "boardMotion": "{speed, select, off{Uit} fast{Snel} other{Normaal}}",
   "changeView": "Verander het aanzicht",
-  "promoteTo": "Laat de pion promoveren tot"
+  "promoteTo": "Laat de pion promoveren tot",
+  "lookTitle": "Bord en stukken",
+  "lookHelp": "Kies de omgeving en de legers van het 3D-bord.",
+  "lookPlace": "Bord",
+  "lookWhite": "Witte stukken",
+  "lookBlack": "Zwarte stukken"
 }

@@ -1462,4 +1462,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get promoteTo => 'Promote the pawn to';
+
+  @override
+  String get lookTitle => 'Board and pieces';
+
+  @override
+  String get lookHelp =>
+      'Choose the surroundings and the armies of the 3D board.';
+
+  @override
+  String get lookPlace => 'Board';
+
+  @override
+  String get lookWhite => 'White pieces';
+
+  @override
+  String get lookBlack => 'Black pieces';
 }
