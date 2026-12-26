@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
+import '../board3d/board3d_settings.dart';
 import 'backup_section.dart';
 
 const sourceUrl = 'https://github.com/ItFlyingStart/blunderguard';
@@ -33,6 +36,34 @@ class SettingsScreen extends ConsumerWidget {
               const RadioListTile<String?>(
                 value: 'nl',
                 title: Text('Nederlands'),
+              ),
+              const Divider(),
+              SwitchListTile(
+                title: Text(l10n.board3d),
+                subtitle: Text(l10n.board3dHelp),
+                value: ref.watch(board3dProvider).value ?? false,
+                onChanged: (on) => unawaited(
+                  ref.read(board3dProvider.notifier).choose(on: on),
+                ),
+              ),
+              ListTile(
+                title: Text(l10n.boardMotionTitle),
+                subtitle: Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final motion in BoardMotion.values)
+                      ChoiceChip(
+                        label: Text(l10n.boardMotion(motion.name)),
+                        selected:
+                            motion == ref.watch(boardMotionProvider).value,
+                        onSelected: (_) => unawaited(
+                          ref
+                              .read(databaseProvider)
+                              .setSetting(SettingKey.boardMotion, motion.name),
+                        ),
+                      ),
+                  ],
+                ),
               ),
               const Divider(),
               const BackupSection(),

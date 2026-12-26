@@ -1780,6 +1780,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{group, select, safety{Keep your pieces safe} mate{Checkmate} tactics{Win material} other{Endgames}}'**
   String topicGroup(String group);
+
+  /// No description provided for @board3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D board'**
+  String get board3d;
+
+  /// No description provided for @board2d.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal board'**
+  String get board2d;
+
+  /// No description provided for @board3dHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Play against the computer on a 3D board. Drag to look around.'**
+  String get board3dHelp;
+
+  /// No description provided for @board3dFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot show the 3D board, so the normal board is back.'**
+  String get board3dFailed;
+
+  /// No description provided for @boardMotionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement on the 3D board'**
+  String get boardMotionTitle;
+
+  /// No description provided for @boardMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed, select, off{Off} fast{Fast} other{Normal}}'**
+  String boardMotion(String speed);
+
+  /// No description provided for @changeView.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the view'**
+  String get changeView;
+
+  /// No description provided for @promoteTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Promote the pawn to'**
+  String get promoteTo;
 }
 
 class _AppLocalizationsDelegate

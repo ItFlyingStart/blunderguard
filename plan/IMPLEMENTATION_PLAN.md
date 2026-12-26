@@ -158,6 +158,26 @@ Each milestone is a branch and pull request, and is finished only when its check
 - **Harder puzzles:** 2,480 puzzles rated 1800 to 2400, 62 for each topic and band, checked with more engine time. The first 4,958 puzzles did not change, so saved progress stays valid. Woodpecker training has two more difficulties, and the training rating can rise to 2600.
 - **Train section:** six picture tiles instead of one long list. Lessons, puzzle topics and calculation each have their own page.
 
+### 3D expansion
+
+The [expansion package](NewFeatures/Chess3D_Expansion_Package) describes the whole idea. Its roadmap, and where it stands:
+
+| Part | Status |
+|---|---|
+| 1. Choose a renderer | Done: `flutter_scene`, because it draws inside Flutter and needs no other engine |
+| 2. Basic 3D board | Done for games against the computer. The normal board stays the default |
+| 3. Movement and captures | Off, fast and normal, for every kind of move. The cinematic mode is open |
+| 4. Sound and music | Open |
+| 5. Winter board, Viking and robot armies | Open |
+| 6. Theme browser | Open |
+| 7. More environments and armies | Open |
+| 8. 3D in training and replays | Open |
+| 9. Speed and battery on real phones | Open: only an emulator was used so far |
+
+- The 3D board receives positions and returns the move the player taps. Rules, saving and undo stay in the code that the normal board uses.
+- When a phone cannot draw in 3D, the normal board returns. If the app stops while the 3D board starts, the next start uses the normal board.
+- TalkBack reads the same squares on both boards. When the phone removes animations, pieces move at once.
+
 ### Order
 
 M0 comes first. M1 and M3 can then proceed independently. M2 needs M1; M4 needs M2 and M3; M5 needs M4. M6 and M7 finish the work.

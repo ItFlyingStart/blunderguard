@@ -104,6 +104,8 @@ enum SettingKey {
   currentGame,
   playerName,
   woodpecker,
+  board3d,
+  boardMotion,
 }
 
 @DriftDatabase(

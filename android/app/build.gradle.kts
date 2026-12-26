@@ -67,6 +67,10 @@ tasks.withType<CopyFlutterAssetsTask>().configureEach {
         assets.resolve("piece_sets").listFiles()
             ?.filter { it.name != "cburnett" }
             ?.forEach { it.deleteRecursively() }
+        // A sample background picture that the 3D board does not use.
+        destinationDir.get().asFile
+            .resolve("flutter_assets/packages/scene3d/assets/royal_esplanade.png")
+            .delete()
     }
 }
 

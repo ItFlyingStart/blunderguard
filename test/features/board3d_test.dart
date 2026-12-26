@@ -1,0 +1,137 @@
+import 'package:blunderguard/data/database.dart';
+import 'package:blunderguard/features/board/position_board.dart';
+import 'package:blunderguard/features/board3d/board3d_settings.dart';
+import 'package:blunderguard/features/board3d/board_3d.dart';
+import 'package:blunderguard/features/board3d/board_camera.dart';
+import 'package:blunderguard/features/board3d/board_changes.dart';
+import 'package:dartchess/dartchess.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:vector_math/vector_math.dart' as vm;
+
+import '../support.dart';
+
+void main() {
+  group('changes', () {
+    (Position, Position, Move) after(String fen, String uci) {
+      final before = Chess.fromSetup(Setup.parseFen(fen));
+      final move = Move.parse(uci)!;
+      return (before, before.play(move), move);
+    }
+
+    String describe(String fen, String uci) {
+      final (before, next, move) = after(fen, uci);
+      final changes = BoardChanges.between(before, next, move)!;
+      final travels = [
+        for (final t in changes.travels)
+          '${t.piece.role.name} ${t.from.name}${t.to.name}'
+              '${t.arrives == t.piece ? '' : ' ${t.arrives.role.name}'}',
+      ]..sort();
+      return [
+        ...travels,
+        if (changes.taken case final square?) 'takes ${square.name}',
+      ].join(', ');
+    }
+
+    test('describe every kind of move', () {
+      const castle = 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1';
+      expect(describe(kInitialFEN, 'g1f3'), 'knight g1f3');
+      expect(describe(castle, 'e1g1'), 'king e1g1, rook h1f1');
+      expect(describe(castle, 'e1c1'), 'king e1c1, rook a1d1');
+      expect(describe(castle, 'h1h8'), 'rook h1h8, takes h8');
+      expect(
+        describe('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', 'e5d6'),
+        'pawn e5d6, takes d5',
+      );
+      expect(
+        describe('1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1', 'a7b8n'),
+        'pawn a7b8 knight, takes b8',
+      );
+      expect(
+        describe('4k3/8/8/8/8/8/p7/4K3 b - - 0 1', 'a2a1q'),
+        'pawn a2a1 queen',
+      );
+    });
+
+    test('are none for undo, loading or an unrelated position', () {
+      final (before, next, move) = after(kInitialFEN, 'e2e4');
+      expect(BoardChanges.between(next, before, move), isNull);
+      expect(BoardChanges.between(before, next, null), isNull);
+      expect(BoardChanges.between(before, before, move), isNull);
+    });
+  });
+
+  test('every square can be tapped from every side and angle', () {
+    const size = 400.0;
+    for (final side in Side.values) {
+      for (final degrees in [
+        30.0,
+        for (final v in BoardView.values) v.degrees,
+      ]) {
+        for (final turned in [-BoardCamera.maxTurn, 0.0, BoardCamera.maxTurn]) {
+          final camera = BoardCamera(
+            side: side,
+            degrees: degrees,
+            turned: turned,
+          );
+          final reason = '$side $degrees $turned';
+          for (final square in Square.values) {
+            final at = camera.screen(squareCentre(square), size);
+            expect(camera.squareAt(at, size), square, reason: reason);
+          }
+          for (final x in [-4.35, 4.35]) {
+            for (final z in [-4.35, 4.35]) {
+              final corner = camera.screen(vm.Vector3(x, 0, z), size);
+              expect(
+                const Rect.fromLTWH(0, 0, size, size).contains(corner),
+                isTrue,
+                reason: '$reason corner $corner',
+              );
+            }
+          }
+          expect(camera.squareAt(const Offset(-900, 200), size), isNull);
+        }
+      }
+      // The player's own first rank is at the bottom, with a1 on White's left.
+      final camera = BoardCamera(side: side, degrees: 54);
+      final a1 = camera.screen(squareCentre(Square.a1), size);
+      final h8 = camera.screen(squareCentre(Square.h8), size);
+      expect(a1.dy > h8.dy, side == Side.white);
+      expect(a1.dx < h8.dx, side == Side.white);
+    }
+  });
+
+  group('without 3D graphics', () {
+    late TestApp app;
+    setUp(() => app = TestApp());
+
+    Future<void> startGame(WidgetTester tester) async {
+      await app.pump(tester);
+      await tester.tap(navigation(2));
+      await tester.pumpAndSettle();
+      await tapText(tester, 'Start game');
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the normal board comes back and still works', (tester) async {
+      await startGame(tester);
+      await tapText(tester, '3D board');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('cannot show the 3D board'), findsOneWidget);
+      expect(find.byType(Board3D), findsNothing);
+      expect(await app.db.readSetting(SettingKey.board3d), isNull);
+      await playMove(tester, 'e2e4');
+      expect(find.textContaining('1. e4'), findsOneWidget);
+    });
+
+    testWidgets('a start that never finished is not tried again', (
+      tester,
+    ) async {
+      await app.db.setSetting(SettingKey.board3d, 'starting');
+      await startGame(tester);
+      expect(find.byType(PositionBoard), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(await app.db.readSetting(SettingKey.board3d), isNull);
+    });
+  });
+}

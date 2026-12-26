@@ -280,5 +280,13 @@
   "woodpeckerRatings": "Puzzelrating {from} tot {to}",
   "trainMotto": "{category, select, notation{Zeven korte spelletjes} lessons{Eén idee tegelijk} topics{20 patronen om te kennen} woodpecker{Elke ronde sneller} ahead{Zie het voor je het speelt} other{Vind de beslissende zetten}}",
   "lessonsDone": "{done} van {total} klaar",
-  "topicGroup": "{group, select, safety{Houd je stukken veilig} mate{Schaakmat} tactics{Win materiaal} other{Eindspelen}}"
+  "topicGroup": "{group, select, safety{Houd je stukken veilig} mate{Schaakmat} tactics{Win materiaal} other{Eindspelen}}",
+  "board3d": "3D-bord",
+  "board2d": "Gewoon bord",
+  "board3dHelp": "Speel tegen de computer op een 3D-bord. Sleep om rond te kijken.",
+  "board3dFailed": "Deze telefoon kan het 3D-bord niet tonen. Daarom is het gewone bord terug.",
+  "boardMotionTitle": "Beweging op het 3D-bord",
+  "boardMotion": "{speed, select, off{Uit} fast{Snel} other{Normaal}}",
+  "changeView": "Verander het aanzicht",
+  "promoteTo": "Laat de pion promoveren tot"
 }

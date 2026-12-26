@@ -1434,4 +1434,37 @@ class AppLocalizationsNl extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get board3d => '3D-bord';
+
+  @override
+  String get board2d => 'Gewoon bord';
+
+  @override
+  String get board3dHelp =>
+      'Speel tegen de computer op een 3D-bord. Sleep om rond te kijken.';
+
+  @override
+  String get board3dFailed =>
+      'Deze telefoon kan het 3D-bord niet tonen. Daarom is het gewone bord terug.';
+
+  @override
+  String get boardMotionTitle => 'Beweging op het 3D-bord';
+
+  @override
+  String boardMotion(String speed) {
+    String _temp0 = intl.Intl.selectLogic(speed, {
+      'off': 'Uit',
+      'fast': 'Snel',
+      'other': 'Normaal',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get changeView => 'Verander het aanzicht';
+
+  @override
+  String get promoteTo => 'Laat de pion promoveren tot';
 }

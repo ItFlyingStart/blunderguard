@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "winter",
+  "type": "board",
+  "name": {
+    "en": "Winter Kingdom",
+    "nl": "Winterrijk"
+  },
+  "status": "example",
+  "preview": "previews/winter.png",
+  "scene": "boards/winter/scene.glb",
+  "ambient": "audio/ambience/winter.ogg",
+  "fallback": "standard",
+  "license": "REPLACE_WITH_VERIFIED_LICENSE"
+}

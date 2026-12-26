@@ -14,6 +14,7 @@ const _required = [
   'assets/flutter_assets/assets/content/champions.json',
   'assets/flutter_assets/assets/content/lessons.json',
   'assets/flutter_assets/assets/images/home.webp',
+  'flutter_scene_generated/scene.pieces.',
   'libmultistockfish_light.so',
   'piece_sets/cburnett/',
 ];
@@ -21,6 +22,7 @@ const _required = [
 final _forbidden = [
   RegExp('piece_sets/(?!cburnett/)'),
   RegExp('chessground/assets/boards/'),
+  RegExp('royal_esplanade'),
   RegExp('libmultistockfish_(?!light)'),
 ];
 

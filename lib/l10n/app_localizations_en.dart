@@ -1429,4 +1429,37 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get board3d => '3D board';
+
+  @override
+  String get board2d => 'Normal board';
+
+  @override
+  String get board3dHelp =>
+      'Play against the computer on a 3D board. Drag to look around.';
+
+  @override
+  String get board3dFailed =>
+      'This phone cannot show the 3D board, so the normal board is back.';
+
+  @override
+  String get boardMotionTitle => 'Movement on the 3D board';
+
+  @override
+  String boardMotion(String speed) {
+    String _temp0 = intl.Intl.selectLogic(speed, {
+      'off': 'Off',
+      'fast': 'Fast',
+      'other': 'Normal',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get changeView => 'Change the view';
+
+  @override
+  String get promoteTo => 'Promote the pawn to';
 }

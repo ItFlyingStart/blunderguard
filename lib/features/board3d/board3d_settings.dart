@@ -1,0 +1,81 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../app/providers.dart';
+import '../../data/database.dart';
+
+enum BoardMotion {
+  off(Duration.zero),
+  fast(Duration(milliseconds: 280)),
+  standard(Duration(milliseconds: 650));
+
+  const BoardMotion(this.duration);
+
+  final Duration duration;
+}
+
+/// Fixed places to look from.
+enum BoardView {
+  angled(54),
+  low(38),
+  top(89.5);
+
+  const BoardView(this.degrees);
+
+  /// How steeply the camera looks down.
+  final double degrees;
+}
+
+final boardViewProvider = NotifierProvider<BoardViewChoice, BoardView>(
+  BoardViewChoice.new,
+);
+
+class BoardViewChoice extends Notifier<BoardView> {
+  @override
+  BoardView build() => BoardView.angled;
+
+  void next() =>
+      state = BoardView.values[(state.index + 1) % BoardView.values.length];
+}
+
+final boardMotionProvider = StreamProvider<BoardMotion>(
+  (ref) => ref
+      .watch(databaseProvider)
+      .watchSetting(SettingKey.boardMotion)
+      .map((name) => BoardMotion.values.asNameMap()[name] ?? .standard),
+);
+
+/// Whether to play on the 3D board.
+///
+/// A phone with a faulty graphics driver could stop the app while the board
+/// starts. The setting then still says so at the next start, and the normal
+/// board returns.
+final board3dProvider = AsyncNotifierProvider<Board3dSetting, bool>(
+  Board3dSetting.new,
+);
+
+class Board3dSetting extends AsyncNotifier<bool> {
+  static const _on = 'on';
+  static const _starting = 'starting';
+
+  AppDatabase get _db => ref.read(databaseProvider);
+
+  @override
+  Future<bool> build() async {
+    final saved = await _db.readSetting(SettingKey.board3d);
+    if (saved == _starting) await _db.setSetting(SettingKey.board3d, null);
+    return saved == _on;
+  }
+
+  Future<void> choose({required bool on}) async {
+    state = AsyncData(on);
+    await _db.setSetting(SettingKey.board3d, on ? _on : null);
+  }
+
+  Future<void> starting() => _mark(_starting);
+
+  Future<void> started() => _mark(_on);
+
+  Future<void> _mark(String value) async {
+    if (state.value ?? false) await _db.setSetting(SettingKey.board3d, value);
+  }
+}

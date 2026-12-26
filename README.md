@@ -27,8 +27,14 @@ flutter test
 flutter test integration_test -d <android device>
 ```
 
-Stockfish runs only on Android, so its tests need a device or emulator. All
-other tests run on your computer.
+Stockfish and the 3D board run only on Android, so their tests need a device or
+emulator. All other tests run on your computer.
+
+The 3D pieces come from Blender. To make them again:
+
+```sh
+blender -b --factory-startup -P art/export_board3d.py -- assets/board3d/pieces.glb
+```
 
 After changing a database table or a text in `lib/l10n`, regenerate the code:
 

@@ -1154,5 +1154,20 @@
         "type": "String"
       }
     }
-  }
+  },
+  "board3d": "3D board",
+  "board2d": "Normal board",
+  "board3dHelp": "Play against the computer on a 3D board. Drag to look around.",
+  "board3dFailed": "This phone cannot show the 3D board, so the normal board is back.",
+  "boardMotionTitle": "Movement on the 3D board",
+  "boardMotion": "{speed, select, off{Off} fast{Fast} other{Normal}}",
+  "@boardMotion": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "changeView": "Change the view",
+  "promoteTo": "Promote the pawn to"
 }

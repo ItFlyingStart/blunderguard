@@ -13,6 +13,8 @@ import '../../domain/game.dart';
 import '../../domain/opponent.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/position_board.dart';
+import '../board3d/board3d_settings.dart';
+import '../board3d/board_3d.dart';
 import 'play_controller.dart';
 
 class PlayScreen extends ConsumerWidget {
@@ -112,16 +114,34 @@ class _GameView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final controller = ref.read(playProvider.notifier);
+    final board3d = ref.read(board3dProvider.notifier);
+    final in3d = ref.watch(board3dProvider).value ?? false;
+    // Read here already, so that the first move has it.
+    ref.watch(boardMotionProvider);
+    final onMove = game.playerToMove
+        ? (Move move) => unawaited(controller.play(move))
+        : null;
     return BoardLayout(
-      board: (size) => PositionBoard(
-        position: game.position,
-        lastMove: game.moves.lastOrNull,
-        orientation: game.playerSide,
-        size: size,
-        onMove: game.playerToMove
-            ? (move) => unawaited(controller.play(move))
-            : null,
-      ),
+      board: (size) => in3d
+          ? Board3D(
+              position: game.position,
+              lastMove: game.moves.lastOrNull,
+              orientation: game.playerSide,
+              size: size,
+              onMove: onMove,
+              onUnavailable: () {
+                unawaited(board3d.choose(on: false));
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(l10n.board3dFailed)));
+              },
+            )
+          : PositionBoard(
+              position: game.position,
+              lastMove: game.moves.lastOrNull,
+              orientation: game.playerSide,
+              size: size,
+              onMove: onMove,
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12,
@@ -160,6 +180,17 @@ class _GameView extends ConsumerWidget {
                   icon: const Icon(Icons.flag_outlined),
                   label: Text(l10n.resign),
                 ),
+                OutlinedButton.icon(
+                  onPressed: () => unawaited(board3d.choose(on: !in3d)),
+                  icon: Icon(in3d ? Icons.grid_on : Icons.view_in_ar),
+                  label: Text(in3d ? l10n.board2d : l10n.board3d),
+                ),
+                if (in3d)
+                  OutlinedButton.icon(
+                    onPressed: ref.read(boardViewProvider.notifier).next,
+                    icon: const Icon(Icons.cameraswitch_outlined),
+                    label: Text(l10n.changeView),
+                  ),
               ],
             )
           else ...[

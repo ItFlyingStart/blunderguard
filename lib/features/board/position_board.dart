@@ -5,7 +5,7 @@ import 'package:dartchess/dartchess.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
-import '../../l10n/app_localizations.dart';
+import 'square_labels.dart';
 
 /// A chess board showing [position]. The player can move when [onMove] is set.
 ///
@@ -144,65 +144,20 @@ class _PositionBoardState extends State<PositionBoard> {
         ),
         // Without playFrom or onSquare these have no hit area, so touches
         // reach the board.
-        Positioned.fill(child: _spokenSquares(AppLocalizations.of(context))),
+        Positioned.fill(
+          child: SquareLabels(
+            board: widget.position.board,
+            orientation: widget.orientation,
+            selected: _spokenSelection,
+            onTap: widget.onMove != null || widget.onSquare != null
+                ? _onSpokenTap
+                : null,
+            touch: widget.playFrom != null || widget.onSquare != null,
+          ),
+        ),
       ],
     ),
   );
-
-  Widget _spokenSquares(AppLocalizations l10n) {
-    final white = widget.orientation == Side.white;
-    return Column(
-      children: [
-        for (var row = 0; row < 8; row++)
-          Expanded(
-            child: Row(
-              children: [
-                for (var column = 0; column < 8; column++)
-                  Expanded(
-                    child: _spokenSquare(
-                      l10n,
-                      Square.fromCoords(
-                        File(white ? column : 7 - column),
-                        Rank(white ? 7 - row : row),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
-
-  Widget _spokenSquare(AppLocalizations l10n, Square square) {
-    final piece = widget.position.board.pieceAt(square);
-    final asked = widget.onMove != null || widget.onSquare != null;
-    return Semantics(
-      container: true,
-      button: asked,
-      selected: _spokenSelection == square,
-      label: piece == null
-          ? l10n.squareEmpty(square.name)
-          : l10n.squarePiece(
-              square.name,
-              l10n.pieceName(piece.color.name, piece.role.name),
-            ),
-      onTap: asked ? () => _onSpokenTap(square) : null,
-      child: !asked || (widget.playFrom == null && widget.onSquare == null)
-          ? const SizedBox.expand()
-          : GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              excludeFromSemantics: true,
-              onTap: () => _onSpokenTap(square),
-              child: ColoredBox(
-                color: _spokenSelection == square
-                    ? AppColors.gold.withValues(alpha: 0.6)
-                    : Colors.transparent,
-                child: const SizedBox.expand(),
-              ),
-            ),
-    );
-  }
 
   static const _colors = ChessboardColorScheme(
     lightSquare: AppColors.lightSquare,

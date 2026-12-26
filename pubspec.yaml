@@ -23,6 +23,9 @@ dependencies:
   path_provider: ^2.1.7
   sqlite3: ^3.9.3
   file_selector: ^1.1.0
+  flutter_scene: ^0.25.1
+  vector_math: ^2.4.4
+  hooks: ^2.2.0
 
 dev_dependencies:
   flutter_test:
@@ -40,3 +43,39 @@ flutter:
     - LICENSE
     - assets/content/
     - assets/images/
+    - flutter_scene_generated/
+    - path: flutter_scene_generated/metal_ios/
+      platforms:
+        - ios
+    - path: flutter_scene_generated/metal_desktop/
+      platforms:
+        - macos
+    - path: flutter_scene_generated/opengl_es_vulkan/
+      platforms:
+        - android
+        - linux
+        - windows
+    - path: flutter_scene_generated/opengl_es/
+      platforms:
+        - web
+
+# The 3D board has one lamp with shadows; leave out all other lighting code.
+hooks:
+  user_defines:
+    flutter_scene:
+      lighting_features:
+        irradiance_field: false
+        rect_area_lights: false
+        environment_blending: false
+        parallax_reflection: false
+        ambient_occlusion: false
+        advanced_ambient_occlusion: false
+        point_shadows: false
+        spot_shadows: false
+        pcss_shadows: false
+        bilinear_shadows: false
+        variance_shadows: false
+        shadow_transmission: false
+      material_features:
+        parallax_occlusion: false
+        canvas: false
