@@ -6,7 +6,9 @@ Everything in the app that is not our own code.
 |---|---|---|---|
 | App icon | Drawn for Blunder Guard: `art/icon.svg` | GPL-3.0 | `android/app/src/main/res`, `store/` |
 | Pictures and badge | Modelled and rendered for Blunder Guard in Blender 5.3: `art/render_art.py` | GPL-3.0 | `assets/images/` |
-| 3D chess pieces | Modelled for Blunder Guard in Blender 5.3: `art/export_board3d.py` | GPL-3.0 | `assets/board3d/pieces.glb` |
+| 3D boards and armies | Modelled for Blunder Guard in Blender 5.3: `art/export_board3d.py`, `places.py`, `armies.py` | GPL-3.0 | `assets/board3d/` |
+| Pictures of the boards and armies | Rendered from those models: `art/render_looks.py` | GPL-3.0 | `assets/images/board3d/` |
+| Sounds, surroundings and music | Calculated for Blunder Guard, without recordings or samples: `art/sounds.py` | GPL-3.0 | `assets/sounds/` |
 | Chess pieces (`cburnett`) | Colin M.L. Burnett, by way of chessground 11.1.2 | GPL-2.0 or later | Package asset |
 | Icons | Material Icons, by way of Flutter | Apache-2.0 | Package asset |
 | Puzzles | [Lichess puzzle database](https://database.lichess.org/#puzzles), selected and checked by `tool/content` | CC0-1.0 | `assets/content/catalogue.db` |
@@ -18,6 +20,8 @@ The other 40 piece sets and the board pictures in chessground are removed when
 the app is built (`android/app/build.gradle.kts`, checked by
 `tool/release/check_apk.dart`), because the app does not use
 them and one of the sets has a licence of its own.
+
+Sound is played by audioplayers (MIT).
 
 The 3D board is drawn by flutter_scene (MIT). Its sample background picture is left
 out in the same way.

@@ -8,6 +8,8 @@ import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../plan/plan_widgets.dart';
+import '../tour/tour_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -16,6 +18,7 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final streak = ref.watch(summaryProvider).value?.dayStreak ?? 0;
+    final hasPlan = ref.watch(planProvider).value != null;
     // The weakest pattern, if there is enough evidence that it needs work.
     final weak =
         (ref.watch(skillsProvider).value ?? const {}).entries
@@ -44,6 +47,9 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
           ],
+          const TourCard(),
+          // A plan leads the day; the offer to make one can wait below.
+          if (hasPlan) ...[const PlanCard(), const SizedBox(height: 16)],
           CoachCard(
             title: l10n.homeTitle,
             children: [
@@ -84,6 +90,7 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
+          if (!hasPlan) ...[const PlanCard(), const SizedBox(height: 16)],
           CoachCard(
             title: l10n.careTitle,
             children: [

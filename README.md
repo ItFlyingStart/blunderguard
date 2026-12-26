@@ -36,6 +36,15 @@ The 3D pieces come from Blender. To make them again:
 blender -b --factory-startup -P art/export_board3d.py -- vikings assets/board3d/army_vikings.glb
 ```
 
+The sounds and the music are calculated, with the numpy that comes with Blender
+and with ffmpeg:
+
+```sh
+blender -b --factory-startup -P art/sounds.py -- effects
+blender -b --factory-startup -P art/sounds.py -- places
+blender -b --factory-startup -P art/sounds.py -- music
+```
+
 After changing a database table or a text in `lib/l10n`, regenerate the code:
 
 ```sh

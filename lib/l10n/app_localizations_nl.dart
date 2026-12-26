@@ -1550,4 +1550,329 @@ class AppLocalizationsNl extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get planTitle => 'Trainingsplan';
+
+  @override
+  String get planOffer =>
+      'Krijg een schema dat past bij je niveau, je doel en je week.';
+
+  @override
+  String get planMake => 'Maak mijn plan';
+
+  @override
+  String get planOpen => 'Bekijk het plan';
+
+  @override
+  String get planNew => 'Maak een nieuw plan';
+
+  @override
+  String get planIntro =>
+      'Beantwoord een paar vragen. Je ziet je eerste week voordat je beslist.';
+
+  @override
+  String get planLevelQuestion => 'Hoe goed schaak je?';
+
+  @override
+  String get planLevelKnown => 'Je niveau';
+
+  @override
+  String planLevelFrom(int count, int rating) {
+    return 'Na $count oefeningen is je puzzelrating $rating. Het plan begint daar en oefent je zwakste patronen het meest.';
+  }
+
+  @override
+  String planLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'beginner': 'Ik leer de regels',
+      'casual': 'Ik speel af en toe',
+      'club': 'Ik speel vaak',
+      'other': 'Ik speel bij een club of toernooien',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planGoalQuestion => 'Wat wil je verbeteren?';
+
+  @override
+  String planGoal(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'allRound': 'Van alles wat',
+      'blunders': 'Minder blunders',
+      'tactics': 'Scherpere tactiek',
+      'calculation': 'Vooruitdenken',
+      'other': 'Betere eindspelen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planDaysQuestion => 'Op welke dagen?';
+
+  @override
+  String get planTimeQuestion => 'Hoeveel tijd per dag?';
+
+  @override
+  String planMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuten',
+      one: '$count minuut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planFirstWeek => 'Je eerste week';
+
+  @override
+  String get planNoDays => 'Kies minstens één dag.';
+
+  @override
+  String get planAdapts =>
+      'Het plan duurt vier weken. Elke training wordt op de dag zelf gekozen, uit wat je op dat moment moeilijk vindt.';
+
+  @override
+  String get planStart => 'Start dit plan';
+
+  @override
+  String get planKeep => 'Houd mijn huidige plan';
+
+  @override
+  String get planChange => 'Wijzig het plan';
+
+  @override
+  String get planStop => 'Stop het plan';
+
+  @override
+  String get planStopConfirm =>
+      'Dit plan stoppen? Je resultaten blijven bewaard.';
+
+  @override
+  String planWeek(int week, int total) {
+    return 'Trainingsplan: week $week van $total';
+  }
+
+  @override
+  String planToday(int done, int total) {
+    return 'Vandaag: $done van $total klaar';
+  }
+
+  @override
+  String get planDoneToday => 'Goed gedaan! De training van vandaag is klaar.';
+
+  @override
+  String get planRest => 'Vandaag is een rustdag.';
+
+  @override
+  String planNext(String day) {
+    return 'Volgende training: $day';
+  }
+
+  @override
+  String get planAnyway => 'Toch vandaag trainen';
+
+  @override
+  String get planOver => 'Je vier weken zijn voorbij';
+
+  @override
+  String planResult(int done, int planned, int before, int after) {
+    return 'Je hebt $done van de $planned trainingen afgemaakt. Je puzzelrating ging van $before naar $after.';
+  }
+
+  @override
+  String get planThisWeek => 'Deze week';
+
+  @override
+  String planDay(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'done': 'klaar',
+      'missed': 'gemist',
+      'today': 'vandaag',
+      'coming': 'gepland',
+      'other': 'rust',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planMissed =>
+      'Een dag gemist? Er gaat niets verloren: je gaat gewoon verder waar je was.';
+
+  @override
+  String planSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trainingen afgemaakt',
+      one: '1 training afgemaakt',
+      zero: 'Nog geen training afgemaakt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planRating(int before, int now) {
+    return 'Puzzelrating: $before aan het begin, $now nu';
+  }
+
+  @override
+  String get planStepDone => 'Klaar';
+
+  @override
+  String planStep(String activity, String topic, int number) {
+    String _temp0 = intl.Intl.selectLogic(activity, {
+      'daily': 'Dagelijkse oefening',
+      'notation': 'Zetten lezen en schrijven',
+      'lesson': 'Volgende les',
+      'topic': 'Puzzels: $topic',
+      'calculate': 'Denk $number zetten vooruit',
+      'woodpecker': 'Spechttraining',
+      'champions': 'Sleutelmomenten uit titelpartijen',
+      'play': 'Partij tegen niveau $number',
+      'other': 'Bekijk een van je partijen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String planWhy(String activity) {
+    String _temp0 = intl.Intl.selectLogic(activity, {
+      'daily': 'Oude oefeningen komen terug vlak voor je ze vergeet.',
+      'notation': 'Zodat je boeken en partijen kunt volgen.',
+      'lesson': 'Eén idee om te onthouden.',
+      'topic': 'Een patroon dat je in je eigen partijen tegenkomt.',
+      'calculate': 'Zie de stelling zonder de stukken te verzetten.',
+      'woodpecker': 'Los dezelfde puzzels opnieuw op, steeds sneller.',
+      'champions': 'Vind de zet die een titel besliste.',
+      'play': 'Gebruik wat je hebt geleerd.',
+      'other': 'Van je eigen fouten leer je het meest.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tourTitle => 'Rondleiding';
+
+  @override
+  String get tourOfferTitle => 'Nieuw hier?';
+
+  @override
+  String get tourOffer =>
+      'Zie in twee minuten wat Blunder Guard voor je kan doen.';
+
+  @override
+  String get tourStart => 'Start de rondleiding';
+
+  @override
+  String get tourNoThanks => 'Nee, bedankt';
+
+  @override
+  String tourPage(int page, int total) {
+    return '$page van $total';
+  }
+
+  @override
+  String tourLook(String name) {
+    return 'Neem een kijkje: $name';
+  }
+
+  @override
+  String get tourWelcome =>
+      'Welkom! Blunder Guard leert je gevaar en kansen te zien voordat je zet.';
+
+  @override
+  String get tourOffline =>
+      'Alles werkt zonder internet, en niets verlaat je telefoon.';
+
+  @override
+  String get tourMemory =>
+      'Oefeningen komen terug na 1, 3, 7, 14 en 30 dagen, zodat je ze onthoudt.';
+
+  @override
+  String get tourTryTitle => 'Probeer het: mat in één';
+
+  @override
+  String get tourTry =>
+      'Tik op de witte toren en dan op het veld waar hij schaakmat geeft. Slepen kan ook.';
+
+  @override
+  String get tourTryWrong =>
+      'Dat is geen schaakmat. Kijk naar de laatste rij, achter de eigen pionnen van zwart.';
+
+  @override
+  String get tourTrySolved =>
+      'Schaakmat! De koning zit opgesloten achter zijn eigen pionnen. Alle oefeningen werken zo.';
+
+  @override
+  String get tourTrain =>
+      'Bij Trainen kies je hoe je oefent. Met Start training op het beginscherm kiest de app voor je.';
+
+  @override
+  String get tourNotation => 'Notatie: lees en schrijf zetten zoals Pf3.';
+
+  @override
+  String get tourLessons =>
+      'Lessen: één idee per keer, met een regel om te onthouden.';
+
+  @override
+  String get tourTopics => 'Puzzels per thema: vorken, penningen, mat en meer.';
+
+  @override
+  String get tourWoodpecker =>
+      'Specht: herhaal een set tot je de antwoorden meteen ziet.';
+
+  @override
+  String get tourAhead =>
+      'Vooruitdenken: los op in je hoofd, zonder stukken te verzetten.';
+
+  @override
+  String get tourChampions =>
+      'Titelpartijen: vind de zetten die kampioenen maakten.';
+
+  @override
+  String get tourPlay =>
+      'Speel tegen de computer op acht niveaus, en neem zetten terug zo vaak je wilt.';
+
+  @override
+  String get tour3d =>
+      '3D-bord: zet het aan tijdens een partij of bij Instellingen, en kies uit veel werelden en legers.';
+
+  @override
+  String get tour3dHow => 'Sleep over het 3D-bord om rond te kijken.';
+
+  @override
+  String get tourReview =>
+      'Na een partij laat de engine zien waar de kansen keerden en waarom.';
+
+  @override
+  String get tourImport =>
+      'Importeren: haal je partijen uit andere schaakapps binnen.';
+
+  @override
+  String get tourMistakes =>
+      'Je fouten: van elke fout wordt een oefening gemaakt.';
+
+  @override
+  String get tourProgress =>
+      'Voortgang toont je sterke en zwakke patronen, je reeks en je medailles.';
+
+  @override
+  String get tourSound =>
+      'Geluid: muziek en natuurgeluiden staan uit tot je ze kiest.';
+
+  @override
+  String get tourBackup =>
+      'Reservekopie: bewaar je voortgang in een bestand bij Instellingen.';
+
+  @override
+  String get tourPlan =>
+      'Weet je niet waar je moet beginnen? Beantwoord vier vragen en krijg een weekplan op jouw niveau.';
+
+  @override
+  String get tourAgain =>
+      'Je vindt deze rondleiding terug in het menu rechtsboven.';
 }

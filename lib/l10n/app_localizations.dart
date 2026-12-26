@@ -1936,6 +1936,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{choice, select, everything{Every track, one after another.} quiet{Calm piano to think by.} zen{Plucked strings and a flute.} nordic{Slow strings and deep drums.} olympus{Proud, with brass and strings.} desert{Mysterious strings and hand drums.} jungle{Marimba on a journey.} future{Soft synthesizers with a pulse.} animals{Cheerful wind instruments.} other{}}'**
   String musicMood(String choice);
+
+  /// No description provided for @planTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training plan'**
+  String get planTitle;
+
+  /// No description provided for @planOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a schedule that fits your level, your goal and your week.'**
+  String get planOffer;
+
+  /// No description provided for @planMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make my plan'**
+  String get planMake;
+
+  /// No description provided for @planOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the plan'**
+  String get planOpen;
+
+  /// No description provided for @planNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new plan'**
+  String get planNew;
+
+  /// No description provided for @planIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a few questions. You see your first week before you decide.'**
+  String get planIntro;
+
+  /// No description provided for @planLevelQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How well do you play?'**
+  String get planLevelQuestion;
+
+  /// No description provided for @planLevelKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your level'**
+  String get planLevelKnown;
+
+  /// No description provided for @planLevelFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'After {count} exercises, your puzzle rating is {rating}. The plan starts from there and practises your weakest patterns most.'**
+  String planLevelFrom(int count, int rating);
+
+  /// No description provided for @planLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, beginner{I am learning the rules} casual{I play now and then} club{I play often} other{I play in a club or tournaments}}'**
+  String planLevel(String level);
+
+  /// No description provided for @planGoalQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to improve?'**
+  String get planGoalQuestion;
+
+  /// No description provided for @planGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal, select, allRound{A bit of everything} blunders{Fewer blunders} tactics{Sharper tactics} calculation{Thinking ahead} other{Better endgames}}'**
+  String planGoal(String goal);
+
+  /// No description provided for @planDaysQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'On which days?'**
+  String get planDaysQuestion;
+
+  /// No description provided for @planTimeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How much time each day?'**
+  String get planTimeQuestion;
+
+  /// No description provided for @planMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} minutes}}'**
+  String planMinutes(int count);
+
+  /// No description provided for @planFirstWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first week'**
+  String get planFirstWeek;
+
+  /// No description provided for @planNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get planNoDays;
+
+  /// No description provided for @planAdapts.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan takes four weeks. Every session is chosen on the day itself, from what you find hard at that moment.'**
+  String get planAdapts;
+
+  /// No description provided for @planStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start this plan'**
+  String get planStart;
+
+  /// No description provided for @planKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my current plan'**
+  String get planKeep;
+
+  /// No description provided for @planChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the plan'**
+  String get planChange;
+
+  /// No description provided for @planStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the plan'**
+  String get planStop;
+
+  /// No description provided for @planStopConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this plan? Your results are kept.'**
+  String get planStopConfirm;
+
+  /// No description provided for @planWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Training plan: week {week} of {total}'**
+  String planWeek(int week, int total);
+
+  /// No description provided for @planToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {done} of {total} done'**
+  String planToday(int done, int total);
+
+  /// No description provided for @planDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! Today\'s training is finished.'**
+  String get planDoneToday;
+
+  /// No description provided for @planRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is a rest day.'**
+  String get planRest;
+
+  /// No description provided for @planNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next training: {day}'**
+  String planNext(String day);
+
+  /// No description provided for @planAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Train today anyway'**
+  String get planAnyway;
+
+  /// No description provided for @planOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your four weeks are over'**
+  String get planOver;
+
+  /// No description provided for @planResult.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished {done} of {planned} sessions. Your puzzle rating went from {before} to {after}.'**
+  String planResult(int done, int planned, int before, int after);
+
+  /// No description provided for @planThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get planThisWeek;
+
+  /// No description provided for @planDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, done{finished} missed{missed} today{today} coming{planned} other{rest}}'**
+  String planDay(String status);
+
+  /// No description provided for @planMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed a day? Nothing is lost: you simply continue where you were.'**
+  String get planMissed;
+
+  /// No description provided for @planSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No sessions finished yet} =1{1 session finished} other{{count} sessions finished}}'**
+  String planSessions(int count);
+
+  /// No description provided for @planRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle rating: {before} at the start, {now} now'**
+  String planRating(int before, int now);
+
+  /// No description provided for @planStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get planStepDone;
+
+  /// No description provided for @planStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{activity, select, daily{Daily practice} notation{Read and write moves} lesson{Next lesson} topic{Puzzles: {topic}} calculate{Think {number} moves ahead} woodpecker{Woodpecker training} champions{Key moments from title games} play{Game against level {number}} other{Review one of your games}}'**
+  String planStep(String activity, String topic, int number);
+
+  /// No description provided for @planWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{activity, select, daily{Old exercises return just before you forget them.} notation{So that you can follow books and games.} lesson{One idea to remember.} topic{A pattern you will meet in your own games.} calculate{See the position without moving the pieces.} woodpecker{Solve the same puzzles again, faster each time.} champions{Find the move that decided a title.} play{Use what you learned.} other{Learn most from your own mistakes.}}'**
+  String planWhy(String activity);
+
+  /// No description provided for @tourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tour of the app'**
+  String get tourTitle;
+
+  /// No description provided for @tourOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New here?'**
+  String get tourOfferTitle;
+
+  /// No description provided for @tourOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'See in two minutes what Blunder Guard can do for you.'**
+  String get tourOffer;
+
+  /// No description provided for @tourStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tour'**
+  String get tourStart;
+
+  /// No description provided for @tourNoThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'No, thanks'**
+  String get tourNoThanks;
+
+  /// No description provided for @tourPage.
+  ///
+  /// In en, this message translates to:
+  /// **'{page} of {total}'**
+  String tourPage(int page, int total);
+
+  /// No description provided for @tourLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a look: {name}'**
+  String tourLook(String name);
+
+  /// No description provided for @tourWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome! Blunder Guard teaches you to see danger and chances before you move.'**
+  String get tourWelcome;
+
+  /// No description provided for @tourOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything works without internet, and nothing leaves your phone.'**
+  String get tourOffline;
+
+  /// No description provided for @tourMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises come back after 1, 3, 7, 14 and 30 days, so that you remember them.'**
+  String get tourMemory;
+
+  /// No description provided for @tourTryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it: mate in one'**
+  String get tourTryTitle;
+
+  /// No description provided for @tourTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the white rook, then the square where it gives checkmate. You can also drag it.'**
+  String get tourTry;
+
+  /// No description provided for @tourTryWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not checkmate. Look at the last row, behind Black\'s own pawns.'**
+  String get tourTryWrong;
+
+  /// No description provided for @tourTrySolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate! The king is locked in by its own pawns. All exercises work this way.'**
+  String get tourTrySolved;
+
+  /// No description provided for @tourTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'On Train you choose how to practise. Start training on the home screen picks for you.'**
+  String get tourTrain;
+
+  /// No description provided for @tourNotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Notation: read and write moves such as Nf3.'**
+  String get tourNotation;
+
+  /// No description provided for @tourLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons: one idea at a time, with a rule to remember.'**
+  String get tourLessons;
+
+  /// No description provided for @tourTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles by theme: forks, pins, mates and more.'**
+  String get tourTopics;
+
+  /// No description provided for @tourWoodpecker.
+  ///
+  /// In en, this message translates to:
+  /// **'Woodpecker: repeat a set until you see the answers at once.'**
+  String get tourWoodpecker;
+
+  /// No description provided for @tourAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Think ahead: solve in your head, without moving pieces.'**
+  String get tourAhead;
+
+  /// No description provided for @tourChampions.
+  ///
+  /// In en, this message translates to:
+  /// **'Title games: find the moves that made champions.'**
+  String get tourChampions;
+
+  /// No description provided for @tourPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play against the computer at eight levels, and take moves back as often as you like.'**
+  String get tourPlay;
+
+  /// No description provided for @tour3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D board: switch it on during a game or in Settings, and choose from many worlds and armies.'**
+  String get tour3d;
+
+  /// No description provided for @tour3dHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag over the 3D board to look around it.'**
+  String get tour3dHow;
+
+  /// No description provided for @tourReview.
+  ///
+  /// In en, this message translates to:
+  /// **'After a game, the engine shows where the chances changed and why.'**
+  String get tourReview;
+
+  /// No description provided for @tourImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import: bring in your games from other chess apps.'**
+  String get tourImport;
+
+  /// No description provided for @tourMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mistakes: each one becomes an exercise.'**
+  String get tourMistakes;
+
+  /// No description provided for @tourProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress shows your strong and weak patterns, your streak and your medals.'**
+  String get tourProgress;
+
+  /// No description provided for @tourSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound: music and the sounds of nature are off until you choose them.'**
+  String get tourSound;
+
+  /// No description provided for @tourBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup: save your progress to a file in Settings.'**
+  String get tourBackup;
+
+  /// No description provided for @tourPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure where to begin? Answer four questions and get a weekly plan for your level.'**
+  String get tourPlan;
+
+  /// No description provided for @tourAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'You find this tour again in the menu at the top right.'**
+  String get tourAgain;
 }
 
 class _AppLocalizationsDelegate

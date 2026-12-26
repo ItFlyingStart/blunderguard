@@ -10,6 +10,7 @@ import '../data/catalogue_loader.dart';
 import '../data/database.dart';
 import '../data/game_repository.dart';
 import '../data/open_database.dart';
+import '../data/plan_repository.dart';
 import '../data/progress_repository.dart';
 import '../domain/achievement.dart';
 import '../domain/champions.dart';
@@ -18,6 +19,7 @@ import '../domain/notation.dart';
 import '../domain/pattern_quiz.dart';
 import '../domain/puzzle.dart';
 import '../domain/skill.dart';
+import '../domain/training_plan.dart';
 import '../domain/woodpecker.dart';
 import '../engine/engine_service.dart';
 import '../engine/stockfish_transport.dart';
@@ -144,6 +146,38 @@ final dailyPlanProvider = FutureProvider<DailyPlan>((ref) async {
     puzzles: puzzles,
     reviews: puzzles.where((p) => seen.contains(p.cardId)).length,
   );
+});
+
+final plansProvider = Provider<PlanRepository>(
+  (ref) => PlanRepository(
+    ref.watch(databaseProvider),
+    ref.watch(progressProvider),
+    ref.watch(clockProvider),
+  ),
+);
+
+final _planTextProvider = StreamProvider<String?>(
+  (ref) => ref.watch(databaseProvider).watchSetting(SettingKey.plan),
+);
+
+/// The training plan and today's part of it. Null when there is none.
+final planProvider = FutureProvider<PlanProgress?>((ref) async {
+  ref.watch(_progressChangesProvider);
+  if (await ref.watch(_planTextProvider.future) == null) return null;
+  final lessons = await ref.watch(lessonsProvider.future);
+  return ref
+      .watch(plansProvider)
+      .today(await ref.watch(catalogueProvider.future), lessons.length);
+});
+
+/// What a new plan would be based on.
+final playerStateProvider = FutureProvider.autoDispose<PlayerState>((
+  ref,
+) async {
+  final lessons = await ref.watch(lessonsProvider.future);
+  return ref
+      .watch(plansProvider)
+      .player(await ref.watch(catalogueProvider.future), lessons.length);
 });
 
 final completedLessonsProvider = StreamProvider<Set<String>>(

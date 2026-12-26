@@ -64,7 +64,13 @@ Future<Catalogue> memoryCatalogue(List<Puzzle> puzzles) async {
 
 /// The whole app with in-memory data and a clock the test controls.
 class TestApp {
-  TestApp({this.puzzles = const [forkPuzzle, blackMatePuzzle]});
+  TestApp({
+    this.puzzles = const [forkPuzzle, blackMatePuzzle],
+    this.newcomer = false,
+  });
+
+  /// Whether the tour of the app was not seen yet.
+  final bool newcomer;
 
   final List<Puzzle> puzzles;
   final db = AppDatabase(memoryDatabase());
@@ -79,6 +85,7 @@ class TestApp {
     WidgetTester tester, {
     List<Override> overrides = const [],
   }) async {
+    if (!newcomer) await db.setSetting(SettingKey.tour, 'seen');
     // A load cached by an earlier test would never finish in this one.
     rootBundle.clear();
     final catalogue = await memoryCatalogue(puzzles);

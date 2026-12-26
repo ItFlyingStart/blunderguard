@@ -111,6 +111,21 @@ Future<void> _visitAll(
   await check('settings');
   await back();
   await open(find.byType(PopupMenuButton<void>));
+  await open(find.byIcon(Icons.explore_outlined).last);
+  for (var page = 1; page <= 7; page++) {
+    // The second page has a board on it.
+    await check(page == 2 ? 'puzzle' : 'tour $page');
+    await open(find.byType(FilledButton));
+  }
+  await open(find.byType(PopupMenuButton<void>));
+  await open(find.byIcon(Icons.event_available_outlined));
+  await check('plan proposal');
+  await open(find.byType(FilledButton));
+  await check('plan');
+  await back();
+  await open(navigation(0));
+  await check('home with a plan');
+  await open(find.byType(PopupMenuButton<void>));
   await open(find.byIcon(Icons.music_note_outlined));
   await check('sound');
   await open(

@@ -50,7 +50,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Instellingen'), findsOneWidget);
     // A plain query: awaiting a stream never completes on the fake clock.
-    expect((await db().select(db().settings).get()).single.value, 'nl');
+    final saved = await db().select(db().settings).get();
+    expect(saved.firstWhere((s) => s.key == 'language').value, 'nl');
   });
 
   testWidgets('fits a small screen with double-size text in both languages', (

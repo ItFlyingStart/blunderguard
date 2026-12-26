@@ -140,6 +140,16 @@ class ProgressRepository {
       int.tryParse(await _db.readSetting(SettingKey.trainingRating) ?? '') ??
       initialTrainingRating;
 
+  /// Uses the player's own idea of their level, until there are results.
+  Future<void> startAt(int rating) async {
+    final tried =
+        await (_db.select(_db.attempts)
+              ..where((a) => a.cardId.like('$_puzzlePrefix%'))
+              ..limit(1))
+            .get();
+    if (tried.isEmpty) await _setTrainingRating(rating);
+  }
+
   Future<void> _setTrainingRating(int value) =>
       _db.setSetting(SettingKey.trainingRating, '$value');
 

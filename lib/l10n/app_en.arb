@@ -1201,5 +1201,211 @@
         "type": "String"
       }
     }
-  }
+  },
+  "planTitle": "Training plan",
+  "planOffer": "Get a schedule that fits your level, your goal and your week.",
+  "planMake": "Make my plan",
+  "planOpen": "Show the plan",
+  "planNew": "Make a new plan",
+  "planIntro": "Answer a few questions. You see your first week before you decide.",
+  "planLevelQuestion": "How well do you play?",
+  "planLevelKnown": "Your level",
+  "planLevelFrom": "After {count} exercises, your puzzle rating is {rating}. The plan starts from there and practises your weakest patterns most.",
+  "@planLevelFrom": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "planLevel": "{level, select, beginner{I am learning the rules} casual{I play now and then} club{I play often} other{I play in a club or tournaments}}",
+  "@planLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "planGoalQuestion": "What do you want to improve?",
+  "planGoal": "{goal, select, allRound{A bit of everything} blunders{Fewer blunders} tactics{Sharper tactics} calculation{Thinking ahead} other{Better endgames}}",
+  "@planGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "planDaysQuestion": "On which days?",
+  "planTimeQuestion": "How much time each day?",
+  "planMinutes": "{count, plural, other{{count} minutes}}",
+  "@planMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planFirstWeek": "Your first week",
+  "planNoDays": "Choose at least one day.",
+  "planAdapts": "The plan takes four weeks. Every session is chosen on the day itself, from what you find hard at that moment.",
+  "planStart": "Start this plan",
+  "planKeep": "Keep my current plan",
+  "planChange": "Change the plan",
+  "planStop": "Stop the plan",
+  "planStopConfirm": "Stop this plan? Your results are kept.",
+  "planWeek": "Training plan: week {week} of {total}",
+  "@planWeek": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planToday": "Today: {done} of {total} done",
+  "@planToday": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planDoneToday": "Well done! Today's training is finished.",
+  "planRest": "Today is a rest day.",
+  "planNext": "Next training: {day}",
+  "@planNext": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planAnyway": "Train today anyway",
+  "planOver": "Your four weeks are over",
+  "planResult": "You finished {done} of {planned} sessions. Your puzzle rating went from {before} to {after}.",
+  "@planResult": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      },
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "planThisWeek": "This week",
+  "planDay": "{status, select, done{finished} missed{missed} today{today} coming{planned} other{rest}}",
+  "@planDay": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "planMissed": "Missed a day? Nothing is lost: you simply continue where you were.",
+  "planSessions": "{count, plural, =0{No sessions finished yet} =1{1 session finished} other{{count} sessions finished}}",
+  "@planSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planRating": "Puzzle rating: {before} at the start, {now} now",
+  "@planRating": {
+    "placeholders": {
+      "before": {
+        "type": "int"
+      },
+      "now": {
+        "type": "int"
+      }
+    }
+  },
+  "planStepDone": "Finished",
+  "planStep": "{activity, select, daily{Daily practice} notation{Read and write moves} lesson{Next lesson} topic{Puzzles: {topic}} calculate{Think {number} moves ahead} woodpecker{Woodpecker training} champions{Key moments from title games} play{Game against level {number}} other{Review one of your games}}",
+  "@planStep": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "topic": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "planWhy": "{activity, select, daily{Old exercises return just before you forget them.} notation{So that you can follow books and games.} lesson{One idea to remember.} topic{A pattern you will meet in your own games.} calculate{See the position without moving the pieces.} woodpecker{Solve the same puzzles again, faster each time.} champions{Find the move that decided a title.} play{Use what you learned.} other{Learn most from your own mistakes.}}",
+  "@planWhy": {
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "tourTitle": "Tour of the app",
+  "tourOfferTitle": "New here?",
+  "tourOffer": "See in two minutes what Blunder Guard can do for you.",
+  "tourStart": "Take the tour",
+  "tourNoThanks": "No, thanks",
+  "tourPage": "{page} of {total}",
+  "@tourPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tourLook": "Take a look: {name}",
+  "@tourLook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tourWelcome": "Welcome! Blunder Guard teaches you to see danger and chances before you move.",
+  "tourOffline": "Everything works without internet, and nothing leaves your phone.",
+  "tourMemory": "Exercises come back after 1, 3, 7, 14 and 30 days, so that you remember them.",
+  "tourTryTitle": "Try it: mate in one",
+  "tourTry": "Tap the white rook, then the square where it gives checkmate. You can also drag it.",
+  "tourTryWrong": "That is not checkmate. Look at the last row, behind Black's own pawns.",
+  "tourTrySolved": "Checkmate! The king is locked in by its own pawns. All exercises work this way.",
+  "tourTrain": "On Train you choose how to practise. Start training on the home screen picks for you.",
+  "tourNotation": "Notation: read and write moves such as Nf3.",
+  "tourLessons": "Lessons: one idea at a time, with a rule to remember.",
+  "tourTopics": "Puzzles by theme: forks, pins, mates and more.",
+  "tourWoodpecker": "Woodpecker: repeat a set until you see the answers at once.",
+  "tourAhead": "Think ahead: solve in your head, without moving pieces.",
+  "tourChampions": "Title games: find the moves that made champions.",
+  "tourPlay": "Play against the computer at eight levels, and take moves back as often as you like.",
+  "tour3d": "3D board: switch it on during a game or in Settings, and choose from many worlds and armies.",
+  "tour3dHow": "Drag over the 3D board to look around it.",
+  "tourReview": "After a game, the engine shows where the chances changed and why.",
+  "tourImport": "Import: bring in your games from other chess apps.",
+  "tourMistakes": "Your mistakes: each one becomes an exercise.",
+  "tourProgress": "Progress shows your strong and weak patterns, your streak and your medals.",
+  "tourSound": "Sound: music and the sounds of nature are off until you choose them.",
+  "tourBackup": "Backup: save your progress to a file in Settings.",
+  "tourPlan": "Not sure where to begin? Answer four questions and get a weekly plan for your level.",
+  "tourAgain": "You find this tour again in the menu at the top right."
 }

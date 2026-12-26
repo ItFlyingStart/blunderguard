@@ -157,6 +157,8 @@ Each milestone is a branch and pull request, and is finished only when its check
 - **Woodpecker training:** a fixed set of 50, 100 or 200 mixed puzzles, solved in 5 to 7 rounds that each take about half the days of the one before. The first wrong move counts as missed. Every round shows the score and the seconds per puzzle. Results are saved as attempts, but do not count for the daily goal, the reviews or the training rating.
 - **Harder puzzles:** 2,480 puzzles rated 1800 to 2400, 62 for each topic and band, checked with more engine time. The first 4,958 puzzles did not change, so saved progress stays valid. Woodpecker training has two more difficulties, and the training rating can rise to 2600.
 - **Train section:** six picture tiles instead of one long list. Lessons, puzzle topics and calculation each have their own page.
+- **Tour:** seven pages that show what the app can do, with a first mate in one to try. It is offered once on the home screen and stays in the menu.
+- **Training plan:** four weeks, for the goal, days and minutes that the player chooses. The player sees the first week before deciding. After ten exercises the real results count instead of the player's own guess of their level. Each session is chosen on its own day, with the weakest patterns most often, and steps are ticked off from saved results. A missed day skips nothing. There are no reminders outside the app: those would need a permission to send notifications.
 
 ### 3D expansion
 
@@ -165,18 +167,22 @@ The [expansion package](NewFeatures/Chess3D_Expansion_Package) describes the who
 | Part | Status |
 |---|---|
 | 1. Choose a renderer | Done: `flutter_scene`, because it draws inside Flutter and needs no other engine |
-| 2. Basic 3D board | Done for games against the computer. The normal board stays the default |
-| 3. Movement and captures | Off, fast and normal, for every kind of move. The cinematic mode is open |
-| 4. Sound and music | Open |
-| 5. Winter board, Viking and robot armies | Open |
-| 6. Theme browser | Open |
-| 7. More environments and armies | Open |
-| 8. 3D in training and replays | Open |
+| 2. Basic 3D board | Done. The normal board stays the default |
+| 3. Movement and captures | Done: off, fast, normal, and a film mode in which the camera comes closer to a capture. A tap skips the movement |
+| 4. Sound and music | Done: ten effects, the sound of ten places, and sixteen pieces of music in eight moods |
+| 5. Winter board, Viking and robot armies | Done |
+| 6. Theme browser | Done: a picture of every board and army, and a different army for each side |
+| 7. More environments and armies | Done: ten places besides the classic board, and thirteen armies besides the classic pieces |
+| 8. 3D in training and replays | Done, with a switch of its own. Solving without seeing the pieces move and the notation course keep the flat board |
 | 9. Speed and battery on real phones | Open: only an emulator was used so far |
 
 - The 3D board receives positions and returns the move the player taps. Rules, saving and undo stay in the code that the normal board uses.
 - When a phone cannot draw in 3D, the normal board returns. If the app stops while the 3D board starts, the next start uses the normal board.
 - TalkBack reads the same squares on both boards. When the phone removes animations, pieces move at once.
+- The board is only drawn again when something changes. That is why there is no falling snow and why figures do not breathe while they wait: both would draw all the time and empty the battery.
+- The package asks for an African court. That became a court of the stars that belongs to no real people, because one army cannot stand for a continent. The armies of the two world wars carry no emblems, and nobody bleeds.
+- Moves can be heard from the start. Music and surroundings wait until the player chooses them. Music does not start by itself while another app is playing, pauses for calls, and everything stops when the app is out of sight.
+- The music was checked by its loudness, its spectrum and the seams of its loops. Nobody has judged it by ear yet.
 
 ### Order
 

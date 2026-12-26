@@ -11,6 +11,7 @@ import '../features/home/home_screen.dart';
 import '../features/lesson/lesson_screen.dart';
 import '../features/notation/notation_level_screen.dart';
 import '../features/notation/notation_screen.dart';
+import '../features/plan/plan_screen.dart';
 import '../features/play/play_screen.dart';
 import '../features/progress/progress_screen.dart';
 import '../features/review/game_screen.dart';
@@ -18,6 +19,7 @@ import '../features/review/import_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/sound/sound_screen.dart';
+import '../features/tour/tour_screen.dart';
 import '../features/train/category_screens.dart';
 import '../features/train/pattern_quiz_screen.dart';
 import '../features/train/puzzle_screen.dart';
@@ -41,6 +43,8 @@ abstract final class Routes {
   static String calculate(int moves) => '/calculate/$moves';
   static const look = '/look';
   static const sound = '/sound';
+  static const plan = '/plan';
+  static const tour = '/tour';
   static const lessons = '/lessons';
   static const topics = '/topics';
   static const ahead = '/ahead';
@@ -91,6 +95,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: Routes.look, builder: (_, _) => const LookScreen()),
+      GoRoute(path: Routes.plan, builder: (_, _) => const PlanScreen()),
+      GoRoute(path: Routes.tour, builder: (_, _) => const TourScreen()),
       GoRoute(path: Routes.sound, builder: (_, _) => const SoundScreen()),
       GoRoute(path: Routes.lessons, builder: (_, _) => const LessonsScreen()),
       GoRoute(path: Routes.topics, builder: (_, _) => const TopicsScreen()),

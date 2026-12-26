@@ -1545,4 +1545,324 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get planTitle => 'Training plan';
+
+  @override
+  String get planOffer =>
+      'Get a schedule that fits your level, your goal and your week.';
+
+  @override
+  String get planMake => 'Make my plan';
+
+  @override
+  String get planOpen => 'Show the plan';
+
+  @override
+  String get planNew => 'Make a new plan';
+
+  @override
+  String get planIntro =>
+      'Answer a few questions. You see your first week before you decide.';
+
+  @override
+  String get planLevelQuestion => 'How well do you play?';
+
+  @override
+  String get planLevelKnown => 'Your level';
+
+  @override
+  String planLevelFrom(int count, int rating) {
+    return 'After $count exercises, your puzzle rating is $rating. The plan starts from there and practises your weakest patterns most.';
+  }
+
+  @override
+  String planLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'beginner': 'I am learning the rules',
+      'casual': 'I play now and then',
+      'club': 'I play often',
+      'other': 'I play in a club or tournaments',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planGoalQuestion => 'What do you want to improve?';
+
+  @override
+  String planGoal(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'allRound': 'A bit of everything',
+      'blunders': 'Fewer blunders',
+      'tactics': 'Sharper tactics',
+      'calculation': 'Thinking ahead',
+      'other': 'Better endgames',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planDaysQuestion => 'On which days?';
+
+  @override
+  String get planTimeQuestion => 'How much time each day?';
+
+  @override
+  String planMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planFirstWeek => 'Your first week';
+
+  @override
+  String get planNoDays => 'Choose at least one day.';
+
+  @override
+  String get planAdapts =>
+      'The plan takes four weeks. Every session is chosen on the day itself, from what you find hard at that moment.';
+
+  @override
+  String get planStart => 'Start this plan';
+
+  @override
+  String get planKeep => 'Keep my current plan';
+
+  @override
+  String get planChange => 'Change the plan';
+
+  @override
+  String get planStop => 'Stop the plan';
+
+  @override
+  String get planStopConfirm => 'Stop this plan? Your results are kept.';
+
+  @override
+  String planWeek(int week, int total) {
+    return 'Training plan: week $week of $total';
+  }
+
+  @override
+  String planToday(int done, int total) {
+    return 'Today: $done of $total done';
+  }
+
+  @override
+  String get planDoneToday => 'Well done! Today\'s training is finished.';
+
+  @override
+  String get planRest => 'Today is a rest day.';
+
+  @override
+  String planNext(String day) {
+    return 'Next training: $day';
+  }
+
+  @override
+  String get planAnyway => 'Train today anyway';
+
+  @override
+  String get planOver => 'Your four weeks are over';
+
+  @override
+  String planResult(int done, int planned, int before, int after) {
+    return 'You finished $done of $planned sessions. Your puzzle rating went from $before to $after.';
+  }
+
+  @override
+  String get planThisWeek => 'This week';
+
+  @override
+  String planDay(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'done': 'finished',
+      'missed': 'missed',
+      'today': 'today',
+      'coming': 'planned',
+      'other': 'rest',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get planMissed =>
+      'Missed a day? Nothing is lost: you simply continue where you were.';
+
+  @override
+  String planSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions finished',
+      one: '1 session finished',
+      zero: 'No sessions finished yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planRating(int before, int now) {
+    return 'Puzzle rating: $before at the start, $now now';
+  }
+
+  @override
+  String get planStepDone => 'Finished';
+
+  @override
+  String planStep(String activity, String topic, int number) {
+    String _temp0 = intl.Intl.selectLogic(activity, {
+      'daily': 'Daily practice',
+      'notation': 'Read and write moves',
+      'lesson': 'Next lesson',
+      'topic': 'Puzzles: $topic',
+      'calculate': 'Think $number moves ahead',
+      'woodpecker': 'Woodpecker training',
+      'champions': 'Key moments from title games',
+      'play': 'Game against level $number',
+      'other': 'Review one of your games',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String planWhy(String activity) {
+    String _temp0 = intl.Intl.selectLogic(activity, {
+      'daily': 'Old exercises return just before you forget them.',
+      'notation': 'So that you can follow books and games.',
+      'lesson': 'One idea to remember.',
+      'topic': 'A pattern you will meet in your own games.',
+      'calculate': 'See the position without moving the pieces.',
+      'woodpecker': 'Solve the same puzzles again, faster each time.',
+      'champions': 'Find the move that decided a title.',
+      'play': 'Use what you learned.',
+      'other': 'Learn most from your own mistakes.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tourTitle => 'Tour of the app';
+
+  @override
+  String get tourOfferTitle => 'New here?';
+
+  @override
+  String get tourOffer =>
+      'See in two minutes what Blunder Guard can do for you.';
+
+  @override
+  String get tourStart => 'Take the tour';
+
+  @override
+  String get tourNoThanks => 'No, thanks';
+
+  @override
+  String tourPage(int page, int total) {
+    return '$page of $total';
+  }
+
+  @override
+  String tourLook(String name) {
+    return 'Take a look: $name';
+  }
+
+  @override
+  String get tourWelcome =>
+      'Welcome! Blunder Guard teaches you to see danger and chances before you move.';
+
+  @override
+  String get tourOffline =>
+      'Everything works without internet, and nothing leaves your phone.';
+
+  @override
+  String get tourMemory =>
+      'Exercises come back after 1, 3, 7, 14 and 30 days, so that you remember them.';
+
+  @override
+  String get tourTryTitle => 'Try it: mate in one';
+
+  @override
+  String get tourTry =>
+      'Tap the white rook, then the square where it gives checkmate. You can also drag it.';
+
+  @override
+  String get tourTryWrong =>
+      'That is not checkmate. Look at the last row, behind Black\'s own pawns.';
+
+  @override
+  String get tourTrySolved =>
+      'Checkmate! The king is locked in by its own pawns. All exercises work this way.';
+
+  @override
+  String get tourTrain =>
+      'On Train you choose how to practise. Start training on the home screen picks for you.';
+
+  @override
+  String get tourNotation => 'Notation: read and write moves such as Nf3.';
+
+  @override
+  String get tourLessons =>
+      'Lessons: one idea at a time, with a rule to remember.';
+
+  @override
+  String get tourTopics => 'Puzzles by theme: forks, pins, mates and more.';
+
+  @override
+  String get tourWoodpecker =>
+      'Woodpecker: repeat a set until you see the answers at once.';
+
+  @override
+  String get tourAhead =>
+      'Think ahead: solve in your head, without moving pieces.';
+
+  @override
+  String get tourChampions =>
+      'Title games: find the moves that made champions.';
+
+  @override
+  String get tourPlay =>
+      'Play against the computer at eight levels, and take moves back as often as you like.';
+
+  @override
+  String get tour3d =>
+      '3D board: switch it on during a game or in Settings, and choose from many worlds and armies.';
+
+  @override
+  String get tour3dHow => 'Drag over the 3D board to look around it.';
+
+  @override
+  String get tourReview =>
+      'After a game, the engine shows where the chances changed and why.';
+
+  @override
+  String get tourImport => 'Import: bring in your games from other chess apps.';
+
+  @override
+  String get tourMistakes => 'Your mistakes: each one becomes an exercise.';
+
+  @override
+  String get tourProgress =>
+      'Progress shows your strong and weak patterns, your streak and your medals.';
+
+  @override
+  String get tourSound =>
+      'Sound: music and the sounds of nature are off until you choose them.';
+
+  @override
+  String get tourBackup => 'Backup: save your progress to a file in Settings.';
+
+  @override
+  String get tourPlan =>
+      'Not sure where to begin? Answer four questions and get a weekly plan for your level.';
+
+  @override
+  String get tourAgain =>
+      'You find this tour again in the menu at the top right.';
 }
