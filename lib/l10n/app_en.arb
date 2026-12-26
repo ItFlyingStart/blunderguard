@@ -1157,10 +1157,10 @@
   },
   "board3d": "3D board",
   "board2d": "Normal board",
-  "board3dHelp": "Play against the computer on a 3D board. Drag to look around.",
+  "board3dHelp": "Drag to look around.",
   "board3dFailed": "This phone cannot show the 3D board, so the normal board is back.",
   "boardMotionTitle": "Movement on the 3D board",
-  "boardMotion": "{speed, select, off{Off} fast{Fast} other{Normal}}",
+  "boardMotion": "{speed, select, off{Off} fast{Fast} cinematic{Like a film} other{Normal}}",
   "@boardMotion": {
     "placeholders": {
       "speed": {
@@ -1174,5 +1174,32 @@
   "lookHelp": "Choose the surroundings and the armies of the 3D board.",
   "lookPlace": "Board",
   "lookWhite": "White pieces",
-  "lookBlack": "Black pieces"
+  "lookBlack": "Black pieces",
+  "training3d": "3D board for training and replays too",
+  "soundTitle": "Sound and music",
+  "soundHelp": "Moves, surroundings and music.",
+  "soundOn": "Sound",
+  "soundEffects": "Moves",
+  "soundPlaces": "Surroundings",
+  "soundPlacesHelp": "Waves, wind or birds, to match your 3D board.",
+  "soundMusic": "Music",
+  "musicShuffle": "Shuffle",
+  "musicRepeat": "Repeat this track",
+  "musicNext": "Next track",
+  "musicChoice": "{choice, select, everything{All music} quiet{Quiet focus} zen{Zen garden} nordic{Nordic realm} olympus{Olympus} desert{Desert journey} jungle{Jungle temple} future{Future circuit} animals{Animal kingdom} other{No music}}",
+  "@musicChoice": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "musicMood": "{choice, select, everything{Every track, one after another.} quiet{Calm piano to think by.} zen{Plucked strings and a flute.} nordic{Slow strings and deep drums.} olympus{Proud, with brass and strings.} desert{Mysterious strings and hand drums.} jungle{Marimba on a journey.} future{Soft synthesizers with a pulse.} animals{Cheerful wind instruments.} other{}}",
+  "@musicMood": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  }
 }

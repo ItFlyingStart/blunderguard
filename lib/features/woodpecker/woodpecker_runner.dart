@@ -13,7 +13,9 @@ import '../../app/theme.dart';
 import '../../domain/puzzle.dart';
 import '../../domain/puzzle_session.dart';
 import '../../l10n/app_localizations.dart';
+import '../board/game_board.dart';
 import '../board/position_board.dart';
+import '../sound/sounds.dart';
 
 /// The puzzles that are left in the current round.
 class WoodpeckerRunnerScreen extends ConsumerWidget {
@@ -129,6 +131,7 @@ class _RunnerState extends ConsumerState<_Runner> {
     final outcome = _session.play(move);
     switch (outcome) {
       case MoveOutcome.wrong:
+        ref.read(soundsProvider.notifier).effect(SoundEffect.wrong);
         _miss();
       case MoveOutcome.correct:
         setState(() {});
@@ -187,7 +190,7 @@ class _RunnerState extends ConsumerState<_Runner> {
     final done = _progress.current.done + _index;
     final size = _progress.current.size;
     return BoardLayout(
-      board: (size) => PositionBoard(
+      board: (size) => GameBoard(
         position: _setupShown ? session.position : session.setupPosition,
         lastMove: _setupShown ? session.lastMove : null,
         orientation: session.playerSide,

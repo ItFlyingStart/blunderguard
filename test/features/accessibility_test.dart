@@ -2,6 +2,7 @@ import 'package:blunderguard/app/artwork.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/data/game_repository.dart';
 import 'package:blunderguard/domain/pgn_import.dart';
+import 'package:blunderguard/features/sound/sound_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -108,6 +109,16 @@ Future<void> _visitAll(
   await check('menu');
   await open(find.byIcon(Icons.settings_outlined));
   await check('settings');
+  await back();
+  await open(find.byType(PopupMenuButton<void>));
+  await open(find.byIcon(Icons.music_note_outlined));
+  await check('sound');
+  await open(
+    find.byWidgetPredicate(
+      (w) => w is RadioListTile && w.value == MusicChoice.everything,
+    ),
+  );
+  await check('music');
   await back();
   await open(navigation(3));
   await open(find.text('Anna – Bram'));

@@ -18,6 +18,7 @@ import '../../domain/game_review.dart';
 import '../../domain/pgn_import.dart';
 import '../../engine/search.dart';
 import '../../l10n/app_localizations.dart';
+import '../board/game_board.dart';
 import '../board/position_board.dart';
 import '../board/replay_controls.dart';
 import '../notation/move_words.dart';
@@ -147,7 +148,7 @@ class _GameReviewState extends ConsumerState<_GameReview> {
     final mistakes = ref.watch(mistakesProvider(game.id)).value ?? const [];
     final position = _parsed.positions[_ply];
     return BoardLayout(
-      board: (size) => PositionBoard(
+      board: (size) => GameBoard(
         position: position,
         lastMove: _ply == 0 ? null : _parsed.moves[_ply - 1],
         orientation: side ?? Side.white,

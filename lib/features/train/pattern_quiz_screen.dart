@@ -11,6 +11,7 @@ import '../../app/theme.dart';
 import '../../domain/pattern_quiz.dart';
 import '../../domain/puzzle.dart';
 import '../../l10n/app_localizations.dart';
+import '../board/game_board.dart';
 import '../board/position_board.dart';
 import 'session_result.dart';
 
@@ -99,7 +100,7 @@ class _QuizState extends State<_Quiz> {
     final question = _question;
     final answer = question.answer.name;
     return BoardLayout(
-      board: (size) => PositionBoard(
+      board: (size) => GameBoard(
         position: _positions[_ply],
         lastMove: _ply == 0
             ? null

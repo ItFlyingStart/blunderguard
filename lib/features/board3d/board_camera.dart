@@ -18,6 +18,23 @@ class BoardCamera {
         turned * vm.degrees2Radians + (side == Side.white ? 0 : pi),
       );
 
+  const BoardCamera._(this.camera);
+
+  /// Moves from this camera towards [point]; [amount] runs from 0 to 1.
+  BoardCamera towards(vm.Vector3 point, double amount) {
+    final shift = (point - camera.target) * (0.7 * amount);
+    final target = camera.target + shift;
+    final away = camera.position - camera.target;
+    return BoardCamera._(
+      s3.PerspectiveCamera(
+        fovRadiansY: camera.fovRadiansY,
+        position: target + away * (1 - 0.4 * amount),
+        target: target,
+        up: camera.up,
+      ),
+    );
+  }
+
   /// The player keeps their own side in front, whatever they drag.
   static const maxTurn = 50.0;
   static const minDegrees = 30.0;

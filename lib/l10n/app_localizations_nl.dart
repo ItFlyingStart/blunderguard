@@ -1442,8 +1442,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get board2d => 'Gewoon bord';
 
   @override
-  String get board3dHelp =>
-      'Speel tegen de computer op een 3D-bord. Sleep om rond te kijken.';
+  String get board3dHelp => 'Sleep om rond te kijken.';
 
   @override
   String get board3dFailed =>
@@ -1457,6 +1456,7 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(speed, {
       'off': 'Uit',
       'fast': 'Snel',
+      'cinematic': 'Als een film',
       'other': 'Normaal',
     });
     return '$_temp0';
@@ -1482,4 +1482,72 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get lookBlack => 'Zwarte stukken';
+
+  @override
+  String get training3d => '3D-bord ook bij training en naspelen';
+
+  @override
+  String get soundTitle => 'Geluid en muziek';
+
+  @override
+  String get soundHelp => 'Zetten, omgeving en muziek.';
+
+  @override
+  String get soundOn => 'Geluid';
+
+  @override
+  String get soundEffects => 'Zetten';
+
+  @override
+  String get soundPlaces => 'Omgeving';
+
+  @override
+  String get soundPlacesHelp =>
+      'Golven, wind of vogels, passend bij je 3D-bord.';
+
+  @override
+  String get soundMusic => 'Muziek';
+
+  @override
+  String get musicShuffle => 'Willekeurig';
+
+  @override
+  String get musicRepeat => 'Dit nummer herhalen';
+
+  @override
+  String get musicNext => 'Volgend nummer';
+
+  @override
+  String musicChoice(String choice) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'everything': 'Alle muziek',
+      'quiet': 'Rustige aandacht',
+      'zen': 'Zentuin',
+      'nordic': 'Het noorden',
+      'olympus': 'Olympus',
+      'desert': 'Woestijnreis',
+      'jungle': 'Jungletempel',
+      'future': 'Toekomst',
+      'animals': 'Dierenrijk',
+      'other': 'Geen muziek',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String musicMood(String choice) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'everything': 'Alle nummers achter elkaar.',
+      'quiet': 'Kalme piano om bij na te denken.',
+      'zen': 'Tokkelende snaren en een fluit.',
+      'nordic': 'Trage strijkers en diepe trommels.',
+      'olympus': 'Trots, met koper en strijkers.',
+      'desert': 'Geheimzinnige snaren en handtrommels.',
+      'jungle': 'Marimba op reis.',
+      'future': 'Zachte synthesizers met een puls.',
+      'animals': 'Vrolijke blaasinstrumenten.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

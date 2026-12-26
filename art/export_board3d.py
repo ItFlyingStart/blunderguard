@@ -1,7 +1,7 @@
 """Models everything on the 3D board, with few enough faces for a phone.
 
 Usage: blender -b --factory-startup -P art/export_board3d.py -- NAME out.glb
-NAME is classic, vikings, robots or winter.
+NAME is classic, an army in armies.py or a place in places.py.
 
 One square is one unit wide. Every piece stands on the origin; the app adds the
 materials, places the pieces and draws the board itself.
@@ -15,7 +15,7 @@ import bpy
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import figures  # noqa: E402
-import winter  # noqa: E402
+import places  # noqa: E402
 from armies import ARMIES  # noqa: E402
 from shapes import BISHOP, FOOT, KING, PAWN, QUEEN, ROOK, knight_head, turned  # noqa: E402
 
@@ -118,10 +118,10 @@ def classic():
 
 if name == "classic":
     classic()
-elif name == "winter":
-    winter.build()
-    figures.join("winter", angle=20)
-    winter.check()
+elif name in places.PLACES:
+    places.build(name)
+    figures.join(name, angle=20)
+    places.check()
 else:
     for role, build in ARMIES[name].items():
         build()

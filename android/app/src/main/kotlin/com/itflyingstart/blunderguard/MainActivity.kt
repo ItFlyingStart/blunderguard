@@ -2,6 +2,7 @@ package com.itflyingstart.blunderguard
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -26,6 +27,12 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "blunderguard/audio").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "othersPlay" -> result.success((getSystemService(AUDIO_SERVICE) as AudioManager).isMusicActive)
+                else -> result.notImplemented()
+            }
+        }
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "blunderguard/share").apply {
             setMethodCallHandler { call, result ->
                 when (call.method) {

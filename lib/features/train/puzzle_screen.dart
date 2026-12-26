@@ -16,7 +16,9 @@ import '../../domain/puzzle.dart';
 import '../../domain/puzzle_session.dart';
 import '../../domain/scheduler.dart';
 import '../../l10n/app_localizations.dart';
+import '../board/game_board.dart';
 import '../board/position_board.dart';
+import '../sound/sounds.dart';
 import 'session_result.dart';
 
 class PuzzleScreen extends ConsumerWidget {
@@ -197,7 +199,7 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
     setState(() => _outcome = outcome);
     switch (outcome) {
       case MoveOutcome.wrong:
-        break;
+        ref.read(soundsProvider.notifier).effect(SoundEffect.wrong);
       case MoveOutcome.correct:
         if (_blind) {
           setState(_session.playReply);
@@ -297,7 +299,7 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
       ),
       body: SafeArea(
         child: BoardLayout(
-          board: (size) => PositionBoard(
+          board: (size) => GameBoard(
             position: _blind
                 ? session.startPosition
                 : _setupShown

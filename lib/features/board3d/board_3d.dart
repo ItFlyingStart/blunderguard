@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:chessground/chessground.dart' show Arrow, Circle, Shape;
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_scene/scene.dart' as s3;
@@ -10,10 +11,11 @@ import 'package:vector_math/vector_math.dart' as vm;
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../board/board_changes.dart';
 import '../board/square_labels.dart';
+import '../sound/sounds.dart';
 import 'board3d_settings.dart';
 import 'board_camera.dart';
-import 'board_changes.dart';
 import 'board_scene.dart';
 import 'looks.dart';
 
@@ -27,6 +29,7 @@ class Board3D extends ConsumerStatefulWidget {
     required this.onUnavailable,
     this.lastMove,
     this.onMove,
+    this.shapes = const {},
     super.key,
   });
 
@@ -35,6 +38,9 @@ class Board3D extends ConsumerStatefulWidget {
   final double size;
   final Move? lastMove;
   final void Function(Move move)? onMove;
+
+  /// Arrows and circles that explain something.
+  final Set<Shape> shapes;
   final VoidCallback onUnavailable;
 
   @override
@@ -44,6 +50,7 @@ class Board3D extends ConsumerStatefulWidget {
 class _Board3DState extends ConsumerState<Board3D>
     with SingleTickerProviderStateMixin {
   late final _setting = ref.read(board3dProvider.notifier);
+  late final _sounds = ref.read(soundsProvider.notifier);
   late final _motion = AnimationController(vsync: this)
     ..addListener(_onMotion)
     ..addStatusListener((status) {
@@ -62,6 +69,10 @@ class _Board3DState extends ConsumerState<Board3D>
   late double _degrees = ref.read(boardViewProvider).degrees;
   double _turned = 0;
   late BoardCamera _camera;
+
+  /// The same camera, but nearer to a capture for a moment.
+  BoardCamera? _closeUp;
+  bool _cinematic = false;
 
   @override
   void initState() {
@@ -88,6 +99,7 @@ class _Board3DState extends ConsumerState<Board3D>
       _motion.stop();
       _scene?.dispose();
       setState(() => _scene = scene);
+      _hear();
       _settle();
       _proven?.cancel();
       _proven = Timer(const Duration(seconds: 3), _setting.started);
@@ -98,15 +110,32 @@ class _Board3DState extends ConsumerState<Board3D>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _hear();
+  }
+
+  /// The surroundings are only heard while this board is on screen.
+  void _hear() {
+    final look = _scene == null ? null : _look;
+    final visible = TickerMode.valuesOf(context).enabled;
+    _sounds.surroundings(
+      this,
+      visible && look?.place.model != null ? look!.place.id : null,
+    );
+  }
+
+  @override
   void didUpdateWidget(Board3D old) {
     super.didUpdateWidget(old);
     if (old.orientation != widget.orientation) _aim();
     if (old.position.fen == widget.position.fen) return;
     _selected = null;
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : (ref.read(boardMotionProvider).value ?? BoardMotion.standard)
-              .duration;
+    final motion = MediaQuery.disableAnimationsOf(context)
+        ? BoardMotion.off
+        : ref.read(boardMotionProvider).value ?? BoardMotion.standard;
+    _cinematic = motion == BoardMotion.cinematic;
+    final duration = motion.duration;
     final changes = duration == Duration.zero
         ? null
         : BoardChanges.between(old.position, widget.position, widget.lastMove);
@@ -142,13 +171,26 @@ class _Board3DState extends ConsumerState<Board3D>
     // Leaving the board is not a failure to start.
     if (_proven?.isActive ?? false) unawaited(_setting.started());
     _proven?.cancel();
+    _sounds.surroundings(this, null);
     _motion.dispose();
     _scene?.dispose();
     super.dispose();
   }
 
   void _onMotion() {
-    if (_changes case final changes?) _scene?.move(changes, _motion.value);
+    final t = _motion.value;
+    if (_changes case final changes?) {
+      _scene?.move(changes, t);
+      if (changes.taken case final square? when _cinematic) {
+        // Nearer during the first part, and back once the piece has gone.
+        final amount =
+            Curves.easeInOut.transform(min(1, t / 0.35)) *
+            (1 - Curves.easeInOut.transform(max(0, (t - 0.75) / 0.25)));
+        setState(
+          () => _closeUp = _camera.towards(squareCentre(square), amount),
+        );
+      }
+    }
     _view.requestFrame();
   }
 
@@ -156,7 +198,14 @@ class _Board3DState extends ConsumerState<Board3D>
   void _settle() {
     _changes = null;
     _next = null;
-    _scene?.show(widget.position.board);
+    if (_closeUp != null) setState(() => _closeUp = null);
+    final position = widget.position;
+    _scene?.show(
+      position.board,
+      fallen: position.isCheckmate
+          ? position.board.kingOf(position.turn)
+          : null,
+    );
     _highlight();
   }
 
@@ -205,6 +254,11 @@ class _Board3DState extends ConsumerState<Board3D>
   });
 
   void _onTap(TapUpDetails details) {
+    // Nobody has to wait for a piece that is still on its way.
+    if (_motion.isAnimating) {
+      _motion.stop();
+      _settle();
+    }
     final ray = _camera.rayAt(details.localPosition, widget.size);
     // A tall piece can hide the square behind it, so consider both.
     _choose([
@@ -223,6 +277,7 @@ class _Board3DState extends ConsumerState<Board3D>
       if (widget.position.board.pieceAt(square)?.color ==
           widget.position.turn) {
         setState(() => _selected = square == _selected ? null : square);
+        if (_selected != null) _sounds.effect(SoundEffect.select);
         return _highlight();
       }
     }
@@ -268,6 +323,7 @@ class _Board3DState extends ConsumerState<Board3D>
   Widget build(BuildContext context) {
     ref.listen(boardViewProvider, (_, view) => _lookFrom(view));
     final scene = _scene;
+    final camera = _closeUp ?? _camera;
     return SizedBox.square(
       key: const ValueKey('board3d'),
       dimension: widget.size,
@@ -296,7 +352,7 @@ class _Board3DState extends ConsumerState<Board3D>
                     child: s3.SceneView(
                       scene.scene,
                       controller: _view,
-                      camera: _camera.camera,
+                      camera: camera.camera,
                       renderMode: s3.SceneRenderMode.onDemand,
                       settleFrames: 3,
                     ),
@@ -306,7 +362,8 @@ class _Board3DState extends ConsumerState<Board3D>
                   child: ExcludeSemantics(
                     child: CustomPaint(
                       size: Size.square(widget.size),
-                      painter: _Coordinates(_camera, widget.orientation),
+                      painter: _Coordinates(camera, widget.orientation),
+                      foregroundPainter: _Shapes(camera, widget.shapes),
                     ),
                   ),
                 ),
@@ -362,4 +419,58 @@ class _Coordinates extends CustomPainter {
   @override
   bool shouldRepaint(_Coordinates old) =>
       old.camera != camera || old.side != side;
+}
+
+/// Arrows and circles that lie on the squares.
+class _Shapes extends CustomPainter {
+  const _Shapes(this.camera, this.shapes);
+
+  final BoardCamera camera;
+  final Set<Shape> shapes;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    Offset at(vm.Vector3 point) => camera.screen(point, size.width);
+    for (final shape in shapes) {
+      switch (shape) {
+        case Arrow(:final color, :final orig, :final dest):
+          final start = squareCentre(orig);
+          final end = squareCentre(dest);
+          final way = (end - start).normalized();
+          final side = vm.Vector3(way.z, 0, -way.x);
+          final neck = end - way * 0.5;
+          // The outline is drawn on the board, so nearer parts are wider.
+          canvas.drawPath(
+            Path()..addPolygon([
+              at(start + way * 0.25 + side * 0.09),
+              at(neck + side * 0.09),
+              at(neck + side * 0.27),
+              at(end),
+              at(neck - side * 0.27),
+              at(neck - side * 0.09),
+              at(start + way * 0.25 - side * 0.09),
+            ], true),
+            Paint()..color = color.withValues(alpha: 0.85),
+          );
+        case Circle(:final color, :final orig):
+          final centre = squareCentre(orig);
+          canvas.drawPath(
+            Path()..addPolygon([
+              for (var a = 0.0; a < 2 * pi; a += pi / 24)
+                at(centre + vm.Vector3(cos(a), 0, sin(a)) * 0.46),
+            ], true),
+            Paint()
+              ..color = color
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = size.width / 90,
+          );
+        default:
+          break;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Shapes old) =>
+      old.camera != camera || old.shapes != shapes;
 }

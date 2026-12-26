@@ -107,6 +107,8 @@ enum SettingKey {
   board3d,
   boardMotion,
   boardLook,
+  training3d,
+  sound,
 }
 
 @DriftDatabase(

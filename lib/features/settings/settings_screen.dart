@@ -48,6 +48,16 @@ class SettingsScreen extends ConsumerWidget {
                   ref.read(board3dProvider.notifier).choose(on: on),
                 ),
               ),
+              if (ref.watch(board3dProvider).value ?? false)
+                SwitchListTile(
+                  title: Text(l10n.training3d),
+                  value: ref.watch(training3dProvider).value ?? true,
+                  onChanged: (on) => unawaited(
+                    ref
+                        .read(databaseProvider)
+                        .setSetting(SettingKey.training3d, on ? null : 'off'),
+                  ),
+                ),
               ListTile(
                 title: Text(l10n.lookTitle),
                 subtitle: Text(l10n.lookHelp),
@@ -72,6 +82,13 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                   ],
                 ),
+              ),
+              const Divider(),
+              ListTile(
+                title: Text(l10n.soundTitle),
+                subtitle: Text(l10n.soundHelp),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => unawaited(context.push(Routes.sound)),
               ),
               const Divider(),
               const BackupSection(),

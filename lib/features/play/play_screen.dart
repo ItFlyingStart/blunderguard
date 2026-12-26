@@ -12,9 +12,9 @@ import '../../app/router.dart';
 import '../../domain/game.dart';
 import '../../domain/opponent.dart';
 import '../../l10n/app_localizations.dart';
+import '../board/game_board.dart';
 import '../board/position_board.dart';
 import '../board3d/board3d_settings.dart';
-import '../board3d/board_3d.dart';
 import 'play_controller.dart';
 
 class PlayScreen extends ConsumerWidget {
@@ -116,32 +116,18 @@ class _GameView extends ConsumerWidget {
     final controller = ref.read(playProvider.notifier);
     final board3d = ref.read(board3dProvider.notifier);
     final in3d = ref.watch(board3dProvider).value ?? false;
-    // Read here already, so that the first move has it.
-    ref.watch(boardMotionProvider);
     final onMove = game.playerToMove
         ? (Move move) => unawaited(controller.play(move))
         : null;
     return BoardLayout(
-      board: (size) => in3d
-          ? Board3D(
-              position: game.position,
-              lastMove: game.moves.lastOrNull,
-              orientation: game.playerSide,
-              size: size,
-              onMove: onMove,
-              onUnavailable: () {
-                unawaited(board3d.choose(on: false));
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(l10n.board3dFailed)));
-              },
-            )
-          : PositionBoard(
-              position: game.position,
-              lastMove: game.moves.lastOrNull,
-              orientation: game.playerSide,
-              size: size,
-              onMove: onMove,
-            ),
+      board: (size) => GameBoard(
+        position: game.position,
+        lastMove: game.moves.lastOrNull,
+        orientation: game.playerSide,
+        size: size,
+        onMove: onMove,
+        training: false,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12,

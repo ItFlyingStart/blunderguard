@@ -6,7 +6,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-const maxMegabytes = 40;
+const maxMegabytes = 50;
 
 const _required = [
   'assets/flutter_assets/LICENSE',

@@ -8,6 +8,8 @@ import 'package:blunderguard/domain/lesson.dart' show legalMoves;
 import 'package:blunderguard/domain/puzzle.dart';
 import 'package:blunderguard/engine/engine_service.dart';
 import 'package:blunderguard/engine/uci_transport.dart';
+import 'package:blunderguard/features/sound/sound_output.dart';
+import 'package:blunderguard/features/sound/sounds.dart';
 import 'package:dartchess/dartchess.dart' hide File;
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
@@ -66,6 +68,7 @@ class TestApp {
 
   final List<Puzzle> puzzles;
   final db = AppDatabase(memoryDatabase());
+  final sound = SilentSound();
   DateTime now = DateTime(2026, 5, 1, 12);
   List<String> Function(Position position)? engineReply;
 
@@ -93,6 +96,7 @@ class TestApp {
             ref.onDispose(service.dispose);
             return service;
           }),
+          soundOutputProvider.overrideWithValue(sound),
           ...overrides,
         ],
         child: const BlunderGuardApp(),
@@ -100,6 +104,41 @@ class TestApp {
     );
     await tester.pumpAndSettle();
   }
+}
+
+/// Remembers what would be heard.
+class SilentSound implements SoundOutput {
+  final effects = <String>[];
+  String? place;
+  String? track;
+  double volume = 0;
+  bool paused = false;
+  bool others = false;
+  void Function()? musicEnds;
+
+  @override
+  void effect(String asset, double volume) =>
+      effects.add(asset.split('/').last.split('.').first);
+  @override
+  void surroundings(String? asset, double volume) => place = asset;
+  @override
+  void music(String? asset, double volume) {
+    track = asset;
+    this.volume = volume;
+  }
+
+  @override
+  void replayMusic() {}
+  @override
+  set onMusicEnd(void Function() listener) => musicEnds = listener;
+  @override
+  void pause() => paused = true;
+  @override
+  void resume() => paused = false;
+  @override
+  Future<bool> othersPlay() async => others;
+  @override
+  void dispose() {}
 }
 
 /// Scrolls to [text] on the current screen and taps it.

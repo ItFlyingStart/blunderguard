@@ -1796,7 +1796,7 @@ abstract class AppLocalizations {
   /// No description provided for @board3dHelp.
   ///
   /// In en, this message translates to:
-  /// **'Play against the computer on a 3D board. Drag to look around.'**
+  /// **'Drag to look around.'**
   String get board3dHelp;
 
   /// No description provided for @board3dFailed.
@@ -1814,7 +1814,7 @@ abstract class AppLocalizations {
   /// No description provided for @boardMotion.
   ///
   /// In en, this message translates to:
-  /// **'{speed, select, off{Off} fast{Fast} other{Normal}}'**
+  /// **'{speed, select, off{Off} fast{Fast} cinematic{Like a film} other{Normal}}'**
   String boardMotion(String speed);
 
   /// No description provided for @changeView.
@@ -1858,6 +1858,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Black pieces'**
   String get lookBlack;
+
+  /// No description provided for @training3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D board for training and replays too'**
+  String get training3d;
+
+  /// No description provided for @soundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound and music'**
+  String get soundTitle;
+
+  /// No description provided for @soundHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves, surroundings and music.'**
+  String get soundHelp;
+
+  /// No description provided for @soundOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get soundOn;
+
+  /// No description provided for @soundEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get soundEffects;
+
+  /// No description provided for @soundPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Surroundings'**
+  String get soundPlaces;
+
+  /// No description provided for @soundPlacesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Waves, wind or birds, to match your 3D board.'**
+  String get soundPlacesHelp;
+
+  /// No description provided for @soundMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get soundMusic;
+
+  /// No description provided for @musicShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get musicShuffle;
+
+  /// No description provided for @musicRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat this track'**
+  String get musicRepeat;
+
+  /// No description provided for @musicNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next track'**
+  String get musicNext;
+
+  /// No description provided for @musicChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice, select, everything{All music} quiet{Quiet focus} zen{Zen garden} nordic{Nordic realm} olympus{Olympus} desert{Desert journey} jungle{Jungle temple} future{Future circuit} animals{Animal kingdom} other{No music}}'**
+  String musicChoice(String choice);
+
+  /// No description provided for @musicMood.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice, select, everything{Every track, one after another.} quiet{Calm piano to think by.} zen{Plucked strings and a flute.} nordic{Slow strings and deep drums.} olympus{Proud, with brass and strings.} desert{Mysterious strings and hand drums.} jungle{Marimba on a journey.} future{Soft synthesizers with a pulse.} animals{Cheerful wind instruments.} other{}}'**
+  String musicMood(String choice);
 }
 
 class _AppLocalizationsDelegate

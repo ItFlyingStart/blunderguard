@@ -8,7 +8,9 @@ import '../../app/async_view.dart';
 import '../../app/providers.dart';
 import '../../domain/lesson.dart';
 import '../../l10n/app_localizations.dart';
+import '../board/game_board.dart';
 import '../board/position_board.dart';
+import '../sound/sounds.dart';
 
 class LessonScreen extends ConsumerWidget {
   const LessonScreen({required this.id, super.key});
@@ -62,10 +64,15 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
       ? _linePlayed == _step.line.length
       : _answer == LessonAnswer.solved;
 
-  void _onMove(Move move) => setState(() {
-    _answer = _step.judge(move);
-    if (_answer == LessonAnswer.solved) _play(move);
-  });
+  void _onMove(Move move) {
+    setState(() {
+      _answer = _step.judge(move);
+      if (_answer == LessonAnswer.solved) _play(move);
+    });
+    if (_answer != LessonAnswer.solved) {
+      ref.read(soundsProvider.notifier).effect(SoundEffect.wrong);
+    }
+  }
 
   void _play(Move move) {
     _position = _position.play(move);
@@ -102,7 +109,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
       null => null,
     };
     return BoardLayout(
-      board: (size) => PositionBoard(
+      board: (size) => GameBoard(
         position: _position,
         lastMove: _lastMove,
         orientation: step.position.turn,

@@ -1437,8 +1437,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get board2d => 'Normal board';
 
   @override
-  String get board3dHelp =>
-      'Play against the computer on a 3D board. Drag to look around.';
+  String get board3dHelp => 'Drag to look around.';
 
   @override
   String get board3dFailed =>
@@ -1452,6 +1451,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(speed, {
       'off': 'Off',
       'fast': 'Fast',
+      'cinematic': 'Like a film',
       'other': 'Normal',
     });
     return '$_temp0';
@@ -1478,4 +1478,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookBlack => 'Black pieces';
+
+  @override
+  String get training3d => '3D board for training and replays too';
+
+  @override
+  String get soundTitle => 'Sound and music';
+
+  @override
+  String get soundHelp => 'Moves, surroundings and music.';
+
+  @override
+  String get soundOn => 'Sound';
+
+  @override
+  String get soundEffects => 'Moves';
+
+  @override
+  String get soundPlaces => 'Surroundings';
+
+  @override
+  String get soundPlacesHelp => 'Waves, wind or birds, to match your 3D board.';
+
+  @override
+  String get soundMusic => 'Music';
+
+  @override
+  String get musicShuffle => 'Shuffle';
+
+  @override
+  String get musicRepeat => 'Repeat this track';
+
+  @override
+  String get musicNext => 'Next track';
+
+  @override
+  String musicChoice(String choice) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'everything': 'All music',
+      'quiet': 'Quiet focus',
+      'zen': 'Zen garden',
+      'nordic': 'Nordic realm',
+      'olympus': 'Olympus',
+      'desert': 'Desert journey',
+      'jungle': 'Jungle temple',
+      'future': 'Future circuit',
+      'animals': 'Animal kingdom',
+      'other': 'No music',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String musicMood(String choice) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'everything': 'Every track, one after another.',
+      'quiet': 'Calm piano to think by.',
+      'zen': 'Plucked strings and a flute.',
+      'nordic': 'Slow strings and deep drums.',
+      'olympus': 'Proud, with brass and strings.',
+      'desert': 'Mysterious strings and hand drums.',
+      'jungle': 'Marimba on a journey.',
+      'future': 'Soft synthesizers with a pulse.',
+      'animals': 'Cheerful wind instruments.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

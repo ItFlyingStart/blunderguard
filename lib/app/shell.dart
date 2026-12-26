@@ -34,6 +34,10 @@ class AppShell extends StatelessWidget {
                 onTap: () => context.push(Routes.settings),
                 child: _MenuLine(Icons.settings_outlined, l10n.settingsTitle),
               ),
+              PopupMenuItem(
+                onTap: () => context.push(Routes.sound),
+                child: _MenuLine(Icons.music_note_outlined, l10n.soundTitle),
+              ),
               // Games and exercises are saved as they go, so nothing is lost.
               PopupMenuItem(
                 onTap: SystemNavigator.pop,

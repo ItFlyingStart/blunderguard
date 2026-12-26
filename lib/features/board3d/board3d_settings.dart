@@ -6,7 +6,10 @@ import '../../data/database.dart';
 enum BoardMotion {
   off(Duration.zero),
   fast(Duration(milliseconds: 280)),
-  standard(Duration(milliseconds: 650));
+  standard(Duration(milliseconds: 750)),
+
+  /// Slower, and the camera comes closer when a piece is captured.
+  cinematic(Duration(milliseconds: 1700));
 
   const BoardMotion(this.duration);
 
@@ -46,7 +49,16 @@ final boardMotionProvider = StreamProvider<BoardMotion>(
       .map((name) => BoardMotion.values.asNameMap()[name] ?? .standard),
 );
 
-/// Whether to play on the 3D board.
+/// Whether the 3D board also shows training and replays. Only matters when it
+/// is in use at all.
+final training3dProvider = StreamProvider<bool>(
+  (ref) => ref
+      .watch(databaseProvider)
+      .watchSetting(SettingKey.training3d)
+      .map((saved) => saved != 'off'),
+);
+
+/// Whether to use the 3D board.
 ///
 /// A phone with a faulty graphics driver could stop the app while the board
 /// starts. The setting then still says so at the next start, and the normal

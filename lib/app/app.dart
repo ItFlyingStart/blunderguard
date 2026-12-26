@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/sound/sounds.dart';
 import '../l10n/app_localizations.dart';
 import 'providers.dart';
 import 'router.dart';
@@ -19,6 +20,8 @@ class BlunderGuardApp extends ConsumerWidget {
       ref.read(sharedPgnProvider.notifier).clear();
       unawaited(ref.read(routerProvider).push(Routes.import, extra: shared));
     });
+    // Keeps the music going, whatever the screen.
+    ref.listen(soundsProvider, (_, _) {});
     final language = ref.watch(languageProvider).value;
     return MaterialApp.router(
       title: 'Blunder Guard',

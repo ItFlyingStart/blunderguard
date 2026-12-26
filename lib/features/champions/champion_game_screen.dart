@@ -10,9 +10,11 @@ import '../../app/theme.dart';
 import '../../domain/champions.dart';
 import '../../domain/engine_rules.dart';
 import '../../l10n/app_localizations.dart';
+import '../board/game_board.dart';
 import '../board/position_board.dart';
 import '../board/replay_controls.dart';
 import '../notation/move_words.dart';
+import '../sound/sounds.dart';
 import 'matches_screen.dart';
 
 /// Replays a title game, and asks for its best moves.
@@ -110,7 +112,11 @@ class _GameViewerState extends ConsumerState<_GameViewer> {
         _wrong = true;
       }
     });
-    if (right) _save();
+    if (right) {
+      _save();
+    } else {
+      ref.read(soundsProvider.notifier).effect(SoundEffect.wrong);
+    }
   }
 
   void _reveal() {
@@ -145,7 +151,7 @@ class _GameViewerState extends ConsumerState<_GameViewer> {
     final answer = _answer;
     final solving = _moment != null && answer == null;
     return BoardLayout(
-      board: (size) => PositionBoard(
+      board: (size) => GameBoard(
         position: _moment != null && answer != null
             ? position.play(answer)
             : position,

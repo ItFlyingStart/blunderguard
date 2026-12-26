@@ -5,11 +5,11 @@ import 'dart:typed_data';
 import 'package:blunderguard/app/app.dart';
 import 'package:blunderguard/app/router.dart';
 import 'package:blunderguard/data/database.dart';
+import 'package:blunderguard/features/board/board_changes.dart';
 import 'package:blunderguard/features/board/position_board.dart';
 import 'package:blunderguard/features/board3d/board3d_settings.dart';
 import 'package:blunderguard/features/board3d/board_3d.dart';
 import 'package:blunderguard/features/board3d/board_camera.dart';
-import 'package:blunderguard/features/board3d/board_changes.dart';
 import 'package:blunderguard/features/board3d/looks.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -143,7 +143,8 @@ void main() {
     for (final army in looks.armies) {
       final parts = [for (final name in nodes(army.model)) name.split('_')];
       expect(
-        {for (final part in parts) part.first},
+        // Some armies also have a shape for moving.
+        {for (final part in parts) part.first.replaceFirst('move', '')},
         {for (final role in Role.values) role.name},
         reason: army.id,
       );
