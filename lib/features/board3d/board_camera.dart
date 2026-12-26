@@ -10,13 +10,41 @@ import 'package:vector_math/vector_math.dart' as vm;
 vm.Vector3 squareCentre(Square square) =>
     vm.Vector3(square.file - 3.5, 0, 3.5 - square.rank);
 
-/// Looks at the board from [side], and always far enough away to see all of it.
+/// Looks at the board from [side], far enough away to see all of it.
 class BoardCamera {
   BoardCamera({required Side side, required double degrees, double turned = 0})
     : camera = _fitted(
         degrees * vm.degrees2Radians,
         turned * vm.degrees2Radians + (side == Side.white ? 0 : pi),
       );
+
+  static const minZoom = 0.55;
+  static const maxZoom = 3.0;
+
+  /// How far the camera may move from the middle: just enough to bring every
+  /// corner of the board to the middle of the picture.
+  static vm.Vector3 _within(vm.Vector3 shift, double zoom) {
+    final far = 4 * (1 - 1 / max(1, zoom)) * maxZoom / (maxZoom - 1);
+    return vm.Vector3(shift.x.clamp(-far, far), 0, shift.z.clamp(-far, far));
+  }
+
+  /// This camera [zoom] times as near, moved over the board by [shift].
+  /// Returns the shift too, which stays within the board.
+  (BoardCamera, vm.Vector3) zoomed(double zoom, vm.Vector3 shift) {
+    final moved = _within(shift, zoom);
+    final target = camera.target + moved;
+    return (
+      BoardCamera._(
+        s3.PerspectiveCamera(
+          fovRadiansY: camera.fovRadiansY,
+          position: target + (camera.position - camera.target) / zoom,
+          target: target,
+          up: camera.up,
+        ),
+      ),
+      moved,
+    );
+  }
 
   const BoardCamera._(this.camera);
 
@@ -103,19 +131,28 @@ class BoardCamera {
 
   vm.Ray rayAt(Offset point, double size) => _ray(point, size);
 
-  /// The square under [point], ignoring the pieces.
-  Square? squareAt(Offset point, double size) {
+  /// Where the board, or the ground around it, is under [point].
+  vm.Vector3? groundAt(Offset point, double size) {
     final ray = _ray(point, size);
     if (ray.direction.y >= 0) return null;
-    final hit = ray.origin + ray.direction * (-ray.origin.y / ray.direction.y);
+    return ray.origin + ray.direction * (-ray.origin.y / ray.direction.y);
+  }
+
+  /// The square under [point], ignoring the pieces.
+  Square? squareAt(Offset point, double size) {
+    final hit = groundAt(point, size);
+    if (hit == null) return null;
     final file = (hit.x + 4).floor();
     final rank = (4 - hit.z).floor();
     if (file < 0 || file > 7 || rank < 0 || rank > 7) return null;
     return Square.fromCoords(File(file), Rank(rank));
   }
 
-  Offset screen(vm.Vector3 point, double size) {
-    final at = camera.worldToScreen(point, s3.Size2D(size, size))!;
-    return Offset(at.x, at.y);
+  Offset screen(vm.Vector3 point, double size) => visible(point, size)!;
+
+  /// Null for a point behind the camera, which can happen from nearby.
+  Offset? visible(vm.Vector3 point, double size) {
+    final at = camera.worldToScreen(point, s3.Size2D(size, size));
+    return at == null ? null : Offset(at.x, at.y);
   }
 }

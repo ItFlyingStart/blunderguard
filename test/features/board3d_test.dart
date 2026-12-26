@@ -109,6 +109,36 @@ void main() {
     }
   });
 
+  test('zooming keeps every square within reach', () {
+    const size = 400.0;
+    final whole = BoardCamera(side: Side.white, degrees: 38);
+    final (same, _) = whole.zoomed(1, vm.Vector3(3, 0, 3));
+    expect(same.camera.position, whole.camera.position);
+    // Further away, the board gets smaller but stays in the middle.
+    final (far, _) = whole.zoomed(BoardCamera.minZoom, vm.Vector3(3, 0, 3));
+    final a1 = far.screen(squareCentre(Square.a1), size);
+    expect(a1.dx, greaterThan(size * 0.15));
+    expect(far.squareAt(a1, size), Square.a1);
+    // From nearby, every corner can be brought into view and tapped.
+    for (final square in [Square.a1, Square.h1, Square.a8, Square.h8]) {
+      final (near, shift) = whole.zoomed(
+        BoardCamera.maxZoom,
+        squareCentre(square) * 9,
+      );
+      expect(shift.x.abs(), lessThanOrEqualTo(4));
+      final at = near.screen(squareCentre(square), size);
+      expect(
+        const Rect.fromLTWH(0, 0, size, size).contains(at),
+        isTrue,
+        reason: '$square $at',
+      );
+      expect(near.squareAt(at, size), square);
+    }
+    // The other side of the board is behind the camera then.
+    final (near, _) = whole.zoomed(BoardCamera.maxZoom, vm.Vector3(0, 0, -9));
+    expect(near.visible(vm.Vector3(0, 0, 9), size), isNull);
+  });
+
   test('every theme has its files, both names and all its colours', () {
     final looks = Looks(
       jsonDecode(io.File('assets/board3d/looks.json').readAsStringSync())

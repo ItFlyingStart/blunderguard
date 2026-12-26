@@ -1157,7 +1157,7 @@
   },
   "board3d": "3D board",
   "board2d": "Normal board",
-  "board3dHelp": "Drag to look around.",
+  "board3dHelp": "Drag to look around, and pinch to zoom.",
   "board3dFailed": "This phone cannot show the 3D board, so the normal board is back.",
   "boardMotionTitle": "Movement on the 3D board",
   "boardMotion": "{speed, select, off{Off} fast{Fast} cinematic{Like a film} other{Normal}}",
@@ -1399,7 +1399,7 @@
   "tourChampions": "Title games: find the moves that made champions.",
   "tourPlay": "Play against the computer at eight levels, and take moves back as often as you like.",
   "tour3d": "3D board: switch it on during a game or in Settings, and choose from many worlds and armies.",
-  "tour3dHow": "Drag over the 3D board to look around it.",
+  "tour3dHow": "Drag over the 3D board to look around it, and pinch to zoom in and out.",
   "tourReview": "After a game, the engine shows where the chances changed and why.",
   "tourImport": "Import: bring in your games from other chess apps.",
   "tourMistakes": "Your mistakes: each one becomes an exercise.",
@@ -1407,5 +1407,8 @@
   "tourSound": "Sound: music and the sounds of nature are off until you choose them.",
   "tourBackup": "Backup: save your progress to a file in Settings.",
   "tourPlan": "Not sure where to begin? Answer four questions and get a weekly plan for your level.",
-  "tourAgain": "You find this tour again in the menu at the top right."
+  "tourAgain": "You find this tour again in the menu at the top right.",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "wholeBoard": "Show the whole board"
 }

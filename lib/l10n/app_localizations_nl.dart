@@ -1442,7 +1442,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get board2d => 'Gewoon bord';
 
   @override
-  String get board3dHelp => 'Sleep om rond te kijken.';
+  String get board3dHelp =>
+      'Sleep om rond te kijken en knijp met twee vingers om te zoomen.';
 
   @override
   String get board3dFailed =>
@@ -1842,7 +1843,8 @@ class AppLocalizationsNl extends AppLocalizations {
       '3D-bord: zet het aan tijdens een partij of bij Instellingen, en kies uit veel werelden en legers.';
 
   @override
-  String get tour3dHow => 'Sleep over het 3D-bord om rond te kijken.';
+  String get tour3dHow =>
+      'Sleep over het 3D-bord om rond te kijken en knijp met twee vingers om in en uit te zoomen.';
 
   @override
   String get tourReview =>
@@ -1875,4 +1877,13 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get tourAgain =>
       'Je vindt deze rondleiding terug in het menu rechtsboven.';
+
+  @override
+  String get zoomIn => 'Inzoomen';
+
+  @override
+  String get zoomOut => 'Uitzoomen';
+
+  @override
+  String get wholeBoard => 'Hele bord tonen';
 }

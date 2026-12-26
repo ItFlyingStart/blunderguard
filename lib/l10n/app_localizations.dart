@@ -1796,7 +1796,7 @@ abstract class AppLocalizations {
   /// No description provided for @board3dHelp.
   ///
   /// In en, this message translates to:
-  /// **'Drag to look around.'**
+  /// **'Drag to look around, and pinch to zoom.'**
   String get board3dHelp;
 
   /// No description provided for @board3dFailed.
@@ -2312,7 +2312,7 @@ abstract class AppLocalizations {
   /// No description provided for @tour3dHow.
   ///
   /// In en, this message translates to:
-  /// **'Drag over the 3D board to look around it.'**
+  /// **'Drag over the 3D board to look around it, and pinch to zoom in and out.'**
   String get tour3dHow;
 
   /// No description provided for @tourReview.
@@ -2362,6 +2362,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You find this tour again in the menu at the top right.'**
   String get tourAgain;
+
+  /// No description provided for @zoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get zoomIn;
+
+  /// No description provided for @zoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get zoomOut;
+
+  /// No description provided for @wholeBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole board'**
+  String get wholeBoard;
 }
 
 class _AppLocalizationsDelegate

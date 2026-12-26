@@ -19,8 +19,8 @@ import 'board_camera.dart';
 import 'board_scene.dart';
 import 'looks.dart';
 
-/// A board in 3D. Tap a piece and then its destination; drag to look around.
-/// Calls [onUnavailable] when this device cannot show it.
+/// A board in 3D. Tap a piece and then its destination; drag to look around,
+/// and pinch to zoom. Calls [onUnavailable] when this device cannot show it.
 class Board3D extends ConsumerStatefulWidget {
   const Board3D({
     required this.position,
@@ -68,6 +68,11 @@ class _Board3DState extends ConsumerState<Board3D>
 
   late double _degrees = ref.read(boardViewProvider).degrees;
   double _turned = 0;
+  double _zoom = 1;
+  vm.Vector3 _shift = vm.Vector3.zero();
+
+  /// The zoom and the place on the board where two fingers started.
+  (double, vm.Vector3)? _pinch;
   late BoardCamera _camera;
 
   /// The same camera, but nearer to a capture for a moment.
@@ -226,29 +231,54 @@ class _Board3DState extends ConsumerState<Board3D>
       : makeLegalMoves(widget.position)[from] ?? const <Square>[];
 
   void _aim() {
-    _camera = BoardCamera(
+    final (camera, shift) = BoardCamera(
       side: widget.orientation,
       degrees: _degrees,
       turned: _turned,
-    );
+    ).zoomed(_zoom, _shift);
+    _camera = camera;
+    _shift = shift;
     _view.requestFrame();
   }
 
-  void _drag(DragUpdateDetails details) => setState(() {
-    _turned = (_turned - details.delta.dx * 0.3).clamp(
+  void _onScaleStart(ScaleStartDetails details) {
+    final at = details.pointerCount < 2
+        ? null
+        : _camera.groundAt(details.localFocalPoint, widget.size);
+    _pinch = at == null ? null : (_zoom, at);
+  }
+
+  /// One finger looks around; two fingers zoom and move over the board.
+  void _onScale(ScaleUpdateDetails details) {
+    if (_pinch case (final zoom, final start)?) {
+      setState(() {
+        ref.read(boardZoomProvider.notifier).to(zoom * details.scale);
+        // The place between the fingers stays between the fingers.
+        final now = _camera.groundAt(details.localFocalPoint, widget.size);
+        if (now != null) _shift += start - now;
+        _aim();
+      });
+    } else if (details.pointerCount == 1) {
+      _drag(details.focalPointDelta);
+    }
+  }
+
+  void _drag(Offset delta) => setState(() {
+    _turned = (_turned - delta.dx * 0.3).clamp(
       -BoardCamera.maxTurn,
       BoardCamera.maxTurn,
     );
-    _degrees = (_degrees + details.delta.dy * 0.2).clamp(
+    _degrees = (_degrees + delta.dy * 0.2).clamp(
       BoardCamera.minDegrees,
       BoardCamera.maxDegrees,
     );
     _aim();
   });
 
-  /// Choosing a fixed place also undoes any dragging.
+  /// Choosing a fixed place also undoes any dragging and zooming.
   void _lookFrom(BoardView view) => setState(() {
     _turned = 0;
+    ref.read(boardZoomProvider.notifier).to(1);
     _degrees = view.degrees;
     _aim();
   });
@@ -321,7 +351,14 @@ class _Board3DState extends ConsumerState<Board3D>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(boardViewProvider, (_, view) => _lookFrom(view));
+    ref
+      ..listen(boardViewProvider, (_, view) => _lookFrom(view))
+      ..listen(boardZoomProvider, (_, zoom) {
+        setState(() {
+          _zoom = zoom;
+          _aim();
+        });
+      });
     final scene = _scene;
     final camera = _closeUp ?? _camera;
     return SizedBox.square(
@@ -347,7 +384,8 @@ class _Board3DState extends ConsumerState<Board3D>
                 GestureDetector(
                   excludeFromSemantics: true,
                   onTapUp: _onTap,
-                  onPanUpdate: _drag,
+                  onScaleStart: _onScaleStart,
+                  onScaleUpdate: _onScale,
                   child: ExcludeSemantics(
                     child: s3.SceneView(
                       scene.scene,
@@ -377,6 +415,17 @@ class _Board3DState extends ConsumerState<Board3D>
                         : (square) => _choose([square]),
                   ),
                 ),
+                if (_zoom != 1)
+                  Positioned(
+                    top: 4,
+                    right: 4,
+                    child: IconButton.filledTonal(
+                      tooltip: AppLocalizations.of(context).wholeBoard,
+                      onPressed: () =>
+                          ref.read(boardZoomProvider.notifier).to(1),
+                      icon: const Icon(Icons.zoom_out_map),
+                    ),
+                  ),
               ],
             ),
     );
@@ -411,8 +460,10 @@ class _Coordinates extends CustomPainter {
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-    final at = camera.screen(vm.Vector3(x, 0, z), size.width);
-    painter.paint(canvas, at - painter.size.center(Offset.zero));
+    final at = camera.visible(vm.Vector3(x, 0, z), size.width);
+    if (at != null) {
+      painter.paint(canvas, at - painter.size.center(Offset.zero));
+    }
     painter.dispose();
   }
 
@@ -430,13 +481,21 @@ class _Shapes extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.clipRect(Offset.zero & size);
     Offset at(vm.Vector3 point) => camera.screen(point, size.width);
     for (final shape in shapes) {
       switch (shape) {
         case Arrow(:final color, :final orig, :final dest):
-          final start = squareCentre(orig);
+          var start = squareCentre(orig);
           final end = squareCentre(dest);
           final way = (end - start).normalized();
+          final long = start.distanceTo(end);
+          // From nearby, part of the arrow can be behind the camera.
+          bool seen(vm.Vector3 p) => camera.visible(p, size.width) != null;
+          if (!seen(end - way)) continue;
+          for (var i = 0.0; i < long - 1 && !seen(start - way); i += 0.5) {
+            start += way * 0.5;
+          }
           final side = vm.Vector3(way.z, 0, -way.x);
           final neck = end - way * 0.5;
           // The outline is drawn on the board, so nearer parts are wider.
@@ -454,6 +513,7 @@ class _Shapes extends CustomPainter {
           );
         case Circle(:final color, :final orig):
           final centre = squareCentre(orig);
+          if (camera.visible(centre, size.width) == null) continue;
           canvas.drawPath(
             Path()..addPolygon([
               for (var a = 0.0; a < 2 * pi; a += pi / 24)

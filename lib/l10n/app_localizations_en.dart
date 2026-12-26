@@ -1437,7 +1437,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get board2d => 'Normal board';
 
   @override
-  String get board3dHelp => 'Drag to look around.';
+  String get board3dHelp => 'Drag to look around, and pinch to zoom.';
 
   @override
   String get board3dFailed =>
@@ -1835,7 +1835,8 @@ class AppLocalizationsEn extends AppLocalizations {
       '3D board: switch it on during a game or in Settings, and choose from many worlds and armies.';
 
   @override
-  String get tour3dHow => 'Drag over the 3D board to look around it.';
+  String get tour3dHow =>
+      'Drag over the 3D board to look around it, and pinch to zoom in and out.';
 
   @override
   String get tourReview =>
@@ -1865,4 +1866,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tourAgain =>
       'You find this tour again in the menu at the top right.';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get wholeBoard => 'Show the whole board';
 }

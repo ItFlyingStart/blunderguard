@@ -15,6 +15,7 @@ import '../../l10n/app_localizations.dart';
 import '../board/game_board.dart';
 import '../board/position_board.dart';
 import '../board3d/board3d_settings.dart';
+import '../board3d/board_camera.dart';
 import 'play_controller.dart';
 
 class PlayScreen extends ConsumerWidget {
@@ -104,6 +105,38 @@ class _NewGameState extends ConsumerState<_NewGame> {
   }
 }
 
+class _ZoomButtons extends ConsumerWidget {
+  const _ZoomButtons();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final zoom = ref.watch(boardZoomProvider);
+    void by(double factor) =>
+        ref.read(boardZoomProvider.notifier).to(zoom * factor);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 12,
+      children: [
+        IconButton.outlined(
+          tooltip: l10n.zoomOut,
+          onPressed: zoom <= BoardCamera.minZoom
+              ? null
+              : () => by(1 / BoardZoom.step),
+          icon: const Icon(Icons.zoom_out),
+        ),
+        IconButton.outlined(
+          tooltip: l10n.zoomIn,
+          onPressed: zoom >= BoardCamera.maxZoom
+              ? null
+              : () => by(BoardZoom.step),
+          icon: const Icon(Icons.zoom_in),
+        ),
+      ],
+    );
+  }
+}
+
 class _GameView extends ConsumerWidget {
   const _GameView({required this.state, required this.game});
 
@@ -183,6 +216,7 @@ class _GameView extends ConsumerWidget {
                     icon: const Icon(Icons.palette_outlined),
                     label: Text(l10n.lookTitle),
                   ),
+                if (in3d) const _ZoomButtons(),
               ],
             )
           else ...[

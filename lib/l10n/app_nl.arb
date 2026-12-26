@@ -283,7 +283,7 @@
   "topicGroup": "{group, select, safety{Houd je stukken veilig} mate{Schaakmat} tactics{Win materiaal} other{Eindspelen}}",
   "board3d": "3D-bord",
   "board2d": "Gewoon bord",
-  "board3dHelp": "Sleep om rond te kijken.",
+  "board3dHelp": "Sleep om rond te kijken en knijp met twee vingers om te zoomen.",
   "board3dFailed": "Deze telefoon kan het 3D-bord niet tonen. Daarom is het gewone bord terug.",
   "boardMotionTitle": "Beweging op het 3D-bord",
   "boardMotion": "{speed, select, off{Uit} fast{Snel} cinematic{Als een film} other{Normaal}}",
@@ -369,7 +369,7 @@
   "tourChampions": "Titelpartijen: vind de zetten die kampioenen maakten.",
   "tourPlay": "Speel tegen de computer op acht niveaus, en neem zetten terug zo vaak je wilt.",
   "tour3d": "3D-bord: zet het aan tijdens een partij of bij Instellingen, en kies uit veel werelden en legers.",
-  "tour3dHow": "Sleep over het 3D-bord om rond te kijken.",
+  "tour3dHow": "Sleep over het 3D-bord om rond te kijken en knijp met twee vingers om in en uit te zoomen.",
   "tourReview": "Na een partij laat de engine zien waar de kansen keerden en waarom.",
   "tourImport": "Importeren: haal je partijen uit andere schaakapps binnen.",
   "tourMistakes": "Je fouten: van elke fout wordt een oefening gemaakt.",
@@ -377,5 +377,8 @@
   "tourSound": "Geluid: muziek en natuurgeluiden staan uit tot je ze kiest.",
   "tourBackup": "Reservekopie: bewaar je voortgang in een bestand bij Instellingen.",
   "tourPlan": "Weet je niet waar je moet beginnen? Beantwoord vier vragen en krijg een weekplan op jouw niveau.",
-  "tourAgain": "Je vindt deze rondleiding terug in het menu rechtsboven."
+  "tourAgain": "Je vindt deze rondleiding terug in het menu rechtsboven.",
+  "zoomIn": "Inzoomen",
+  "zoomOut": "Uitzoomen",
+  "wholeBoard": "Hele bord tonen"
 }

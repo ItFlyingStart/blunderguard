@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../data/database.dart';
+import 'board_camera.dart';
 
 enum BoardMotion {
   off(Duration.zero),
@@ -40,6 +41,21 @@ class BoardViewChoice extends Notifier<BoardView> {
 
   void next() =>
       state = BoardView.values[(state.index + 1) % BoardView.values.length];
+}
+
+/// How near the camera is; 1 shows exactly the whole board.
+final boardZoomProvider = NotifierProvider.autoDispose<BoardZoom, double>(
+  BoardZoom.new,
+);
+
+class BoardZoom extends Notifier<double> {
+  static const step = 1.4;
+
+  @override
+  double build() => 1;
+
+  void to(double zoom) =>
+      state = zoom.clamp(BoardCamera.minZoom, BoardCamera.maxZoom);
 }
 
 final boardMotionProvider = StreamProvider<BoardMotion>(
