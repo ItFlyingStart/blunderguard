@@ -380,5 +380,9 @@
   "tourAgain": "Je vindt deze rondleiding terug in het menu rechtsboven.",
   "zoomIn": "Inzoomen",
   "zoomOut": "Uitzoomen",
-  "wholeBoard": "Hele bord tonen"
+  "wholeBoard": "Hele bord tonen",
+  "dayTimeTitle": "Tijd van de dag",
+  "dayTime": "{time, select, morning{Ochtend} afternoon{Middag} sunset{Zonsondergang} night{Nacht} other{Zoals mijn klok}}",
+  "livingWorld": "Levende werelden",
+  "livingWorldHelp": "Water, bladeren en dieren bewegen rond het 3D-bord. Zet dit uit om de batterij te sparen."
 }

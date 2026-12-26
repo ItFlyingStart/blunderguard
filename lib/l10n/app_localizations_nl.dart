@@ -1886,4 +1886,26 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get wholeBoard => 'Hele bord tonen';
+
+  @override
+  String get dayTimeTitle => 'Tijd van de dag';
+
+  @override
+  String dayTime(String time) {
+    String _temp0 = intl.Intl.selectLogic(time, {
+      'morning': 'Ochtend',
+      'afternoon': 'Middag',
+      'sunset': 'Zonsondergang',
+      'night': 'Nacht',
+      'other': 'Zoals mijn klok',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get livingWorld => 'Levende werelden';
+
+  @override
+  String get livingWorldHelp =>
+      'Water, bladeren en dieren bewegen rond het 3D-bord. Zet dit uit om de batterij te sparen.';
 }

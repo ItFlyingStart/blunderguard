@@ -1410,5 +1410,16 @@
   "tourAgain": "You find this tour again in the menu at the top right.",
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
-  "wholeBoard": "Show the whole board"
+  "wholeBoard": "Show the whole board",
+  "dayTimeTitle": "Time of day",
+  "dayTime": "{time, select, morning{Morning} afternoon{Afternoon} sunset{Sunset} night{Night} other{Same as my clock}}",
+  "@dayTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "livingWorld": "Living worlds",
+  "livingWorldHelp": "Water, leaves and animals move around the 3D board. Switch this off to save battery."
 }

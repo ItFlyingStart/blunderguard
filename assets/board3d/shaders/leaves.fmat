@@ -1,0 +1,38 @@
+// Plants and wings, seen from both sides. The alpha of the vertex colours says
+// how far each point moves in the wind.
+material {
+  name: "Leaves",
+  shading_model: lit,
+  culling: none,
+  parameters: [
+    { name: "colour", type: vec4, default: [1, 1, 1, 1] },
+    { name: "time", type: float, default: 0 },
+    { name: "wind", type: float, default: 0.09 },
+    { name: "flap", type: float, default: 0 },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    float t = material_params.time;
+    vec3 at = vertex.world_position;
+    float loose = vertex.color.a;
+    float phase = at.x * 0.55 + at.z * 0.4;
+    float sway = sin(t * 1.1 + phase) + 0.45 * sin(t * 2.3 + phase * 2.7);
+    float rustle = sin(t * 3.7 + (at.x + at.y - at.z) * 5.0) * 0.22;
+    vertex.world_position += material_params.wind * loose *
+        vec3(sway + rustle, rustle * 0.6, 0.55 * sway - rustle);
+    vertex.world_position.y += material_params.flap * loose *
+        sin(t * 9.0 + vertex.model_transform[3].x * 0.2);
+  }
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    material.base_color =
+        vec4(material_params.colour.rgb * GetVertexColor().rgb, 1.0);
+    material.roughness = 0.8;
+    // Light also comes through a leaf, so its shaded side is never dull.
+    material.emissive = material.base_color.rgb * 0.07;
+  }
+}

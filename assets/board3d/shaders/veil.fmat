@@ -1,0 +1,45 @@
+// Thin, moving light or spray: waterfalls, mist and northern lights. The alpha
+// of the vertex colours fades it out at its edges.
+material {
+  name: "Veil",
+  shading_model: unlit,
+  culling: none,
+  blending: alpha,
+  parameters: [
+    { name: "colour", type: vec4, default: [1, 1, 1, 1] },
+    { name: "time", type: float, default: 0 },
+    { name: "speed", type: float, default: 1 },
+    { name: "streaks", type: vec2, default: [6, 1] },
+    { name: "light", type: float, default: 0 },
+  ],
+}
+
+fragment {
+  float Speck(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+  }
+
+  // Smooth noise from 0 to 1.
+  float Noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(Speck(i), Speck(i + vec2(1.0, 0.0)), f.x),
+               mix(Speck(i + vec2(0.0, 1.0)), Speck(i + vec2(1.0, 1.0)), f.x),
+               f.y);
+  }
+
+  void Surface(inout MaterialInputs material) {
+    highp vec3 at = GetWorldPosition();
+    float t = material_params.time * material_params.speed;
+    vec2 p = vec2((at.x - at.z) * 0.7 * material_params.streaks.x,
+                  at.y * material_params.streaks.y + t);
+    float n = Noise(p) * 0.65 + Noise(p * vec2(2.3, 1.7) + 9.0) * 0.35;
+    float a = GetVertexColor().a * smoothstep(0.2, 0.75, n) *
+              material_params.colour.a;
+    material.base_color = vec4(
+        material_params.colour.rgb * (1.0 + material_params.light), a);
+  }
+}

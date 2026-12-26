@@ -179,7 +179,11 @@ The [expansion package](NewFeatures/Chess3D_Expansion_Package) describes the who
 - The 3D board receives positions and returns the move the player taps. Rules, saving and undo stay in the code that the normal board uses.
 - When a phone cannot draw in 3D, the normal board returns. If the app stops while the 3D board starts, the next start uses the normal board.
 - TalkBack reads the same squares on both boards. When the phone removes animations, pieces move at once.
-- The board is only drawn again when something changes. That is why there is no falling snow and why figures do not breathe while they wait: both would draw all the time and empty the battery.
+- Each of the eleven boards is a small world of its own with water, plants, animals and things in the air (`world.dart`, `art/nature.py`, `art/places.py`). `looks.json` holds the colours, the light and the paths. The shaders in `assets/board3d/shaders` do the moving, so that a frame costs little.
+- Nothing around the board may come between the player and the board. Models, animals and flakes stay below a slope that starts at the edge of the board (`sightLimit`), and a test checks the animals.
+- The world moves at 20 pictures a second. It stops when nobody touches the board for three minutes, when the board is out of sight, when the phone asks for less movement, or with the switch "Living worlds". Then the board is only drawn again when something changes, and uses no processor time.
+- The time of day is a choice of the player, or follows the clock. It changes the sun, the sky and the lamps (`daylight.dart`).
+- Worlds are not locked behind results: every board stays free to choose.
 - The package asks for an African court. That became a court of the stars that belongs to no real people, because one army cannot stand for a continent. The armies of the two world wars carry no emblems, and nobody bleeds.
 - Moves can be heard from the start. Music and surroundings wait until the player chooses them. Music does not start by itself while another app is playing, pauses for calls, and everything stops when the app is out of sight.
 - The music was checked by its loudness, its spectrum and the seams of its loops. Nobody has judged it by ear yet.

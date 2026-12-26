@@ -1875,4 +1875,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wholeBoard => 'Show the whole board';
+
+  @override
+  String get dayTimeTitle => 'Time of day';
+
+  @override
+  String dayTime(String time) {
+    String _temp0 = intl.Intl.selectLogic(time, {
+      'morning': 'Morning',
+      'afternoon': 'Afternoon',
+      'sunset': 'Sunset',
+      'night': 'Night',
+      'other': 'Same as my clock',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get livingWorld => 'Living worlds';
+
+  @override
+  String get livingWorldHelp =>
+      'Water, leaves and animals move around the 3D board. Switch this off to save battery.';
 }

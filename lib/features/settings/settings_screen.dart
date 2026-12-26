@@ -58,6 +58,17 @@ class SettingsScreen extends ConsumerWidget {
                         .setSetting(SettingKey.training3d, on ? null : 'off'),
                   ),
                 ),
+              if (ref.watch(board3dProvider).value ?? false)
+                SwitchListTile(
+                  title: Text(l10n.livingWorld),
+                  subtitle: Text(l10n.livingWorldHelp),
+                  value: ref.watch(livingWorldProvider).value ?? true,
+                  onChanged: (on) => unawaited(
+                    ref
+                        .read(databaseProvider)
+                        .setSetting(SettingKey.livingWorld, on ? null : 'off'),
+                  ),
+                ),
               ListTile(
                 title: Text(l10n.lookTitle),
                 subtitle: Text(l10n.lookHelp),

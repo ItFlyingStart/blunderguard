@@ -5,6 +5,7 @@ import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/features/board3d/board3d_settings.dart';
 import 'package:blunderguard/features/board3d/board_3d.dart';
 import 'package:blunderguard/features/board3d/board_camera.dart';
+import 'package:blunderguard/features/board3d/daylight.dart';
 import 'package:blunderguard/features/board3d/looks.dart';
 import 'package:blunderguard/l10n/app_localizations.dart';
 import 'package:dartchess/dartchess.dart';
@@ -125,9 +126,47 @@ void main() {
       promoteTo: 'Black queen',
     );
 
+    // Two fingers zoom in and out, and a button shows the whole board again.
+    final container = ProviderScope.containerOf(tester.element(board));
+    Future<void> pinch(double from, double to) async {
+      final middle = tester.getCenter(board);
+      final left = await tester.startGesture(middle - Offset(from, 0));
+      final right = await tester.startGesture(middle + Offset(from, 0));
+      for (var i = 1; i <= 8; i++) {
+        final far = Offset(from + (to - from) * i / 8, 0);
+        await left.moveTo(middle - far);
+        await right.moveTo(middle + far);
+        await frames(tester, 50);
+      }
+      await left.up();
+      await right.up();
+      await frames(tester, 200);
+    }
+
+    await pinch(40, 100);
+    expect(container.read(boardZoomProvider), greaterThan(1.5));
+    await tester.tap(find.byTooltip('Show the whole board'));
+    await frames(tester, 200);
+    expect(container.read(boardZoomProvider), 1);
+    await pinch(100, 60);
+    expect(container.read(boardZoomProvider), lessThan(0.9));
+    await tester.tap(find.byTooltip('Show the whole board'));
+    await frames(tester, 200);
+
+    // Every time of day, with the world at rest and moving.
+    for (final time in DayTime.values) {
+      await db.setSetting(SettingKey.dayTime, time.name);
+      await db.setSetting(
+        SettingKey.livingWorld,
+        time.index.isEven ? 'off' : null,
+      );
+      await frames(tester, 1200);
+      expect(failed, isFalse, reason: time.name);
+      expect(tester.takeException(), isNull, reason: time.name);
+    }
+
     // Every board and army loads and is drawn.
-    final looks = await ProviderScope.containerOf(tester.element(board))
-        .read(looksProvider.future);
+    final looks = await container.read(looksProvider.future);
     final count = max(looks.places.length, looks.armies.length);
     for (var i = 1; i < count; i++) {
       final army = looks.armies[i % looks.armies.length];

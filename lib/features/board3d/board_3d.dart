@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:chessground/chessground.dart' show Arrow, Circle, Shape;
 import 'package:dartchess/dartchess.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_scene/scene.dart' as s3;
 import 'package:intl/intl.dart' show toBeginningOfSentenceCase;
@@ -17,6 +18,7 @@ import '../sound/sounds.dart';
 import 'board3d_settings.dart';
 import 'board_camera.dart';
 import 'board_scene.dart';
+import 'daylight.dart';
 import 'looks.dart';
 
 /// A board in 3D. Tap a piece and then its destination; drag to look around,
@@ -48,7 +50,7 @@ class Board3D extends ConsumerStatefulWidget {
 }
 
 class _Board3DState extends ConsumerState<Board3D>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final _setting = ref.read(board3dProvider.notifier);
   late final _sounds = ref.read(soundsProvider.notifier);
   late final _motion = AnimationController(vsync: this)
@@ -58,6 +60,16 @@ class _Board3DState extends ConsumerState<Board3D>
     });
   final _view = s3.SceneViewController();
   Look? _look;
+  DayTime? _time;
+
+  /// Drives the world around the board, slowly enough to spare the battery.
+  Timer? _life;
+  bool _living = false;
+  final _clock = Stopwatch()..start();
+  Duration _touched = Duration.zero;
+  static const _beat = Duration(milliseconds: 50);
+  static const _rest = Duration(minutes: 3);
+
   BoardScene? _scene;
   BoardChanges? _changes;
 
@@ -79,33 +91,106 @@ class _Board3DState extends ConsumerState<Board3D>
   BoardCamera? _closeUp;
   bool _cinematic = false;
 
+  /// Flies from the whole world to the board when it opens.
+  late final _opening =
+      AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 2600),
+        )
+        ..value = 1
+        ..addListener(() => setState(() {}));
+
+  void _open() {
+    final motion = ref.read(boardMotionProvider).value;
+    if (motion != BoardMotion.standard && motion != BoardMotion.cinematic ||
+        MediaQuery.disableAnimationsOf(context)) {
+      return;
+    }
+    unawaited(_opening.forward(from: 0));
+  }
+
+  /// What the player sees. Taps use [_camera], but a touch ends the flight.
+  BoardCamera get _shown {
+    if (_opening.isCompleted) return _closeUp ?? _camera;
+    final away = 1 - Curves.easeInOutCubic.transform(_opening.value);
+    return BoardCamera(
+      side: widget.orientation,
+      degrees: _degrees + (32 - _degrees) * away,
+      turned: _turned + 38 * away,
+    ).zoomed(_zoom + (0.62 - _zoom) * away, _shift).$1;
+  }
+
   @override
   void initState() {
     super.initState();
     _aim();
-    ref.listenManual(
-      lookProvider,
-      fireImmediately: true,
-      (_, look) => look.whenOrNull(
-        data: (look) => unawaited(_load(look)),
-        error: (_, _) => widget.onUnavailable(),
-      ),
-    );
+    ref
+      ..listenManual(
+        lookProvider,
+        fireImmediately: true,
+        (_, look) => look.whenOrNull(
+          data: (_) => unawaited(_load()),
+          error: (_, _) => widget.onUnavailable(),
+        ),
+      )
+      ..listenManual(
+        dayTimeProvider,
+        fireImmediately: true,
+        (_, _) => unawaited(_load()),
+      )
+      ..listenManual(livingWorldProvider, fireImmediately: true, (_, living) {
+        _living = living.value ?? false;
+        _wake();
+      });
   }
 
-  Future<void> _load(Look look) async {
-    if (look == _look) return;
+  /// Lets the world move until nobody has touched the board for a while.
+  void _wake() {
+    _touched = _clock.elapsed;
+    final lives =
+        _living &&
+        _scene != null &&
+        TickerMode.valuesOf(context).enabled &&
+        !MediaQuery.disableAnimationsOf(context);
+    if (!lives) {
+      _life?.cancel();
+      _life = null;
+    } else {
+      _life ??= Timer.periodic(_beat, (_) => _tick());
+    }
+  }
+
+  void _tick() {
+    if (!SchedulerBinding.instance.framesEnabled) return;
+    if (_clock.elapsed - _touched > _rest) {
+      _life?.cancel();
+      _life = null;
+      return;
+    }
+    _scene?.tick(_clock.elapsedMicroseconds / 1e6);
+    _view.requestFrame(settleFrames: 1);
+  }
+
+  Future<void> _load() async {
+    final look = ref.read(lookProvider).value;
+    final chosen = ref.read(dayTimeProvider);
+    if (look == null || !chosen.hasValue) return;
+    final time = chosen.value ?? DayTime.at(DateTime.now());
+    if (look == _look && time == _time) return;
     _look = look;
+    _time = time;
     await _setting.starting();
     try {
-      final scene = await BoardScene.load(look);
+      final scene = await BoardScene.load(look, time);
       // The player may have left, or chosen something else by now.
-      if (!mounted || look != _look) return scene.dispose();
+      if (!mounted || look != _look || time != _time) return scene.dispose();
       _motion.stop();
       _scene?.dispose();
       setState(() => _scene = scene);
       _hear();
       _settle();
+      _wake();
+      _open();
       _proven?.cancel();
       _proven = Timer(const Duration(seconds: 3), _setting.started);
     } on Object {
@@ -118,6 +203,7 @@ class _Board3DState extends ConsumerState<Board3D>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _hear();
+    _wake();
   }
 
   /// The surroundings are only heard while this board is on screen.
@@ -126,13 +212,14 @@ class _Board3DState extends ConsumerState<Board3D>
     final visible = TickerMode.valuesOf(context).enabled;
     _sounds.surroundings(
       this,
-      visible && look?.place.model != null ? look!.place.id : null,
+      visible && look?.place.quiet == false ? look!.place.id : null,
     );
   }
 
   @override
   void didUpdateWidget(Board3D old) {
     super.didUpdateWidget(old);
+    _wake();
     if (old.orientation != widget.orientation) _aim();
     if (old.position.fen == widget.position.fen) return;
     _selected = null;
@@ -176,8 +263,10 @@ class _Board3DState extends ConsumerState<Board3D>
     // Leaving the board is not a failure to start.
     if (_proven?.isActive ?? false) unawaited(_setting.started());
     _proven?.cancel();
+    _life?.cancel();
     _sounds.surroundings(this, null);
     _motion.dispose();
+    _opening.dispose();
     _scene?.dispose();
     super.dispose();
   }
@@ -242,6 +331,8 @@ class _Board3DState extends ConsumerState<Board3D>
   }
 
   void _onScaleStart(ScaleStartDetails details) {
+    _wake();
+    _opening.value = 1;
     final at = details.pointerCount < 2
         ? null
         : _camera.groundAt(details.localFocalPoint, widget.size);
@@ -284,6 +375,8 @@ class _Board3DState extends ConsumerState<Board3D>
   });
 
   void _onTap(TapUpDetails details) {
+    _wake();
+    _opening.value = 1;
     // Nobody has to wait for a piece that is still on its way.
     if (_motion.isAnimating) {
       _motion.stop();
@@ -360,7 +453,7 @@ class _Board3DState extends ConsumerState<Board3D>
         });
       });
     final scene = _scene;
-    final camera = _closeUp ?? _camera;
+    final camera = _shown;
     return SizedBox.square(
       key: const ValueKey('board3d'),
       dimension: widget.size,
@@ -376,7 +469,7 @@ class _Board3DState extends ConsumerState<Board3D>
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: scene.look.place.sky,
+                        colors: scene.light.sky,
                       ),
                     ),
                   ),
@@ -400,7 +493,13 @@ class _Board3DState extends ConsumerState<Board3D>
                   child: ExcludeSemantics(
                     child: CustomPaint(
                       size: Size.square(widget.size),
-                      painter: _Coordinates(camera, widget.orientation),
+                      painter: _Coordinates(
+                        camera,
+                        widget.orientation,
+                        scene.look.place.frame.colour.computeLuminance() > 0.35
+                            ? AppColors.background
+                            : AppColors.lightSquare,
+                      ),
                       foregroundPainter: _Shapes(camera, widget.shapes),
                     ),
                   ),
@@ -434,10 +533,11 @@ class _Board3DState extends ConsumerState<Board3D>
 
 /// The letters and numbers on the edge, wherever the camera shows it.
 class _Coordinates extends CustomPainter {
-  const _Coordinates(this.camera, this.side);
+  const _Coordinates(this.camera, this.side, this.colour);
 
   final BoardCamera camera;
   final Side side;
+  final Color colour;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -453,7 +553,7 @@ class _Coordinates extends CustomPainter {
       text: TextSpan(
         text: text,
         style: TextStyle(
-          color: AppColors.lightSquare,
+          color: colour,
           fontSize: max(9, size.width / 38),
           fontWeight: FontWeight.bold,
         ),
@@ -469,7 +569,7 @@ class _Coordinates extends CustomPainter {
 
   @override
   bool shouldRepaint(_Coordinates old) =>
-      old.camera != camera || old.side != side;
+      old.camera != camera || old.side != side || old.colour != colour;
 }
 
 /// Arrows and circles that lie on the squares.

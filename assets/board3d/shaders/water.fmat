@@ -1,0 +1,72 @@
+// Moving water. The red of the vertex colours is the depth, from the shore.
+material {
+  name: "Water",
+  shading_model: lit,
+  culling: back,
+  blending: alpha,
+  parameters: [
+    { name: "shallow", type: vec4, default: [0.4, 0.9, 0.9, 1] },
+    { name: "deep", type: vec4, default: [0.05, 0.35, 0.5, 1] },
+    { name: "foam", type: vec4, default: [1, 1, 1, 1] },
+    { name: "time", type: float, default: 0 },
+    { name: "waves", type: float, default: 1 },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    float t = material_params.time;
+    vec3 at = vertex.world_position;
+    vertex.world_position.y += material_params.waves * vertex.color.r * 0.07 *
+        (sin(at.x * 0.9 + t * 0.9) + sin(at.z * 1.2 - t * 0.7));
+  }
+}
+
+fragment {
+  float Speck(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+  }
+
+  // Smooth noise from 0 to 1.
+  float Noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(Speck(i), Speck(i + vec2(1.0, 0.0)), f.x),
+               mix(Speck(i + vec2(0.0, 1.0)), Speck(i + vec2(1.0, 1.0)), f.x),
+               f.y);
+  }
+
+  float Ripples(vec2 p, float t) {
+    return Noise(p * 1.7 + vec2(t * 0.35, t * 0.2)) +
+           0.6 * Noise(p * 3.9 - vec2(t * 0.3, t * 0.45));
+  }
+
+  void Surface(inout MaterialInputs material) {
+    float t = material_params.time;
+    vec2 at = GetWorldPosition().xz;
+    float depth = GetVertexColor().r;
+    float here = Ripples(at, t);
+    vec2 slope = vec2(Ripples(at + vec2(0.12, 0.0), t) - here,
+                      Ripples(at + vec2(0.0, 0.12), t) - here);
+    // Two lines of foam roll onto the beach and slide back.
+    float reach = 0.05 * sin(t * 0.8 + Noise(at * 0.4) * 5.0);
+    float edge = depth + reach + (here - 0.8) * 0.09;
+    float roll = fract(depth * 3.2 + t * 0.09 + Noise(at * 0.5) * 0.5);
+    float foam = smoothstep(0.13, 0.04, edge) +
+        smoothstep(0.86, 0.97, roll) * smoothstep(0.6, 0.12, depth) *
+            smoothstep(0.55, 1.0, here) * material_params.waves;
+    float glint = smoothstep(1.12, 1.36, here) * 0.35;
+    foam = clamp(foam, 0.0, 1.0);
+    vec3 colour = mix(material_params.shallow.rgb, material_params.deep.rgb,
+                      smoothstep(0.05, 0.85, depth));
+    colour = mix(colour + glint * material_params.shallow.rgb,
+                 material_params.foam.rgb, foam * 0.9);
+    material.base_color =
+        vec4(colour, max(mix(0.5, 0.96, smoothstep(0.0, 0.5, depth)), foam));
+    material.normal = normalize(vec3(-slope.x * 0.9, 1.0, -slope.y * 0.9));
+    material.roughness = mix(0.12, 0.8, foam);
+  }
+}

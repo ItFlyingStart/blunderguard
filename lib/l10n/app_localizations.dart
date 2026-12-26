@@ -2380,6 +2380,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show the whole board'**
   String get wholeBoard;
+
+  /// No description provided for @dayTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get dayTimeTitle;
+
+  /// No description provided for @dayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time, select, morning{Morning} afternoon{Afternoon} sunset{Sunset} night{Night} other{Same as my clock}}'**
+  String dayTime(String time);
+
+  /// No description provided for @livingWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Living worlds'**
+  String get livingWorld;
+
+  /// No description provided for @livingWorldHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Water, leaves and animals move around the 3D board. Switch this off to save battery.'**
+  String get livingWorldHelp;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,46 @@
+// Scenery that stands still. The vertex colours hold the shade in corners and
+// the small differences in colour, which are worked out in Blender.
+material {
+  name: "Solid",
+  shading_model: lit,
+  culling: back,
+  parameters: [
+    { name: "colour", type: vec4, default: [1, 1, 1, 1] },
+    { name: "roughness", type: float, default: 0.9 },
+    { name: "metal", type: float, default: 0 },
+    { name: "grain", type: float, default: 0.16 },
+    { name: "size", type: float, default: 7 },
+    { name: "glow", type: float, default: 0 },
+  ],
+}
+
+fragment {
+  float Speck(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+  }
+
+  // Smooth noise from 0 to 1.
+  float Noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(Speck(i), Speck(i + vec2(1.0, 0.0)), f.x),
+               mix(Speck(i + vec2(0.0, 1.0)), Speck(i + vec2(1.0, 1.0)), f.x),
+               f.y);
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec4 shade = GetVertexColor();
+    highp vec3 at = GetWorldPosition();
+    float n = Noise((at.xz + at.y * vec2(0.7, 1.3)) * material_params.size);
+    vec3 colour = material_params.colour.rgb * shade.rgb *
+                  (1.0 + (n - 0.5) * 2.0 * material_params.grain);
+    material.base_color = vec4(colour, 1.0);
+    material.roughness = material_params.roughness;
+    material.metallic = material_params.metal;
+    material.occlusion = shade.a;
+    material.emissive = material_params.colour.rgb * material_params.glow;
+  }
+}

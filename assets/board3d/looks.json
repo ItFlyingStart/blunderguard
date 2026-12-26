@@ -1,219 +1,229 @@
 {
-  "places": [
-    {
-      "id": "classic",
-      "name": {"en": "Classic", "nl": "Klassiek"},
-      "light": "f3dfbc",
-      "dark": "a87850",
-      "frame": "24405a",
-      "last": "63b89f",
-      "mark": "1f8f79",
-      "sky": ["7d9db5", "2f4d66"],
-      "lamp": {"colour": "ffffff", "strength": 2.8, "ambient": 0.75}
-    },
-    {
-      "id": "spring",
-      "name": {"en": "Cherry blossom garden", "nl": "Bloesemtuin"},
-      "light": "f7e9e6",
-      "dark": "c08497",
-      "frame": "5b3a4a",
-      "last": "8fc79a",
-      "mark": "3d7a4f",
-      "sky": ["cfe6f2", "a9cfa4"],
-      "lamp": {"colour": "fff6ee", "strength": 2.6, "ambient": 0.8},
-      "colours": {"grass": "9ccb7d", "moss": "7fb569", "wood": "6b4a3a", "blossom": "f6b3c8", "petal": "fbd7e2", "water": "6fbfd8", "rock": "9aa0a3", "cloth": "c8463c", "glow": "ffd24a"}
-    },
-    {
-      "id": "summer",
-      "name": {"en": "Tropical beach", "nl": "Tropisch strand"},
-      "light": "f8ebcd",
-      "dark": "3fa7a8",
-      "frame": "7a5230",
-      "last": "f2a65a",
-      "mark": "0f5c63",
-      "sky": ["9fdcf0", "3fb6c9"],
-      "lamp": {"colour": "fff3d6", "strength": 2.8, "ambient": 0.8},
-      "colours": {"sand": "f0d9a4", "water": "2fb3c6", "foam": "f4fbfa", "wood": "8a5f3c", "leaf": "4fa653", "cloth": "f0654f", "rock": "a79f92"}
-    },
-    {
-      "id": "autumn",
-      "name": {"en": "Golden forest", "nl": "Gouden bos"},
-      "light": "f6e3bf",
-      "dark": "a8623a",
-      "frame": "4a2e22",
-      "last": "8fb58a",
-      "mark": "2f6b52",
-      "sky": ["e8cf9d", "b98a4e"],
-      "lamp": {"colour": "ffe9c7", "strength": 2.6, "ambient": 0.75},
-      "colours": {"grass": "b59a4f", "moss": "8d8a45", "wood": "5f4130", "amber": "e79a2f", "russet": "b8472a", "gold": "f0c24b", "foam": "efe6d4", "cloth": "c23b2c", "rock": "8f8a82"}
-    },
-    {
-      "id": "winter",
-      "name": {"en": "Winter kingdom", "nl": "Winterrijk"},
-      "light": "dbe8f2",
-      "dark": "6796ba",
-      "frame": "2c4358",
-      "last": "b39ddb",
-      "mark": "14506b",
-      "sky": ["c9dcea", "8fb0c8"],
-      "lamp": {"colour": "fff4e3", "strength": 2.3, "ambient": 0.75},
-      "colours": {"snow": "e6eef5", "rock": "7d8b9a", "pine": "2f6b57", "wood": "6e4a30", "ice": "8fd4ee", "glow": "ffb347"}
-    },
-    {
-      "id": "desert",
-      "name": {"en": "Ancient desert", "nl": "Oude woestijn"},
-      "light": "f7e2b8",
-      "dark": "c07f45",
-      "frame": "6b4026",
-      "last": "7fb7b2",
-      "mark": "1f6f78",
-      "sky": ["f2d9a6", "d9a55f"],
-      "lamp": {"colour": "fff0d0", "strength": 2.8, "ambient": 0.7},
-      "colours": {"sand": "e8c07d", "dune": "d9a863", "stone": "d8b98a", "rock": "b08a5e", "pine": "5f8f4e", "cloth": "b5532f"}
-    },
-    {
-      "id": "jungle",
-      "name": {"en": "Lost temple", "nl": "Verloren tempel"},
-      "light": "e6ecd2",
-      "dark": "5f8f6a",
-      "frame": "2f4236",
-      "last": "e0b34f",
-      "mark": "14523a",
-      "sky": ["9cc6a0", "3f6e4c"],
-      "lamp": {"colour": "fff8dc", "strength": 2.5, "ambient": 0.7},
-      "colours": {"grass": "4f8a48", "moss": "6ea34f", "leaf": "3f9150", "pine": "2c6e45", "wood": "5c4632", "stone": "a3a898", "rock": "6f7469", "cloth": "e2574c", "glow": "ffd24a"}
-    },
-    {
-      "id": "volcano",
-      "name": {"en": "Volcanic realm", "nl": "Vulkaanrijk"},
-      "light": "d9cfc7",
-      "dark": "8a5148",
-      "frame": "2a2427",
-      "last": "7fa6c9",
-      "mark": "123f5c",
-      "sky": ["6b3a33", "2b1f24"],
-      "lamp": {"colour": "ffd9b8", "strength": 2.7, "ambient": 0.7},
-      "colours": {"basalt": "4a4448", "rock": "635a5c", "glow": "ff6a1f"}
-    },
-    {
-      "id": "sky",
-      "name": {"en": "Floating islands", "nl": "Zwevende eilanden"},
-      "light": "f5f1e6",
-      "dark": "8fa9c9",
-      "frame": "55657e",
-      "last": "f0c36b",
-      "mark": "2b5a8c",
-      "sky": ["6fb2ea", "dbeefb"],
-      "lamp": {"colour": "ffffff", "strength": 2.6, "ambient": 0.8},
-      "colours": {"grass": "86c172", "rock": "9b8b7c", "stone": "e4ddcd", "cloud": "ffffff", "wood": "6b4a3a", "blossom": "f6b3c8"}
-    },
-    {
-      "id": "ocean",
-      "name": {"en": "Coral kingdom", "nl": "Koraalrijk"},
-      "light": "e3f1ec",
-      "dark": "4f9bb0",
-      "frame": "1f3f5c",
-      "last": "f5b971",
-      "mark": "0f4c66",
-      "sky": ["2f8fb8", "0f4f7d"],
-      "lamp": {"colour": "d9f3ff", "strength": 2.5, "ambient": 0.8},
-      "colours": {"sand": "cfd8b8", "rock": "5f7f8c", "coral": "ff7f6b", "coral2": "b06fd0", "cloth": "ffb14a", "pine": "3fa07a", "foam": "f7eadf", "wood": "6a5442", "glow": "ffd54a"}
-    },
-    {
-      "id": "zen",
-      "name": {"en": "Japanese garden", "nl": "Japanse tuin"},
-      "light": "f2ead8",
-      "dark": "9a8a6c",
-      "frame": "3c3a36",
-      "last": "8fb59b",
-      "mark": "3a6b4d",
-      "sky": ["d5e3da", "a5bda3"],
-      "lamp": {"colour": "fffaf0", "strength": 2.6, "ambient": 0.75},
-      "colours": {"gravel": "ded8ca", "grass": "8fae6c", "moss": "6f9a55", "stone": "a8a79f", "rock": "77787a", "wood": "5f4636", "maple": "d0402e", "russet": "e0692f", "leaf": "7fae52", "pine": "4d8a4a", "water": "5fa9b8", "blossom": "f6b3c8", "glow": "ffd98a"}
-    }
-  ],
-  "armies": [
-    {
-      "id": "classic",
-      "name": {"en": "Classic", "nl": "Klassiek"}
-    },
-    {
-      "id": "medieval",
-      "name": {"en": "Middle Ages", "nl": "Middeleeuwen"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}
-    },
-    {
-      "id": "vikings",
-      "name": {"en": "Vikings", "nl": "Vikingen"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}
-    },
-    {
-      "id": "china",
-      "name": {"en": "Imperial China", "nl": "Keizerlijk China"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6"}
-    },
-    {
-      "id": "greece",
-      "name": {"en": "Ancient Greece", "nl": "Oude Griekenland"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6", "glow": "38e0ff"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6", "glow": "ff8a2b"}
-    },
-    {
-      "id": "rome",
-      "name": {"en": "Ancient Rome", "nl": "Oude Rome"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}
-    },
-    {
-      "id": "andes",
-      "name": {"en": "The Andes", "nl": "De Andes"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "cloth": "c94f3d"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "cloth": "7a3f86"}
-    },
-    {
-      "id": "heaven",
-      "name": {"en": "Heavenly court", "nl": "Hemels hof"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6", "glow": "38e0ff"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6", "glow": "ff8a2b"}
-    },
-    {
-      "id": "stars",
-      "name": {"en": "Court of the stars", "nl": "Sterrenhof"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "glow": "38e0ff"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "glow": "ff8a2b"}
-    },
-    {
-      "id": "robots",
-      "name": {"en": "Robots", "nl": "Robots"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "glow": "38e0ff"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "glow": "ff8a2b"}
-    },
-    {
-      "id": "mechs",
-      "name": {"en": "Transforming mechs", "nl": "Mechs die veranderen"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "rock": "4a4f57", "glow": "38e0ff"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "rock": "1b2028", "glow": "ff8a2b"}
-    },
-    {
-      "id": "first",
-      "name": {"en": "First World War", "nl": "Eerste Wereldoorlog"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "cloth": "c94f3d", "glow": "38e0ff"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "cloth": "7a3f86", "glow": "ff8a2b"}
-    },
-    {
-      "id": "second",
-      "name": {"en": "Second World War", "nl": "Tweede Wereldoorlog"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "glow": "38e0ff"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "glow": "ff8a2b"}
-    },
-    {
-      "id": "animals",
-      "name": {"en": "Animals", "nl": "Dieren"},
-      "white": {"accent": "d99a2b", "metal": "b9c2cb", "foam": "f4efe6", "rock": "4a4f57", "cloth": "c94f3d", "glow": "38e0ff"},
-      "black": {"accent": "a23b3b", "metal": "77828e", "foam": "d8d2c6", "rock": "1b2028", "cloth": "7a3f86", "glow": "ff8a2b"}
-    }
-  ]
+ "places": [
+  {
+   "id": "classic",
+   "name": {"en": "Classic", "nl": "Klassiek"},
+   "light": "ead3a8",
+   "dark": "8a5a36",
+   "last": "63b89f",
+   "mark": "1f8f79",
+   "sky": ["5b7488", "1f3342"],
+   "lamp": {"colour": "fff0d8", "strength": 2.6, "ambient": 0.8},
+   "board": {"kind": "wood", "light": "c9a873", "dark": "5e3a22", "rough": 0.38},
+   "frame": {"kind": "wood", "colour": "5a3823", "vein": "3a2214", "trim": "d0aa5c"},
+   "quiet": true,
+   "air": {"count": 70, "size": 0.03, "colour": "ffe9bf", "speed": 0.05, "swing": 0.5, "twinkle": 1, "height": 4},
+   "glow": {"strength": 1.6}
+  },
+  {
+   "id": "spring",
+   "name": {"en": "Cherry blossom garden", "nl": "Bloesemtuin"},
+   "light": "f6ebe4",
+   "dark": "b98292",
+   "last": "8fc79a",
+   "mark": "3d7a4f",
+   "sky": ["bfe0f2", "f6dfe6"],
+   "lamp": {"colour": "fff3e4", "strength": 2.9, "ambient": 0.85},
+   "board": {"kind": "marble", "light": "e2c9cb", "dark": "8f5669", "rough": 0.4},
+   "frame": {"kind": "wood", "colour": "6e3b34", "vein": "4a2622", "trim": "e2b765"},
+   "water": {"shallow": "8fd6d2", "deep": "2f7f92", "foam": "ffffff", "waves": 0.25},
+   "air": {"count": 190, "size": 0.085, "colour": "f7b9cd", "other": "fde3ea", "speed": 0.34, "swing": 0.6, "flutter": 1, "leaf": 1, "height": 5},
+   "glow": {"strength": 1.4},
+   "movers": [
+    {"model": "koi", "count": 6, "at": [7.9, -4.0], "radius": 0.85, "height": -0.335, "speed": 0.35, "size": 0.62},
+    {"model": "butterfly", "count": 6, "radius": 7.2, "height": 0.55, "speed": 0.12, "size": 1, "bob": 0.22, "flap": 0.12, "wander": 0.7}
+   ]
+  },
+  {
+   "id": "summer",
+   "name": {"en": "Tropical beach", "nl": "Tropisch strand"},
+   "light": "f7e8c8",
+   "dark": "3b9a9c",
+   "last": "f2a65a",
+   "mark": "0f5c63",
+   "sky": ["8fd3ee", "d9f1f2"],
+   "lamp": {"colour": "fff0cf", "strength": 3.2, "ambient": 0.85},
+   "board": {"kind": "stone", "light": "e2c899", "dark": "2a7c82", "rough": 0.5},
+   "frame": {"kind": "wood", "colour": "8a5c36", "vein": "5d3b22", "trim": "e8bd62"},
+   "water": {"shallow": "7fe3d8", "deep": "1583a8", "foam": "ffffff", "waves": 1},
+   "air": {"count": 60, "size": 0.03, "colour": "fffbe0", "speed": 0.06, "swing": 0.8, "twinkle": 1, "height": 3},
+   "glow": {"strength": 1.2},
+   "movers": [
+    {"model": "boat", "count": 4, "radius": 11.6, "height": -0.3, "speed": 0.022, "size": 0.95, "bob": 0.04, "roll": 0.06},
+    {"model": "gull", "count": 6, "radius": 11.5, "height": 2.4, "speed": 0.09, "size": 1.25, "bob": 0.3, "flap": 0.16, "wander": 0.9},
+    {"model": "crab", "count": 4, "at": [5.8, 1.4], "radius": 0.8, "height": -0.2, "speed": 0.5, "size": 0.85, "way": "pace"}
+   ]
+  },
+  {
+   "id": "autumn",
+   "name": {"en": "Golden forest", "nl": "Gouden bos"},
+   "light": "f3dfb8",
+   "dark": "9c5a34",
+   "last": "8fb58a",
+   "mark": "2f6b52",
+   "sky": ["f0d9a8", "d9a567"],
+   "lamp": {"colour": "ffdfae", "strength": 3.1, "ambient": 0.75},
+   "board": {"kind": "wood", "light": "d9b57c", "dark": "6e3a20", "rough": 0.45},
+   "frame": {"kind": "wood", "colour": "4e2f20", "vein": "331d13", "trim": "d99a3e"},
+   "water": {"shallow": "8fb5a4", "deep": "3a6a6c", "foam": "fff6e0", "waves": 0.25},
+   "air": {"count": 150, "size": 0.12, "colour": "f0a63c", "other": "cf5a2c", "speed": 0.42, "swing": 0.7, "flutter": 1, "leaf": 1, "height": 5},
+   "glow": {"strength": 1.6},
+   "movers": [
+    {"model": "butterfly", "count": 4, "radius": 7.4, "height": 0.6, "speed": 0.1, "size": 1, "bob": 0.25, "flap": 0.12, "wander": 0.8}
+   ]
+  },
+  {
+   "id": "winter",
+   "name": {"en": "Winter kingdom", "nl": "Winterrijk"},
+   "light": "e2edf5",
+   "dark": "5f8fb4",
+   "last": "b39ddb",
+   "mark": "14506b",
+   "sky": ["b7d3e6", "e8eff6"],
+   "lamp": {"colour": "fff1de", "strength": 2.5, "ambient": 0.8},
+   "board": {"kind": "ice", "light": "b9d6e8", "dark": "3b6c94", "rough": 0.35},
+   "frame": {"kind": "stone", "colour": "40586e", "vein": "2c4054", "trim": "d5e6f2"},
+   "water": {"shallow": "bfe4f2", "deep": "6fb2d2", "foam": "f4fafd", "waves": 0},
+   "veil": {"colour": "6ff0b8", "speed": 0.12, "streaks": [3.4, 0.25], "light": 0.6, "opacity": 0.4, "night": 2.2},
+   "air": {"count": 260, "size": 0.05, "colour": "ffffff", "speed": 0.4, "swing": 0.5, "height": 6},
+   "glow": {"strength": 1.8},
+   "movers": [
+    {"model": "bird", "count": 5, "radius": 11.5, "height": 2.6, "speed": 0.07, "size": 1.1, "bob": 0.3, "flap": 0.16, "wander": 0.8}
+   ]
+  },
+  {
+   "id": "desert",
+   "name": {"en": "Ancient desert", "nl": "Oude woestijn"},
+   "light": "f3dcae",
+   "dark": "b87a42",
+   "last": "7fb7b2",
+   "mark": "1f6f78",
+   "sky": ["f3dcae", "e9b878"],
+   "lamp": {"colour": "ffe9c2", "strength": 3.3, "ambient": 0.7},
+   "board": {"kind": "stone", "light": "dcbb84", "dark": "8f5a30", "rough": 0.6},
+   "frame": {"kind": "stone", "colour": "9c6b3d", "vein": "7a4f2a", "trim": "e6b850"},
+   "water": {"shallow": "7fd0b8", "deep": "2f8a84", "foam": "fff3d8", "waves": 0.2},
+   "air": {"count": 120, "size": 0.04, "colour": "f7dca6", "speed": 0.08, "swing": 1.6, "height": 1.6},
+   "glow": {"strength": 1.4},
+   "movers": [
+    {"model": "vulture", "count": 4, "radius": 12, "height": 2.8, "speed": 0.06, "size": 1.4, "bob": 0.2, "flap": 0.05, "wander": 0.7}
+   ]
+  },
+  {
+   "id": "jungle",
+   "name": {"en": "Lost temple", "nl": "Verloren tempel"},
+   "light": "e2e6c8",
+   "dark": "557f5c",
+   "last": "e0b34f",
+   "mark": "14523a",
+   "sky": ["a9cf9f", "dfe8bf"],
+   "lamp": {"colour": "fff2c8", "strength": 2.9, "ambient": 0.7},
+   "board": {"kind": "stone", "light": "c2c8a4", "dark": "375a42", "rough": 0.55},
+   "frame": {"kind": "stone", "colour": "5c6452", "vein": "434a3c", "trim": "c9a04a"},
+   "water": {"shallow": "7fcfb0", "deep": "2a7a6c", "foam": "f4fff8", "waves": 0.3},
+   "veil": {"colour": "e6fbff", "speed": 1.5, "streaks": [9, 0.7], "light": 0.2, "opacity": 0.8},
+   "air": {"count": 90, "size": 0.06, "colour": "e9ff8a", "other": "bff7a0", "speed": 0.05, "swing": 0.9, "twinkle": 1, "height": 2.4, "light": 1.5},
+   "glow": {"colour": "5fffc8", "strength": 1.8},
+   "movers": [
+    {"model": "parrot", "count": 4, "radius": 10.6, "height": 2.2, "speed": 0.1, "size": 1.1, "bob": 0.3, "flap": 0.2, "wander": 0.8},
+    {"model": "butterfly", "count": 6, "radius": 7.0, "height": 0.6, "speed": 0.1, "size": 1.1, "bob": 0.25, "flap": 0.12, "wander": 0.7}
+   ]
+  },
+  {
+   "id": "volcano",
+   "name": {"en": "Volcanic realm", "nl": "Vulkaanrijk"},
+   "light": "d8c8bd",
+   "dark": "7a4238",
+   "last": "7fa6c9",
+   "mark": "123f5c",
+   "sky": ["8a4030", "2f1c1f"],
+   "lamp": {"colour": "ffd9bd", "strength": 3.4, "ambient": 1.7},
+   "board": {"kind": "cracked", "light": "a68f86", "dark": "3f2422", "rough": 0.5},
+   "frame": {"kind": "cracked", "colour": "3b3236", "vein": "8a3516", "trim": "7f6f68"},
+   "molten": {"colour": "ff5a14", "strength": 2.4},
+   "veil": {"colour": "6a5a5c", "speed": -0.35, "streaks": [1.1, 0.9], "opacity": 0.5},
+   "air": {"count": 150, "size": 0.045, "colour": "ffb04a", "other": "ff6a1c", "speed": -0.45, "swing": 0.5, "twinkle": 0.6, "height": 4, "light": 2},
+   "glow": {"strength": 2.2, "colour": "ff8a3c"},
+   "movers": [
+    {"model": "bird", "count": 4, "radius": 11.8, "height": 2.8, "speed": 0.08, "size": 1.1, "bob": 0.3, "flap": 0.18, "wander": 0.8}
+   ]
+  },
+  {
+   "id": "sky",
+   "name": {"en": "Floating islands", "nl": "Zwevende eilanden"},
+   "light": "f6f1e4",
+   "dark": "86a5cc",
+   "last": "f0c36b",
+   "mark": "2b5a8c",
+   "sky": ["6fb6ee", "e2f2fc"],
+   "lamp": {"colour": "fff8ea", "strength": 2.8, "ambient": 0.9},
+   "board": {"kind": "marble", "light": "d5cdbb", "dark": "53779f", "rough": 0.35},
+   "frame": {"kind": "marble", "colour": "e6dfd0", "vein": "b9b2a4", "trim": "e2b85a"},
+   "water": {"shallow": "8fd6e8", "deep": "3f93b8", "foam": "ffffff", "waves": 0.2},
+   "veil": {"colour": "f2fbff", "speed": 1.3, "streaks": [9, 0.6], "light": 0.2, "opacity": 0.8},
+   "air": {"count": 80, "size": 0.04, "colour": "fffbe6", "speed": 0.05, "swing": 0.7, "twinkle": 1, "height": 3},
+   "glow": {"strength": 1.4},
+   "movers": [
+    {"model": "cloud", "count": 9, "radius": 13.5, "height": -2.6, "speed": 0.018, "size": 1.6, "bob": 0.12},
+    {"model": "bird", "count": 7, "radius": 9.5, "height": 1.6, "speed": 0.1, "size": 1, "bob": 0.3, "flap": 0.16, "wander": 0.8},
+    {"model": "balloon", "count": 2, "radius": 12.6, "height": 0.6, "speed": 0.012, "size": 1.25, "bob": 0.25}
+   ]
+  },
+  {
+   "id": "ocean",
+   "name": {"en": "Coral kingdom", "nl": "Koraalrijk"},
+   "light": "dff0e8",
+   "dark": "418fa6",
+   "last": "f5b971",
+   "mark": "0f4c66",
+   "sky": ["3aa0c6", "0f4a78"],
+   "lamp": {"colour": "d6f4ff", "strength": 2.7, "ambient": 0.85},
+   "board": {"kind": "marble", "light": "a9d3cc", "dark": "23627c", "rough": 0.4},
+   "frame": {"kind": "stone", "colour": "3b5a70", "vein": "294457", "trim": "f0c465"},
+   "veil": {"colour": "bff2ff", "speed": 0.1, "streaks": [1.6, 0.05], "opacity": 0.22, "light": 0.4},
+   "air": {"count": 170, "size": 0.05, "colour": "dff8ff", "other": "aee6f6", "speed": -0.35, "swing": 0.25, "height": 5},
+   "glow": {"strength": 1.6},
+   "movers": [
+    {"model": "goldfish", "count": 14, "radius": 8.4, "height": 0.8, "speed": 0.1, "size": 1.1, "bob": 0.25, "wander": 0.55, "school": true},
+    {"model": "bluefish", "count": 14, "radius": 9.8, "height": 1.5, "speed": -0.08, "size": 1, "bob": 0.3, "wander": 0.55, "school": true},
+    {"model": "turtle", "count": 2, "radius": 9.4, "height": 1.3, "speed": 0.05, "size": 1.4, "bob": 0.3, "flap": 0.18},
+    {"model": "jelly", "count": 6, "radius": 10.4, "height": 1.6, "speed": 0.015, "size": 1.2, "bob": 0.5}
+   ]
+  },
+  {
+   "id": "zen",
+   "name": {"en": "Japanese garden", "nl": "Japanse tuin"},
+   "light": "f1e8d4",
+   "dark": "93805f",
+   "last": "8fb59b",
+   "mark": "3a6b4d",
+   "sky": ["cfe3dc", "eef2e2"],
+   "lamp": {"colour": "fff6e2", "strength": 2.8, "ambient": 0.8},
+   "board": {"kind": "wood", "light": "d6c39c", "dark": "6a5638", "rough": 0.45},
+   "frame": {"kind": "wood", "colour": "40322a", "vein": "2a201b", "trim": "b79a5e"},
+   "water": {"shallow": "8fcfc4", "deep": "35787c", "foam": "ffffff", "waves": 0.25},
+   "air": {"count": 90, "size": 0.1, "colour": "e0563c", "other": "f09a4c", "speed": 0.32, "swing": 0.6, "flutter": 1, "leaf": 1, "height": 4.5},
+   "glow": {"strength": 1.6},
+   "movers": [
+    {"model": "koi", "count": 6, "at": [-8.7, -6.7], "radius": 1.0, "height": -0.335, "speed": 0.3, "size": 0.68},
+    {"model": "crane", "count": 3, "radius": 11.4, "height": 2.5, "speed": 0.07, "size": 1.5, "bob": 0.3, "flap": 0.18, "wander": 0.8}
+   ]
+  }
+ ],
+ "armies": [
+  {"id": "classic", "name": {"en": "Classic", "nl": "Klassiek"}},
+  {"id": "medieval", "name": {"en": "Middle Ages", "nl": "Middeleeuwen"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}},
+  {"id": "vikings", "name": {"en": "Vikings", "nl": "Vikingen"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}},
+  {"id": "china", "name": {"en": "Imperial China", "nl": "Keizerlijk China"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6"}},
+  {"id": "greece", "name": {"en": "Ancient Greece", "nl": "Oude Griekenland"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6", "glow": "ff8a2b"}},
+  {"id": "rome", "name": {"en": "Ancient Rome", "nl": "Oude Rome"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}},
+  {"id": "andes", "name": {"en": "The Andes", "nl": "De Andes"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "cloth": "c94f3d"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "cloth": "7a3f86"}},
+  {"id": "heaven", "name": {"en": "Heavenly court", "nl": "Hemels hof"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6", "glow": "ff8a2b"}},
+  {"id": "stars", "name": {"en": "Court of the stars", "nl": "Sterrenhof"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "glow": "ff8a2b"}},
+  {"id": "robots", "name": {"en": "Robots", "nl": "Robots"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "glow": "ff8a2b"}},
+  {"id": "mechs", "name": {"en": "Transforming mechs", "nl": "Mechs die veranderen"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "rock": "4a4f57", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "rock": "1b2028", "glow": "ff8a2b"}},
+  {"id": "first", "name": {"en": "First World War", "nl": "Eerste Wereldoorlog"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "cloth": "c94f3d", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "cloth": "7a3f86", "glow": "ff8a2b"}},
+  {"id": "second", "name": {"en": "Second World War", "nl": "Tweede Wereldoorlog"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "glow": "ff8a2b"}},
+  {"id": "animals", "name": {"en": "Animals", "nl": "Dieren"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "foam": "f4efe6", "rock": "4a4f57", "cloth": "c94f3d", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "foam": "d8d2c6", "rock": "1b2028", "cloth": "7a3f86", "glow": "ff8a2b"}}
+ ]
 }

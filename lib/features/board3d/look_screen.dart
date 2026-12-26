@@ -7,6 +7,8 @@ import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
+import 'board3d_settings.dart';
+import 'daylight.dart';
 import 'looks.dart';
 
 /// Pictures of every board and army to choose from.
@@ -29,6 +31,7 @@ class LookScreen extends ConsumerWidget {
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  const _LightChoice(),
                   ..._section(
                     context,
                     l10n.lookPlace,
@@ -92,6 +95,49 @@ class LookScreen extends ConsumerWidget {
     ),
     const SizedBox(height: 24),
   ];
+}
+
+/// The time of day around the board.
+class _LightChoice extends ConsumerWidget {
+  const _LightChoice();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final chosen = ref.watch(dayTimeProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.dayTimeTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final time in [...DayTime.values, null])
+              ChoiceChip(
+                label: Text(l10n.dayTime(time?.name ?? followClock)),
+                selected: chosen.hasValue && chosen.value == time,
+                onSelected: (_) => unawaited(
+                  ref
+                      .read(databaseProvider)
+                      .setSetting(
+                        SettingKey.dayTime,
+                        time?.name ?? followClock,
+                      ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 24),
+      ],
+    );
+  }
 }
 
 class _Choice extends StatelessWidget {

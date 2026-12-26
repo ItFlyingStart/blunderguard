@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../data/database.dart';
 import 'board_camera.dart';
+import 'daylight.dart';
 
 enum BoardMotion {
   off(Duration.zero),
@@ -63,6 +64,27 @@ final boardMotionProvider = StreamProvider<BoardMotion>(
       .watch(databaseProvider)
       .watchSetting(SettingKey.boardMotion)
       .map((name) => BoardMotion.values.asNameMap()[name] ?? .standard),
+);
+
+/// The time of day around the board; null follows the clock.
+final dayTimeProvider = StreamProvider<DayTime?>(
+  (ref) => ref
+      .watch(databaseProvider)
+      .watchSetting(SettingKey.dayTime)
+      .map(
+        (name) => name == followClock
+            ? null
+            : DayTime.values.asNameMap()[name] ?? DayTime.afternoon,
+      ),
+);
+const followClock = 'clock';
+
+/// Whether water, leaves and animals move while nothing happens on the board.
+final livingWorldProvider = StreamProvider<bool>(
+  (ref) => ref
+      .watch(databaseProvider)
+      .watchSetting(SettingKey.livingWorld)
+      .map((saved) => saved != 'off'),
 );
 
 /// Whether the 3D board also shows training and replays. Only matters when it

@@ -79,7 +79,7 @@ hooks:
         point_shadows: false
         spot_shadows: false
         pcss_shadows: false
-        bilinear_shadows: false
+        bilinear_shadows: true
         variance_shadows: false
         shadow_transmission: false
       material_features:

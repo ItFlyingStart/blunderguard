@@ -6,7 +6,8 @@ Everything in the app that is not our own code.
 |---|---|---|---|
 | App icon | Drawn for Blunder Guard: `art/icon.svg` | GPL-3.0 | `android/app/src/main/res`, `store/` |
 | Pictures and badge | Modelled and rendered for Blunder Guard in Blender 5.3: `art/render_art.py` | GPL-3.0 | `assets/images/` |
-| 3D boards and armies | Modelled for Blunder Guard in Blender 5.3: `art/export_board3d.py`, `places.py`, `armies.py` | GPL-3.0 | `assets/board3d/` |
+| 3D boards and armies | Modelled for Blunder Guard in Blender 5.3: `art/export_board3d.py`, `nature.py`, `places.py`, `armies.py` | GPL-3.0 | `assets/board3d/` |
+| Shaders of the 3D board | Written for Blunder Guard | GPL-3.0 | `assets/board3d/shaders/` |
 | Pictures of the boards and armies | Rendered from those models: `art/render_looks.py` | GPL-3.0 | `assets/images/board3d/` |
 | Sounds, surroundings and music | Calculated for Blunder Guard, without recordings or samples: `art/sounds.py` | GPL-3.0 | `assets/sounds/` |
 | Chess pieces (`cburnett`) | Colin M.L. Burnett, by way of chessground 11.1.2 | GPL-2.0 or later | Package asset |

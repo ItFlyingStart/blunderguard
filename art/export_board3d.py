@@ -1,7 +1,7 @@
 """Models everything on the 3D board, with few enough faces for a phone.
 
 Usage: blender -b --factory-startup -P art/export_board3d.py -- NAME out.glb
-NAME is classic, an army in armies.py or a place in places.py.
+NAME is classic, an army in armies.py or place_ and a place in places.py.
 
 One square is one unit wide. Every piece stands on the origin; the app adds the
 materials, places the pieces and draws the board itself.
@@ -110,6 +110,10 @@ def classic():
         piece.name = piece.data.name = shape.__name__
         piece.scale = (SCALE,) * 3
         bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        # Every piece stands on the board, also one whose first part was moved.
+        low = min(v.co.z for v in piece.data.vertices)
+        for vertex in piece.data.vertices:
+            vertex.co.z -= low
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38))
         piece.data.uv_layers.new() if not piece.data.uv_layers else None
         piece.data.calc_loop_triangles()
@@ -118,14 +122,15 @@ def classic():
 
 if name == "classic":
     classic()
-elif name in places.PLACES:
-    places.build(name)
-    figures.join(name, angle=20)
-    places.check()
+elif name.startswith("place_"):
+    places.build(name.removeprefix("place_"))
 else:
     for role, build in ARMIES[name].items():
         build()
         figures.join(role, SCALE)
 
 bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_apply=True, export_animations=False,
-                          export_texcoords=False, export_yup=True)
+                          export_texcoords=False, export_yup=True,
+                          **({"export_vertex_color": "ACTIVE"} if name.startswith("place_") else {}))
+count = sum(len(p.vertices) - 2 for t in bpy.data.objects for p in t.data.polygons)
+print("MODEL", name, count, "triangles in", len(bpy.data.objects), "things, stored", sum(len(m.vertices) for m in bpy.data.meshes if m.users), "points")

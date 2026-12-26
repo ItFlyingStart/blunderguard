@@ -8,7 +8,9 @@ import 'package:vector_math/vector_math.dart' as vm;
 import '../../app/theme.dart';
 import '../board/board_changes.dart';
 import 'board_camera.dart';
+import 'daylight.dart';
 import 'looks.dart';
+import 'world.dart';
 
 /// The geometry of a model for each slot, which is a part with its own colour.
 typedef _Parts = Map<String, s3.Geometry>;
@@ -21,56 +23,101 @@ final _features = s3.SceneFeatures.define(const {s3.SceneFeature.shadows});
 
 /// Everything on the 3D board. It only shows positions and knows no rules.
 class BoardScene {
-  BoardScene._(this.look, this._armies, _Parts scenery) {
-    final tile = s3.CuboidGeometry(vm.Vector3(1, 0.1, 1));
-    for (final square in Square.values) {
-      final node = _tiles[square] = s3.Node(
-        mesh: s3.Mesh(tile, _tileMaterial(square)),
-      )..position = squareCentre(square) + vm.Vector3(0, -0.05, 0);
-      scene.add(node);
+  BoardScene._(this.look, this.light, this._armies, this._world) {
+    for (final (material, light) in [(_light, true), (_dark, false)]) {
+      final tiles = s3.InstancedMesh(geometry: _tile, material: material);
+      for (final square in Square.values) {
+        if ((square.file + square.rank).isOdd == light) {
+          tiles.addInstance(vm.Matrix4.translation(squareCentre(square)));
+        }
+      }
+      _level(tiles);
     }
+    for (var i = 0; i < 32; i++) {
+      _shades.addInstance(_nowhere);
+    }
+    _level(_shades);
     scene
       ..features = _features
-      ..add(
-        s3.Node(
-          mesh: s3.Mesh(
-            s3.CuboidGeometry(vm.Vector3(8.7, 0.3, 8.7)),
-            _paint(look.place.frame, roughness: 0.4, metal: 0.2),
-          ),
-        )..position = vm.Vector3(0, -0.17, 0),
+      ..add(_world.node)
+      ..environmentIntensity = light.ambient
+      ..skyEnvironment = s3.SkyEnvironment(
+        s3.GradientSkySource(
+          zenithColor: linear(light.sky.first).xyz * 0.8,
+          horizonColor: linear(light.sky.last).xyz * 0.75,
+          groundColor: linear(light.sky.last).xyz * 0.3,
+          sunDirection: -light.direction,
+          sunColor: linear(light.lamp).xyz,
+          sunSharpness: 60,
+        ),
+        faceResolution: 64,
+        equirectWidth: 256,
       )
-      ..environmentIntensity = look.place.ambient
       ..directionalLight = s3.DirectionalLight(
-        direction: vm.Vector3(-0.5, -1, -0.4),
-        intensity: look.place.strength,
+        direction: light.direction,
+        intensity: light.strength,
         castsShadow: true,
         shadowCascadeCount: 1,
-        shadowMaxDistance: 40,
+        shadowMaxDistance: 34,
+        shadowMapResolution: 2048,
+        shadowSoftness: 0.05,
+        // Only the pieces move their shadows; see [_follow].
+        shadowRefreshMode: s3.ShadowRefreshMode.onDemand,
+        shadowFilter: s3.DirectionalShadowFilter.bilinearPcf,
       );
-    scene.directionalLight!.setColor(look.place.lamp.toRgba());
-    if (scenery.isNotEmpty) {
-      scene.add(s3.Node(mesh: _mesh(scenery, look.place.colours)));
-    }
+    scene.directionalLight!.setColor(light.lamp.toRgba());
+    // Lamps, lava and magic shine a little beyond their edges.
+    scene.postProcess.bloom
+      ..enabled = true
+      ..threshold = 1.1
+      ..intensity = 0.12;
   }
 
   /// Throws when this device cannot draw in 3D.
-  static Future<BoardScene> load(Look look) async {
+  static Future<BoardScene> load(Look look, DayTime time) async {
     await s3.Scene.initializeStaticResources();
     final armies = {
       for (final army in {look.white, look.black})
         army.id: await _parts(army.model),
     };
-    return BoardScene._(
-      look,
-      {
-        Side.white: _army(armies[look.white.id]!, look.white, Side.white),
-        Side.black: _army(armies[look.black.id]!, look.black, Side.black),
-      },
-      switch (look.place.model) {
-        final model? => (await _parts(model)).values.single,
-        null => const {},
-      },
-    );
+    final light = DayLight(look.place, time);
+    return BoardScene._(look, light, {
+      Side.white: _army(armies[look.white.id]!, look.white, Side.white),
+      Side.black: _army(armies[look.black.id]!, look.black, Side.black),
+    }, await World.load(look.place, light));
+  }
+
+  /// A square with a sloping edge, whose top is at height 0.
+  static s3.Geometry _bevelled() {
+    const edge = 0.028;
+    final builder = s3.GeometryBuilder(deduplicate: false);
+    void face(vm.Vector3 normal, List<vm.Vector3> corners) {
+      builder.normal(normal.normalized());
+      final [a, b, c, d] = [for (final p in corners) builder.addVertex(p)];
+      builder
+        ..addTriangle(a, b, c)
+        ..addTriangle(a, c, d);
+    }
+
+    const inner = 0.5 - edge;
+    face(vm.Vector3(0, 1, 0), [
+      vm.Vector3(-inner, 0, inner),
+      vm.Vector3(inner, 0, inner),
+      vm.Vector3(inner, 0, -inner),
+      vm.Vector3(-inner, 0, -inner),
+    ]);
+    for (var i = 0; i < 4; i++) {
+      final turn = vm.Matrix4.rotationY(i * pi / 2);
+      vm.Vector3 at(double x, double y, double z) =>
+          turn.transformed3(vm.Vector3(x, y, z));
+      face(at(0, 1, 1), [
+        at(-0.5, -edge, 0.5),
+        at(0.5, -edge, 0.5),
+        at(inner, 0, inner),
+        at(-inner, 0, inner),
+      ]);
+    }
+    return builder.build();
   }
 
   /// The parts of every model in a file, whose nodes are named model_slot.
@@ -122,12 +169,20 @@ class BoardScene {
       };
 
   final Look look;
+  final DayLight light;
+  final World _world;
   final scene = s3.Scene();
   final Map<Side, Map<Role, _Figure>> _armies;
-  final _tiles = <Square, s3.Node>{};
+  final s3.Geometry _tile = _bevelled();
+
+  /// Squares with another colour lie just over the normal ones.
+  final _coloured = <s3.Node>[];
   final _pieces = <Square, s3.Node>{};
+
+  /// The soft shade under each piece, which stays on the board.
+  late final _shades = s3.InstancedMesh(geometry: _shade, material: _dim);
+  final _shaded = <s3.Node, int>{};
   final _marks = <s3.Node>[];
-  Map<Square, s3.Material> _coloured = const {};
 
   /// The chosen piece, which floats a little.
   Square? _lifted;
@@ -142,12 +197,23 @@ class BoardScene {
     ..roughnessFactor = roughness
     ..metallicFactor = metal;
 
-  late final _light = _paint(look.place.light);
-  late final _dark = _paint(look.place.dark);
-  late final _last = _paint(look.place.last);
-  final _selected = _paint(AppColors.gold);
-  final _check = _paint(AppColors.mistake);
-  late final _mark = _paint(look.place.mark);
+  s3.FmatMaterial _square(Color colour, Color vein, [double glow = 0]) =>
+      boardMaterial(
+        colour,
+        vein: vein,
+        kind: look.place.board.kind,
+        roughness: look.place.board.roughness,
+        glow: glow,
+      );
+
+  late final _light = _square(look.place.light, look.place.board.light);
+  late final _dark = _square(look.place.dark, look.place.board.dark);
+  late final _last = _square(look.place.last, look.place.last, 0.06);
+  late final _selected = _square(AppColors.gold, AppColors.gold, 0.22);
+  late final _check = _square(AppColors.mistake, AppColors.mistake, 0.3);
+  late final _mark = _paint(look.place.mark)
+    ..setEmissiveColor(look.place.mark.toRgba())
+    ..emissiveStrength = 0.25;
   late final _light3d = _slot('glow', AppColors.gold, false);
   final _dot = s3.CylinderGeometry(
     topRadius: 0.15,
@@ -156,8 +222,18 @@ class BoardScene {
   );
   final _ring = s3.TorusGeometry(radius: 0.44, tubeRadius: 0.035);
 
-  s3.Material _tileMaterial(Square square) =>
-      (square.file + square.rank).isOdd ? _light : _dark;
+  /// Adds many things in one go that lie flat, so that they throw no shadow.
+  void _level(s3.InstancedMesh mesh) => scene.add(
+    s3.Node()
+      ..addComponent(s3.InstancedMeshComponent(mesh))
+      ..shadowCastingMode = s3.ShadowCastingMode.off
+      ..frustumCulled = false,
+  );
+  static final _nowhere = vm.Matrix4.compose(
+    vm.Vector3(0, -1, 0),
+    vm.Quaternion.identity(),
+    vm.Vector3.all(0.001),
+  );
 
   static vm.Quaternion _turned(double angle) =>
       vm.Quaternion.axisAngle(vm.Vector3(0, 1, 0), angle);
@@ -173,13 +249,66 @@ class BoardScene {
 
   void _put(Square square, Piece piece) {
     final node = _pieces[square] = _piece(piece, square);
+    _shaded[node] = _shaded.length;
     scene.add(node);
+    _follow(node);
+  }
+
+  static final s3.Geometry _shade = () {
+    const n = 20;
+    final builder = s3.GeometryBuilder(deduplicate: false)
+      ..normal(vm.Vector3(0, 1, 0))
+      ..color(vm.Vector4(1, 1, 1, 1));
+    final middle = builder.addVertex(vm.Vector3.zero());
+    for (final (r, a) in [(0.26, 0.85), (0.46, 0.0)]) {
+      builder.color(vm.Vector4(1, 1, 1, a));
+      for (var i = 0; i < n; i++) {
+        final turn = i * 2 * pi / n;
+        builder.addVertex(vm.Vector3(r * cos(turn), 0, -r * sin(turn)));
+      }
+    }
+    for (var i = 0; i < n; i++) {
+      final (a, b) = (middle + 1 + i, middle + 1 + (i + 1) % n);
+      builder
+        ..addTriangle(middle, a, b)
+        ..addTriangle(a, a + n, b + n)
+        ..addTriangle(a, b + n, b);
+    }
+    return builder.build();
+  }();
+  final _dim = s3.UnlitMaterial()
+    ..baseColorFactor = vm.Vector4(0.02, 0.02, 0.05, 0.42)
+    ..alphaMode = s3.AlphaMode.blend
+    ..depthLayer = 1;
+
+  /// Puts the shade under a piece; the higher it is, the fainter that gets.
+  void _follow(s3.Node node) {
+    scene.directionalLight?.invalidateShadow();
+    final number = _shaded[node];
+    if (number == null || number >= _shades.instanceCount) return;
+    final at = node.position;
+    _shades.setInstanceTransform(
+      number,
+      vm.Matrix4.compose(
+        vm.Vector3(at.x, 0.008, at.z),
+        vm.Quaternion.identity(),
+        vm.Vector3.all(
+          max(0.001, min(1, node.scale.x) * (1 - 0.45 * at.y.clamp(0, 1.3))),
+        ),
+      ),
+    );
   }
 
   /// Shows [board] at once, with the king on [fallen] lying down.
   void show(Board board, {Square? fallen}) {
     _pieces.values.forEach(scene.remove);
+    for (var i = 0; i < _shades.instanceCount; i++) {
+      _shades.setInstanceTransform(i, _nowhere);
+    }
+    scene.directionalLight?.invalidateShadow();
     _pieces.clear();
+    _shaded.clear();
+    _world.burst(vm.Vector3.zero(), null);
     _lifted = null;
     if (_flash case final flash?) scene.remove(flash);
     _flash = null;
@@ -190,6 +319,7 @@ class BoardScene {
       king
         ..position = squareCentre(fallen!) + vm.Vector3(-0.35, 0.36, 0)
         ..rotation = vm.Quaternion.axisAngle(vm.Vector3(0, 0, 1), -pi / 2);
+      _follow(king);
     }
   }
 
@@ -248,6 +378,7 @@ class BoardScene {
       if (promotes && t > arrived) {
         _promote(node, arrives, to, _part(t, arrived, 1));
       }
+      _follow(node);
     }
     if (taken != null) {
       final travel = changes.travels.first;
@@ -261,6 +392,8 @@ class BoardScene {
         ..rotation =
             _leaning(way, 0.9 * pushed) * _facing(travel.piece.color.opposite)
         ..scale = vm.Vector3.all(max(0.001, 1 - pushed * pushed));
+      if (_pieces[taken] case final piece?) _follow(piece);
+      _world.burst(squareCentre(taken), _part(t, 0.52, 1));
     }
   }
 
@@ -307,21 +440,26 @@ class BoardScene {
       ?check: _check,
       ?selected: _selected,
     };
-    for (final square in {..._coloured.keys, ...coloured.keys}) {
-      final tile = _tiles[square]!;
-      tile.mesh = s3.Mesh(
-        tile.mesh!.primitives.first.geometry,
-        coloured[square] ?? _tileMaterial(square),
-      );
+    _coloured
+      ..forEach(scene.remove)
+      ..clear();
+    for (final MapEntry(key: square, value: material) in coloured.entries) {
+      final node = s3.Node(mesh: s3.Mesh(_tile, material))
+        ..position = squareCentre(square) + vm.Vector3(0, 0.005, 0)
+        ..shadowCastingMode = s3.ShadowCastingMode.off;
+      _coloured.add(node);
+      scene.add(node);
     }
-    _coloured = coloured;
     if (_lifted case final square? when square != selected) {
-      _pieces[square]?.position = squareCentre(square);
+      if (_pieces[square] case final piece?) {
+        _follow(piece..position = squareCentre(square));
+      }
     }
     _lifted = selected;
-    if (selected != null) {
-      _pieces[selected]?.position =
-          squareCentre(selected) + vm.Vector3(0, 0.16, 0);
+    if (_pieces[selected] case final piece?) {
+      _follow(
+        piece..position = squareCentre(selected!) + vm.Vector3(0, 0.16, 0),
+      );
     }
     _marks
       ..forEach(scene.remove)
@@ -332,6 +470,17 @@ class BoardScene {
         ..position = squareCentre(square) + vm.Vector3(0, 0.02, 0);
       _marks.add(mark);
       scene.add(mark);
+    }
+  }
+
+  /// Moves the world to [seconds] after the start.
+  void tick(double seconds) {
+    _world.tick(seconds);
+    for (final material in [_selected, _check]) {
+      material.parameters.setFloat('time', seconds);
+    }
+    for (final (i, mark) in _marks.indexed) {
+      mark.scale = vm.Vector3.all(1 + 0.09 * sin(seconds * 3 - i * 0.35));
     }
   }
 

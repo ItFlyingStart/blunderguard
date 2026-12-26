@@ -111,6 +111,8 @@ enum SettingKey {
   sound,
   plan,
   tour,
+  dayTime,
+  livingWorld,
 }
 
 @DriftDatabase(

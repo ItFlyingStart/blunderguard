@@ -10,6 +10,7 @@ import 'package:blunderguard/features/board/position_board.dart';
 import 'package:blunderguard/features/board3d/board3d_settings.dart';
 import 'package:blunderguard/features/board3d/board_3d.dart';
 import 'package:blunderguard/features/board3d/board_camera.dart';
+import 'package:blunderguard/features/board3d/daylight.dart';
 import 'package:blunderguard/features/board3d/looks.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -165,10 +166,25 @@ void main() {
       expect(theme.name(const Locale('nl')), isNotEmpty);
     }
     for (final place in looks.places) {
-      if (place.model case final model?) {
-        final slots = {for (final name in nodes(model)) name.split('_').last};
-        expect(place.colours.keys, containsAll(slots), reason: place.id);
-      }
+      final parts = [
+        for (final name in nodes(place.model)) name.split('.').first.split('_'),
+      ];
+      // The app has a material for each of these.
+      expect(
+        {
+          'solid', 'shine', 'glow', 'trim', 'frame', 'leaf', //
+          if (place.water != null) 'water',
+          if (place.molten != null) 'molten',
+          if (place.veil != null) 'veil',
+        },
+        containsAll({for (final [_, kind] in parts) kind}),
+        reason: place.id,
+      );
+      expect(
+        {for (final [model, _] in parts) model},
+        containsAll({for (final mover in place.movers) mover.model}),
+        reason: place.id,
+      );
     }
     for (final army in looks.armies) {
       final parts = [for (final name in nodes(army.model)) name.split('_')];
@@ -210,6 +226,9 @@ void main() {
         .read(routerProvider)
         .go(Routes.look);
     await tester.pumpAndSettle();
+    await tapText(tester, 'Sunset');
+    await tester.pumpAndSettle();
+    expect(await app.db.readSetting(SettingKey.dayTime), 'sunset');
     await tapText(tester, 'Winter kingdom');
     await tester.pumpAndSettle();
     // Offered for White first, and then for Black.
@@ -222,6 +241,36 @@ void main() {
       await app.db.readSetting(SettingKey.boardLook),
       'winter,vikings,classic',
     );
+  });
+
+  test('nothing that moves comes between the player and the board', () {
+    final looks = Looks(
+      jsonDecode(io.File('assets/board3d/looks.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    for (final place in looks.places) {
+      for (final mover in place.movers) {
+        for (var i = 0; i < mover.count; i++) {
+          for (var t = 0.0; t < 900; t += 0.7) {
+            final at = mover.at(i, t).getTranslation();
+            expect(
+              at.y,
+              lessThan(sightLimit(at.x, at.z)),
+              reason: '${place.id} ${mover.model} at $t',
+            );
+          }
+        }
+      }
+    }
+  });
+
+  test('the light follows the clock', () {
+    DayTime at(int hour) => DayTime.at(DateTime(2026, 6, 1, hour));
+    expect(at(7), DayTime.morning);
+    expect(at(13), DayTime.afternoon);
+    expect(at(19), DayTime.sunset);
+    expect(at(23), DayTime.night);
+    expect(at(2), DayTime.night);
   });
 
   group('without 3D graphics', () {

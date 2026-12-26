@@ -51,6 +51,81 @@ def load(name, colours, only=None, at=(0, 0), turn=0):
         thing.rotation_euler.z, thing.location = turn, (*at, 0)
 
 
+def coloured(material, socket="Base Color", mix=None):
+    """Takes the colours that the model holds, or what [mix] makes of them."""
+    tree = material.node_tree
+    source = tree.nodes.new("ShaderNodeVertexColor")
+    out = source.outputs["Color"]
+    if mix:
+        between = tree.nodes.new("ShaderNodeMix")
+        between.data_type = "RGBA"
+        between.inputs["A"].default_value, between.inputs["B"].default_value = (linear(c) for c in mix)
+        tree.links.new(out, between.inputs["Factor"])
+        out = between.outputs["Result"]
+    tree.links.new(out, tree.nodes["Principled BSDF"].inputs[socket])
+    return source
+
+
+def surface(kind, look):
+    """Something like what the app makes of each kind of surface."""
+    glow = look["glow"]
+    if kind in ("frame", "trim"):
+        material = paint(look["frame"]["trim" if kind == "trim" else "colour"], "metal" if kind == "trim" else "")
+    elif kind == "water":
+        material = paint("ffffff", "water")
+        coloured(material, mix=(look["water"]["shallow"], look["water"]["deep"]))
+    elif kind == "molten":
+        material = paint(look["molten"]["colour"], "glow")
+    elif kind == "veil":
+        material = paint(look["veil"]["colour"])
+        source = coloured(material, "Alpha")
+        for link in list(material.node_tree.links):
+            if link.to_socket.name == "Alpha":
+                material.node_tree.links.remove(link)
+        faint = material.node_tree.nodes.new("ShaderNodeMath")
+        faint.operation = "MULTIPLY"
+        faint.inputs[1].default_value = look["veil"].get("opacity", 1) * .6
+        material.node_tree.links.new(source.outputs["Alpha"], faint.inputs[0])
+        material.node_tree.links.new(faint.outputs[0], material.node_tree.nodes["Principled BSDF"].inputs["Alpha"])
+    else:
+        material = paint("ffffff")
+        shader = material.node_tree.nodes["Principled BSDF"]
+        coloured(material)
+        shader.inputs["Roughness"].default_value = .3 if kind == "shine" else .85
+        shader.inputs["Metallic"].default_value = .4 if kind == "shine" else 0
+        if kind == "glow":
+            if "colour" in glow:
+                shader.inputs["Emission Color"].default_value = linear(glow["colour"])
+            else:
+                coloured(material, "Emission Color")
+            shader.inputs["Emission Strength"].default_value = glow["strength"]
+    return material
+
+
+def world(look):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(FOLDER, f"place_{look['id']}.glb"))
+    moving = {m["model"]: m for m in look.get("movers", [])}
+    surfaces = {}
+    for thing in sorted(set(bpy.data.objects) - before, key=lambda t: t.name):
+        model, kind = thing.name.split(".")[0].split("_")
+        if kind not in surfaces:
+            surfaces[kind] = surface(kind, look)
+        thing.data.materials.clear()
+        thing.data.materials.append(surfaces[kind])
+        if mover := moving.get(model):
+            x, y = mover.get("at", (0, 0))
+            thing.rotation_mode = "XYZ"
+            for i in range(mover["count"]):
+                a = i * math.tau / mover["count"] + .9
+                copy = thing if i == 0 else thing.copy()
+                if i:
+                    bpy.context.collection.objects.link(copy)
+                copy.location = (x + mover["radius"] * math.cos(a), -y + mover["radius"] * math.sin(a), mover["height"])
+                copy.rotation_euler = (0, 0, a + math.pi / 2)
+                copy.scale = (mover["size"],) * 3
+
+
 def army(look, role, side, at, turn):
     load(f"army_{look['id']}", {"side": SIDES[side], **look.get(side, {})}, role, at, turn)
 
@@ -81,10 +156,13 @@ def render(name, target, direction, distance, lens, lamp, ambient):
     scene.view_settings.view_transform = "Standard"
     scene.render.film_transparent = True
     scene.render.resolution_x, scene.render.resolution_y = 420, 280
+    if large := os.environ.get("LARGE"):  # To look at a world while making it.
+        scene.render.resolution_percentage = 230
+        scene.render.film_transparent = False
     scene.render.image_settings.file_format = "WEBP"
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.image_settings.quality = 78
-    scene.render.filepath = os.path.join(ROOT, "assets", "images", "board3d", f"{name}.webp")
+    scene.render.filepath = os.path.join(large or os.path.join(ROOT, "assets", "images", "board3d"), f"{name}.webp")
     bpy.ops.render.render(write_still=True)
 
 
@@ -102,14 +180,12 @@ def picture(name):
     for x in range(8):
         for y in range(8):
             block((x - 3.5, y - 3.5, -.05), (1, 1, .1), look["dark" if (x + y) % 2 == 0 else "light"])
-    block((0, 0, -.17), (8.7, 8.7, .3), look["frame"])
-    if look.get("colours"):
-        load(name, look["colours"])
+    world(look)
     classic = LOOKS["armies"][0]
     for role, side, at in (("king", "white", (.5, -2.5)), ("pawn", "white", (-1.5, -1.5)), ("knight", "white", (2.5, -.5)),
                            ("queen", "black", (-.5, 2.5)), ("pawn", "black", (1.5, 1.5)), ("rook", "black", (-3.5, 3.5))):
         army(classic, role, side, at, 0)
-    render(name, (0, .9, 0), (-.35, -1, .62), 17, 42, look["lamp"], look["lamp"]["ambient"])
+    render(name, (0, .9, 0), (-.35, -1, float(os.environ.get("TILT", .62))), float(os.environ.get("FAR", 19)), 42, look["lamp"], look["lamp"]["ambient"])
 
 
 names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

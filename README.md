@@ -34,6 +34,7 @@ The 3D pieces come from Blender. To make them again:
 
 ```sh
 blender -b --factory-startup -P art/export_board3d.py -- vikings assets/board3d/army_vikings.glb
+blender -b --factory-startup -P art/export_board3d.py -- place_summer assets/board3d/place_summer.glb
 ```
 
 The sounds and the music are calculated, with the numpy that comes with Blender

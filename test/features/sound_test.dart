@@ -19,7 +19,8 @@ void main() {
     }
     for (final file in Directory('assets/board3d').listSync()) {
       final name = file.uri.pathSegments.last;
-      if (!name.startsWith('place_')) continue;
+      // The classic table is silent.
+      if (!name.startsWith('place_') || name == 'place_classic.glb') continue;
       final place = name.substring(6, name.length - 4);
       expect(File('assets/sounds/places/$place.ogg').existsSync(), isTrue);
     }

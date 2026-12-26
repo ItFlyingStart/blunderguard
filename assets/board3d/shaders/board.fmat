@@ -1,0 +1,81 @@
+// The squares and the frame. "kind" chooses the material: 0 plain, 1 wood,
+// 2 marble, 3 stone, 4 ice, 5 cracked rock.
+material {
+  name: "Board",
+  shading_model: lit,
+  culling: back,
+  parameters: [
+    { name: "colour", type: vec4, default: [1, 1, 1, 1] },
+    { name: "vein", type: vec4, default: [0, 0, 0, 1] },
+    { name: "kind", type: float, default: 0 },
+    { name: "roughness", type: float, default: 0.5 },
+    { name: "tile", type: float, default: 1 },
+    { name: "glow", type: float, default: 0 },
+    { name: "time", type: float, default: 0 },
+  ],
+}
+
+fragment {
+  float Speck(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+  }
+
+  // Smooth noise from 0 to 1.
+  float Noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(Speck(i), Speck(i + vec2(1.0, 0.0)), f.x),
+               mix(Speck(i + vec2(0.0, 1.0)), Speck(i + vec2(1.0, 1.0)), f.x),
+               f.y);
+  }
+
+  void Surface(inout MaterialInputs material) {
+    highp vec3 world = GetWorldPosition();
+    vec2 at = world.xz;
+    vec2 square = floor(at) * material_params.tile;
+    float luck = Speck(square + 3.0);
+    // Every square is cut from another piece.
+    vec2 p = at + luck * 17.0 * material_params.tile;
+    float kind = material_params.kind;
+    float vein = 0.0;
+    float rough = material_params.roughness;
+    if (kind > 0.5 && kind < 1.5) {
+      vec2 g = luck > 0.5 ? p.yx : p;
+      if (material_params.tile < 0.5 && abs(at.x) < abs(at.y)) g = p.yx;
+      float warp = Noise(g * vec2(2.0, 0.7)) * 2.2;
+      float rings = 0.5 + 0.5 * sin((g.x * 7.0 + warp) * 3.2);
+      vein = rings * 0.5 + Noise(g * vec2(46.0, 3.0)) * 0.5;
+    } else if (kind < 2.5) {
+      float n = Noise(p * 2.3) * 0.6 + Noise(p * 6.1) * 0.4;
+      vein = pow(1.0 - abs(2.0 * n - 1.0), 9.0) * 1.1;
+      rough *= 0.8;
+    } else if (kind < 3.5) {
+      vein = Noise(p * 9.0) * 0.55 + Noise(p * 31.0) * 0.5;
+      rough = min(1.0, rough + 0.2);
+    } else if (kind < 4.5) {
+      float n = Noise(p * 3.1 + Noise(p * 1.7));
+      vein = pow(1.0 - abs(2.0 * n - 1.0), 14.0);
+      rough *= 0.5;
+    } else {
+      float n = Noise(p * 2.7 + Noise(p * 4.0) * 0.4);
+      vein = pow(1.0 - abs(2.0 * n - 1.0), 18.0) + Noise(p * 22.0) * 0.25;
+      rough = min(1.0, rough + 0.1);
+    }
+    if (kind < 0.5) vein = 0.0;
+    vec3 colour = mix(material_params.colour.rgb, material_params.vein.rgb,
+                      clamp(vein, 0.0, 1.0) * material_params.vein.a);
+    colour *= 1.0 + (luck - 0.5) * 0.1 * material_params.tile;
+    // The joints between the squares hold some shade.
+    vec2 side = 0.5 - abs(fract(at) - 0.5);
+    float joint = smoothstep(0.0, 0.09, min(side.x, side.y));
+    colour *= mix(1.0, 0.72 + 0.28 * joint, material_params.tile);
+    material.base_color = vec4(colour * GetVertexColor().rgb, 1.0);
+    material.roughness = rough;
+    float pulse = 0.75 + 0.25 * sin(material_params.time * 2.2);
+    material.emissive = material_params.colour.rgb * material_params.glow *
+                        pulse * mix(1.6, 0.5, joint);
+  }
+}
