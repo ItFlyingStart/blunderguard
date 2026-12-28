@@ -2134,7 +2134,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String factSaves(String piece, String square) {
-    return 'On $square, $piece was in danger. Now it is safe.';
+    return 'On $square, $piece was in danger. This move gets it away from there.';
   }
 
   @override

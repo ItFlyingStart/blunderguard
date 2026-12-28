@@ -183,7 +183,7 @@ void main() {
     // It names the piece and the square, in that order.
     expect(
       lookupAppLocalizations(const Locale('en')).factSaves('the knight', 'f3'),
-      'On f3, the knight was in danger. Now it is safe.',
+      'On f3, the knight was in danger. This move gets it away from there.',
     );
   });
 

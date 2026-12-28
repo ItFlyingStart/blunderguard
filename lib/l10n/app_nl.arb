@@ -423,7 +423,7 @@
   "factTakes": "Het slaat {piece} op {square}.",
   "factCheck": "Het geeft schaak, dus de tegenstander moet meteen reageren.",
   "factCastles": "Het brengt de koning in veiligheid en de toren in het spel.",
-  "factSaves": "Op {square} was {piece} in gevaar. Nu is dat voorbij.",
+  "factSaves": "Op {square} was {piece} in gevaar. Deze zet haalt het stuk daar weg.",
   "factProtects": "Op {square} was {piece} in gevaar. Deze zet lost dat op.",
   "factThreatens": "Het dreigt {piece} op {square} te winnen.",
   "factDevelops": "Het brengt {piece} in het spel. In de opening moeten al je stukken snel meedoen.",

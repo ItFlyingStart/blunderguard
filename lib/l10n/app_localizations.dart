@@ -2636,7 +2636,7 @@ abstract class AppLocalizations {
   /// No description provided for @factSaves.
   ///
   /// In en, this message translates to:
-  /// **'On {square}, {piece} was in danger. Now it is safe.'**
+  /// **'On {square}, {piece} was in danger. This move gets it away from there.'**
   String factSaves(String piece, String square);
 
   /// No description provided for @factProtects.

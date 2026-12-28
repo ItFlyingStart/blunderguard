@@ -1618,7 +1618,7 @@
   },
   "factCheck": "It gives check, so the opponent has to react at once.",
   "factCastles": "It brings the king to safety and the rook into the game.",
-  "factSaves": "On {square}, {piece} was in danger. Now it is safe.",
+  "factSaves": "On {square}, {piece} was in danger. This move gets it away from there.",
   "@factSaves": {
     "placeholders": {
       "piece": {
