@@ -96,7 +96,7 @@ void main() {
             await db.setSetting(SettingKey.dayTime, time.name);
             await db.setSetting(
               SettingKey.boardLook,
-              '${Look(place, looks.armies.first, looks.armies.first)}',
+              '${place.id},classic,classic',
             );
             shown.value = Center(
               child: SizedBox.square(
@@ -127,31 +127,33 @@ void main() {
       if (name == 'picker') {
         shown.value = const LookScreen();
         await frames(1500);
-        final list = tester.state<ScrollableState>(find.byType(Scrollable));
-        for (var page = 0; ; page++) {
-          await frames(600);
+        for (final (page, tab) in ['Board', 'White', 'Black'].indexed) {
+          await tester.tap(find.widgetWithText(Tab, tab));
+          await frames(900);
           done['picker-$page'] = await _shot(picture);
-          final at = list.position;
-          if (at.pixels >= at.maxScrollExtent) break;
-          at.jumpTo(
-            (at.pixels + at.viewportDimension - 60).clamp(
-              0,
-              at.maxScrollExtent,
-            ),
-          );
         }
+        continue;
+      }
+      if (name.split(':') case ['stage', final id, final side]) {
+        shown.value = Material(
+          child: ArmyDetails(
+            key: ValueKey(name),
+            army: looks.armies.firstWhere((a) => a.id == id),
+            side: Side.values.byName(side),
+            spare: looks.armies.first,
+            chosen: false,
+            onChosen: () {},
+          ),
+        );
+        await frames(2500);
+        done[name.replaceAll(':', '-')] = await _shot(picture);
         continue;
       }
       final [place, white, black, ...more] = name.split(':');
       String option(int i, String otherwise) =>
           more.length > i && more[i].isNotEmpty ? more[i] : otherwise;
-      T by<T extends Theme3D>(List<T> all, String id) =>
-          all.firstWhere((t) => t.id == id);
       await db.setSetting(SettingKey.dayTime, option(0, 'afternoon'));
-      await db.setSetting(
-        SettingKey.boardLook,
-        '${Look(by(looks.places, place), by(looks.armies, white), by(looks.armies, black))}',
-      );
+      await db.setSetting(SettingKey.boardLook, '$place,$white,$black');
       final view = BoardView.values.byName(option(1, 'angled'));
       while (container.read(boardViewProvider) != view) {
         container.read(boardViewProvider.notifier).next();

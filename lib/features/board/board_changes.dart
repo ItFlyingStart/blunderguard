@@ -13,6 +13,12 @@ class BoardChanges {
   /// lands.
   final Square? taken;
 
+  /// More happens than one piece going to another square.
+  bool get busy =>
+      taken != null ||
+      travels.length > 1 ||
+      travels.any((t) => t.piece != t.arrives);
+
   /// Null unless [move] leads from [before] to [after]. An undone move, a new
   /// game or a loaded one is shown at once, without motion.
   static BoardChanges? between(Position before, Position after, Move? move) {

@@ -65,13 +65,14 @@ class _GameBoardState extends ConsumerState<GameBoard> {
     final motion = !_in3d || MediaQuery.disableAnimationsOf(context)
         ? BoardMotion.off
         : ref.read(boardMotionProvider).value ?? BoardMotion.standard;
-    final hits = BoardChanges.between(
+    final changes = BoardChanges.between(
       old.position,
       widget.position,
       widget.lastMove,
-    )?.taken;
+    );
     _sound = Timer(
-      motion.duration * (hits == null ? 0.75 : 0.5),
+      motion.duration(long: changes?.busy ?? false) *
+          (changes?.taken == null ? 0.75 : 0.5),
       () => _sounds.effect(effect),
     );
   }

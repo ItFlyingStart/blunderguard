@@ -126,7 +126,38 @@ def world(look):
                 copy.scale = (mover["size"],) * 3
 
 
+def picture_of(tree, look, kind, plain=True):
+    node = tree.nodes.new("ShaderNodeTexImage")
+    node.image = bpy.data.images.load(os.path.join(FOLDER, "skins", f"{look['id']}_{kind}.webp"), check_existing=True)
+    node.image.colorspace_settings.name = "Non-Color" if plain else "sRGB"
+    return node.outputs["Color"]
+
+
+def skin(look, side):
+    """The pictures of a sculpted army; see sculpt.py."""
+    material = paint("ffffff")
+    tree = material.node_tree
+    shader = tree.nodes["Principled BSDF"].inputs
+    tree.links.new(picture_of(tree, look, side, False), shader["Base Color"])
+    apart = tree.nodes.new("ShaderNodeSeparateColor")
+    tree.links.new(picture_of(tree, look, "surface"), apart.inputs[0])
+    tree.links.new(apart.outputs[1], shader["Roughness"])
+    tree.links.new(apart.outputs[2], shader["Metallic"])
+    bumps = tree.nodes.new("ShaderNodeNormalMap")
+    tree.links.new(picture_of(tree, look, "normal"), bumps.inputs["Color"])
+    tree.links.new(bumps.outputs[0], shader["Normal"])
+    shader["Emission Color"].default_value = linear(look[side]["glow"])
+    tree.links.new(picture_of(tree, look, "glow"), shader["Emission Strength"])
+    return material
+
+
 def army(look, role, side, at, turn):
+    if look.get("sculpted"):
+        before = set(bpy.data.objects)
+        load(f"army_{look['id']}", {"side": "ffffff"}, role, at, turn)
+        for thing in set(bpy.data.objects) - before:
+            thing.data.materials[0] = skin(look, side)
+        return
     load(f"army_{look['id']}", {"side": SIDES[side], **look.get(side, {})}, role, at, turn)
 
 

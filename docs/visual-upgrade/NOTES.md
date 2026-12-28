@@ -83,6 +83,8 @@ Pictures are in `before` and `after`, and `stars-before-after.webp` shows the ne
 
 ## A new army
 
+The robots are a sculpted set; see [the notes of the redesign](../redesign/NOTES.md). For the others:
+
 1. Write six functions in `art/armies.py`, one for each piece, and add the army to `PREFIXES`.
    For people, `person` gives each piece its own body, `cape` is for the king and `uniform` is for
    soldiers; `horse` is a rearing horse. Add one large sign on the head. Keep rooks low and wide.
@@ -94,7 +96,7 @@ Pictures are in `before` and `after`, and `stars-before-after.webp` shows the ne
 Steps 0 to 8 are done, except one check: speed and memory on a real, mid-range phone. The number of
 triangles above is the best comparison so far.
 
-- No pair of different pieces scores above .62; before, the worst was .67, and the classic pieces have .88.
+- No pair of different pieces scores above .62; before, the worst was .67, and the classic pieces have .88. The sculpted robots came later and have .64.
 - Every army was photographed on the winter, classic and volcano boards, and four mixed pairs on others.
 - `integration_test/board3d_test.dart` plays castling, en passant, promotion and undo on a device.
 - Names of boards and armies did not change, so saved choices stay valid.

@@ -89,7 +89,7 @@ class _Board3DState extends ConsumerState<Board3D>
 
   /// The same camera, but nearer to a capture for a moment.
   BoardCamera? _closeUp;
-  bool _cinematic = false;
+  BoardMotion _speed = BoardMotion.standard;
 
   /// Flies from the whole world to the board when it opens.
   late final _opening =
@@ -226,12 +226,10 @@ class _Board3DState extends ConsumerState<Board3D>
     final motion = MediaQuery.disableAnimationsOf(context)
         ? BoardMotion.off
         : ref.read(boardMotionProvider).value ?? BoardMotion.standard;
-    _cinematic = motion == BoardMotion.cinematic;
-    final duration = motion.duration;
-    final changes = duration == Duration.zero
+    _speed = motion;
+    final changes = motion == BoardMotion.off
         ? null
         : BoardChanges.between(old.position, widget.position, widget.lastMove);
-    _motion.duration = duration;
     if (changes == null) {
       _motion.stop();
       _settle();
@@ -245,6 +243,7 @@ class _Board3DState extends ConsumerState<Board3D>
   void _start(Board before, BoardChanges changes) {
     _scene?.show(before);
     _changes = changes;
+    _motion.duration = _speed.duration(long: changes.busy);
     _highlight();
     unawaited(_motion.forward(from: 0));
   }
@@ -275,7 +274,8 @@ class _Board3DState extends ConsumerState<Board3D>
     final t = _motion.value;
     if (_changes case final changes?) {
       _scene?.move(changes, t);
-      if (changes.taken case final square? when _cinematic) {
+      if (changes.taken case final square?
+          when _speed == BoardMotion.cinematic) {
         // Nearer during the first part, and back once the piece has gone.
         final amount =
             Curves.easeInOut.transform(min(1, t / 0.35)) *

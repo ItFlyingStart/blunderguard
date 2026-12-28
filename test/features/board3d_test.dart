@@ -7,6 +7,7 @@ import 'package:blunderguard/app/router.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/features/board/board_changes.dart';
 import 'package:blunderguard/features/board/position_board.dart';
+import 'package:blunderguard/features/board3d/army_stage.dart';
 import 'package:blunderguard/features/board3d/board3d_settings.dart';
 import 'package:blunderguard/features/board3d/board_3d.dart';
 import 'package:blunderguard/features/board3d/board_camera.dart';
@@ -60,6 +61,26 @@ void main() {
         describe('4k3/8/8/8/8/8/p7/4K3 b - - 0 1', 'a2a1q'),
         'pawn a2a1 queen',
       );
+    });
+
+    test('take longer when more happens', () {
+      BoardChanges of(String fen, String uci) {
+        final before = Chess.fromSetup(Setup.parseFen(fen));
+        final move = Move.parse(uci)!;
+        return BoardChanges.between(before, before.play(move), move)!;
+      }
+
+      const castle = 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1';
+      expect(of(castle, 'h1h2').busy, isFalse);
+      expect(of(castle, 'h1h8').busy, isTrue);
+      expect(of(castle, 'e1g1').busy, isTrue);
+      expect(of('7k/P7/8/8/8/8/8/K7 w - - 0 1', 'a7a8q').busy, isTrue);
+      for (final motion in BoardMotion.values.skip(1)) {
+        expect(
+          motion.duration(long: true),
+          greaterThan(motion.duration(long: false)),
+        );
+      }
     });
 
     test('are none for undo, loading or an unrelated position', () {
@@ -208,6 +229,13 @@ void main() {
           reason: '${army.id} $side',
         );
       }
+      for (final kind in ['normal', 'surface', 'glow', 'white', 'black']) {
+        expect(
+          io.File(army.skin(kind)).existsSync(),
+          army.sculpted,
+          reason: '${army.id} $kind',
+        );
+      }
     }
     expect({
       for (final p in looks.places) p.id,
@@ -236,15 +264,43 @@ void main() {
     expect(await app.db.readSetting(SettingKey.dayTime), 'sunset');
     await tapText(tester, 'Winter kingdom');
     await tester.pumpAndSettle();
-    // Offered for White first, and then for Black.
-    final vikings = find.text('Vikings').first;
-    await tester.ensureVisible(vikings);
+    await tester.tap(find.widgetWithText(Tab, 'White'));
     await tester.pumpAndSettle();
-    await tester.tap(vikings);
+    await tapText(tester, 'Vikings');
     await tester.pumpAndSettle();
     expect(
       await app.db.readSetting(SettingKey.boardLook),
       'winter,vikings,classic',
+    );
+
+    // From close by first. Without 3D there is a picture instead.
+    await tester.tap(find.widgetWithText(Tab, 'Black'));
+    await tester.pumpAndSettle();
+    final closer = find.byTooltip('Look closer: Robots');
+    await tester.ensureVisible(closer);
+    await tester.pumpAndSettle();
+    await tester.tap(closer);
+    await tester.pumpAndSettle();
+    expect(find.byType(ArmyStage), findsOneWidget);
+    await tapText(tester, 'Show a move');
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Use these pieces');
+    await tester.pumpAndSettle();
+    expect(find.byType(ArmyStage), findsNothing);
+    expect(
+      await app.db.readSetting(SettingKey.boardLook),
+      'winter,vikings,robots',
+    );
+
+    await tester.tap(find.byTooltip('Back to the standard board and pieces'));
+    await tester.pumpAndSettle();
+    expect(
+      await app.db.readSetting(SettingKey.boardLook),
+      'classic,classic,classic',
+    );
+    expect(
+      find.byTooltip('Back to the standard board and pieces'),
+      findsNothing,
     );
   });
 

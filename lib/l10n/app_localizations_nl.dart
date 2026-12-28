@@ -1485,6 +1485,26 @@ class AppLocalizationsNl extends AppLocalizations {
   String get lookBlack => 'Zwarte stukken';
 
   @override
+  String get lookReset => 'Terug naar het standaardbord en de standaardstukken';
+
+  @override
+  String lookCloser(String name) {
+    return 'Bekijk van dichtbij: $name';
+  }
+
+  @override
+  String get lookTurn => 'Sleep om de stukken te draaien.';
+
+  @override
+  String get lookMove => 'Laat een zet zien';
+
+  @override
+  String get lookChoose => 'Gebruik deze stukken';
+
+  @override
+  String get lookChosen => 'Je gebruikt deze stukken';
+
+  @override
   String get training3d => '3D-bord ook bij training en naspelen';
 
   @override

@@ -1,4 +1,4 @@
-"""The Viking and robot armies. All figures look along +y and have an original design."""
+"""The armies without pictures of their surface; sculpt.py makes the others. All figures look along +y and have an original design."""
 
 import math
 
@@ -139,118 +139,6 @@ def dock():
     base("side", [(.96, 0), (.98, .06), (.98, .2), (.9, .28), (.84, .28)])
     base("glow", [(.86, .28), (.86, .34), (.76, .34)])
     base("metal", [(.78, .34), (.78, .4), (.72, .44), (.01, .44)])
-
-
-def robot_pawn():
-    """A ball with one big eye."""
-    dock()
-    lathe("metal", [(.34, .44), (.2, .58), (.24, .72), (.01, .74)], segments=16)
-    ball("side", (0, 0, 1.12), .48, segments=20)
-    lathe("accent", [(.485, 1.03), (.52, 1.05), (.52, 1.15), (.485, 1.17)])
-    rod("metal", (0, .36, 1.18), (0, .5, 1.2), .27, .25, 16)
-    ball("glow", (0, .47, 1.2), .19, (1, .5, 1), 12)
-    rod("metal", (0, -.04, 1.55), (0, -.04, 1.76), .035, sides=6)
-    ball("accent", (0, -.04, 1.8), .1, segments=8)
-
-
-def robot_rook():
-    """A wide boiler with a dome, as strong as a tower."""
-    dock()
-    lathe("side", [(.74, .44), (.86, .56), (.88, 1.3), (.8, 1.42), (.01, 1.42)])
-    for z in (.62, 1.3):
-        ring("accent", (0, 0, z), .87, .06)
-    lathe("metal", [(.62, 1.42), (.6, 1.6), (.46, 1.82), (.24, 1.95), (.01, 1.98)], segments=20)
-    for i in range(8):
-        a = math.tau * (i + .5) / 8
-        ball("metal", (.88 * math.cos(a), .88 * math.sin(a), .96), .07, segments=6)
-        rod("accent", (.74 * math.cos(a), .74 * math.sin(a), 1.4), (.74 * math.cos(a), .74 * math.sin(a), 1.64), .13, .12, 8)
-    for x in (-1, 1):
-        rod("metal", (x * .28, .78, 1.0), (x * .28, .94, 1.0), .2, .18, 14)
-        ball("glow", (x * .28, .92, 1.0), .14, (1, .5, 1), 10)
-    ball("glow", (0, 0, 2.0), .13, segments=10)
-
-
-def robot_knight():
-    """A round horse on one wheel."""
-    dock()
-    rod("metal", (-.13, .02, .74), (.13, .02, .74), .34, sides=20)
-    rod("accent", (-.17, .02, .74), (.17, .02, .74), .17, sides=12)
-    tube("side", [(0, -.62, 1.0), (0, -.35, 1.18), (0, .1, 1.24), (0, .36, 1.2)], [.2, .37, .4, .28], sides=14)
-    tube("metal", [(0, .22, 1.3), (0, .3, 1.6), (0, .28, 1.95)], [.17, .15, .17], sides=10)
-    tube("side", [(0, .1, 2.06), (0, .36, 2.1), (0, .72, 1.92), (0, .92, 1.8)], [.24, .3, .22, .2], sides=14)
-    rod("accent", (0, .84, 1.84), (0, .98, 1.77), .23, .22, 14)
-    for x in (-1, 1):
-        ball("glow", (x * .26, .42, 2.16), .13, segments=10)
-        rod("accent", (x * .15, .14, 2.28), (x * .22, .06, 2.62), .09, .02, 8)
-        tube("metal", [(x * .3, .24, 1.14), (x * .36, .62, 1.18), (x * .34, .72, .88)], [.09, .08, .08], sides=8)
-        ball("accent", (x * .34, .72, .84), .13, segments=8)
-    for y, z in ((.02, 2.2), (-.02, 1.94), (.0, 1.68)):
-        ball("accent", (0, y, z), .13, (.7, 1, 1), 8)
-    tube("metal", [(0, -.72, 1.06), (0, -.92, 1.2), (0, -.9, 1.5)], [.05, .05, .04], sides=6)
-    ball("glow", (0, -.9, 1.56), .1, segments=8)
-
-
-def robot_bishop():
-    """Tall and slim, with one eye and a funnel for a hat."""
-    dock()
-    rod("metal", (-.12, 0, .68), (.12, 0, .68), .28, sides=18)
-    lathe("side", [(.16, .78), (.34, .94), (.36, 1.5), (.24, 1.68), (.01, 1.7)], segments=20)
-    lathe("accent", [(.36, 1.2), (.39, 1.22), (.39, 1.32), (.36, 1.34)], segments=20)
-    lathe("metal", [(.13, 1.66), (.13, 1.8), (.01, 1.8)], segments=12)
-    ball("side", (0, 0, 2.0), .3, segments=18)
-    rod("metal", (0, .22, 2.0), (0, .34, 2.0), .2, .18, 14)
-    ball("glow", (0, .32, 2.0), .15, (1, .5, 1), 10)
-    lathe("accent", [(.42, 2.16), (.42, 2.2), (.2, 2.34), (.1, 2.62), (.01, 2.66)], segments=20)
-    ball("glow", (0, 0, 2.72), .1, segments=8)
-    for x in (-1, 1):
-        tube("metal", [(x * .34, 0, 1.46), (x * .5, .12, 1.2), (x * .38, .36, 1.12)], [.07, .06, .06], sides=8)
-
-
-def robot_queen():
-    """A bell on wheels, with a crown of lights."""
-    dock()
-    lathe("side", [(.94, .46), (.95, .56), (.78, .9), (.42, 1.26), (.24, 1.46), (.24, 1.56), (.38, 1.74), (.34, 1.9), (.01, 1.96)])
-    lathe("accent", [(.95, .46), (.99, .48), (.97, .6), (.9, .62)])
-    for i in range(6):
-        a = math.tau * (i + .5) / 6
-        ball("glow", (.79 * math.cos(a), .79 * math.sin(a), .9), .09, segments=8)
-    lathe("metal", [(.12, 1.92), (.12, 2.04), (.01, 2.04)], segments=12)
-    ball("side", (0, 0, 2.3), .34, (1.1, 1, .95), 20)
-    for x in (-1, 1):
-        ball("glow", (x * .15, .29, 2.32), .1, (1, .6, 1), 10)
-        tube("metal", [(x * .36, 0, 1.78), (x * .56, .1, 1.5), (x * .42, .36, 1.36)], [.08, .06, .06], sides=8)
-        ball("accent", (x * .42, .38, 1.36), .1, segments=8)
-    lathe("accent", [(.3, 2.52), (.36, 2.54), (.34, 2.64), (.01, 2.66)], segments=20)
-    for i in range(7):
-        a = math.tau * i / 7 + math.pi / 2
-        x, y = math.cos(a), math.sin(a)
-        rod("metal", (.26 * x, .26 * y, 2.6), (.5 * x, .5 * y, 2.98), .05, .04, 6)
-        ball("glow", (.51 * x, .51 * y, 3.02), .12, segments=8)
-
-
-def robot_king():
-    """A broad boiler man with a cape. His antenna is the cross of a king."""
-    dock()
-    lathe("side", [(.56, .46), (.7, .62), (.76, 1.2), (.78, 1.7), (.6, 1.98), (.01, 2.04)], stretch=(1, .84, 1))
-    lathe("metal", [(.74, 1.0), (.79, 1.02), (.79, 1.12), (.75, 1.14)], stretch=(1, .84, 1))
-    rod("metal", (0, .58, 1.5), (0, .7, 1.5), .24, .22, 16)
-    ball("glow", (0, .68, 1.5), .16, (1, .5, 1), 10)
-    # A cape of rounded steel.
-    lathe("accent", [(.96, .5), (.9, 1.2), (.86, 1.9), (.7, 2.06), (.01, 2.1)], (0, -.16, 0), stretch=(1, .72, 1))
-    for x in (-1, 1):
-        ball("accent", (x * .82, 0, 1.92), .28, (1, 1, .9), 12)
-        tube("metal", [(x * .86, .04, 1.8), (x * .9, .16, 1.4), (x * .66, .56, 1.2)], [.11, .1, .1], sides=8)
-        ball("side", (x * .64, .58, 1.18), .17, segments=10)
-    lathe("metal", [(.2, 2.02), (.2, 2.16), (.01, 2.16)], segments=14)
-    lathe("side", [(.42, 2.14), (.45, 2.2), (.45, 2.42), (.38, 2.64), (.2, 2.8), (.01, 2.84)], segments=20)
-    for x in (-1, 1):
-        rod("metal", (x * .19, .34, 2.42), (x * .19, .47, 2.42), .16, .15, 12)
-        ball("glow", (x * .19, .46, 2.42), .11, (1, .5, 1), 10)
-    lathe("accent", [(.44, 2.54), (.48, 2.56), (.46, 2.66), (.38, 2.67)], segments=20)
-    rod("metal", (0, 0, 2.8), (0, 0, 3.46), .09, sides=8)
-    rod("metal", (-.3, 0, 3.2), (.3, 0, 3.2), .08, sides=8)
-    for x, z in ((-.32, 3.2), (.32, 3.2), (0, 3.5)):
-        ball("glow", (x, 0, z), .13, segments=8)
 
 
 # --- People, for the other armies. ---
@@ -1579,7 +1467,7 @@ def animal_king():
 
 ROLES = ("pawn", "knight", "bishop", "rook", "queen", "king")
 PREFIXES = {"medieval": "medieval", "china": "china", "vikings": "viking", "greece": "greek", "rome": "roman",
-            "heaven": "heaven", "stars": "stars", "andes": "andes", "robots": "robot", "mechs": "mech",
+            "heaven": "heaven", "stars": "stars", "andes": "andes", "mechs": "mech",
             "first": "first", "second": "second", "animals": "animal"}
 # A mech also has a shape for driving or flying, such as pawnmove.
 ARMIES = {name: {role: globals()[f"{prefix}_{role}"] for role in (*ROLES, *(f"{r}move" for r in ROLES))

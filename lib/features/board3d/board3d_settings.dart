@@ -6,16 +6,21 @@ import 'board_camera.dart';
 import 'daylight.dart';
 
 enum BoardMotion {
-  off(Duration.zero),
-  fast(Duration(milliseconds: 280)),
-  standard(Duration(milliseconds: 750)),
+  off(Duration.zero, Duration.zero),
+  fast(Duration(milliseconds: 200), Duration(milliseconds: 300)),
+  standard(Duration(milliseconds: 450), Duration(milliseconds: 750)),
 
   /// Slower, and the camera comes closer when a piece is captured.
-  cinematic(Duration(milliseconds: 1700));
+  cinematic(Duration(milliseconds: 1000), Duration(milliseconds: 1700));
 
-  const BoardMotion(this.duration);
+  const BoardMotion(this._quiet, this._long);
 
-  final Duration duration;
+  final Duration _quiet;
+
+  /// For moves with more to see: captures, castling and promotion.
+  final Duration _long;
+
+  Duration duration({required bool long}) => long ? _long : _quiet;
 }
 
 /// Fixed places to look from.

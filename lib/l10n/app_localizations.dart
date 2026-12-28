@@ -1859,6 +1859,42 @@ abstract class AppLocalizations {
   /// **'Black pieces'**
   String get lookBlack;
 
+  /// No description provided for @lookReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the standard board and pieces'**
+  String get lookReset;
+
+  /// No description provided for @lookCloser.
+  ///
+  /// In en, this message translates to:
+  /// **'Look closer: {name}'**
+  String lookCloser(String name);
+
+  /// No description provided for @lookTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to turn the pieces.'**
+  String get lookTurn;
+
+  /// No description provided for @lookMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a move'**
+  String get lookMove;
+
+  /// No description provided for @lookChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these pieces'**
+  String get lookChoose;
+
+  /// No description provided for @lookChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'You use these pieces'**
+  String get lookChosen;
+
   /// No description provided for @training3d.
   ///
   /// In en, this message translates to:

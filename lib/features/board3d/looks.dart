@@ -305,7 +305,8 @@ class Army extends Theme3D {
     : colours = {
         for (final side in Side.values)
           side: {'side': _sides[side]!, ..._colours(json[side.name])},
-      };
+      },
+      sculpted = json['sculpted'] == true;
 
   static const _sides = {
     Side.white: Color(0xffead9b0),
@@ -313,6 +314,12 @@ class Army extends Theme3D {
   };
 
   final Map<Side, Map<String, Color>> colours;
+
+  /// Made by art/sculpt.py: its colours and fine details are in pictures.
+  final bool sculpted;
+
+  /// One of those pictures: normal, surface, glow, white or black.
+  String skin(String kind) => 'assets/board3d/skins/${id}_$kind.webp';
 
   @override
   List<Color> get sky => const [Color(0xff8fadc4), Color(0xff4b6b85)];
@@ -340,20 +347,40 @@ class Looks {
       (theme) => theme.id == ids.elementAtOrNull(at),
       orElse: () => all.first,
     );
-    return Look(find(places, 0), find(armies, 1), find(armies, 2));
+    return Look(
+      find(places, 0),
+      find(armies, 1),
+      find(armies, 2),
+      spare: armies.first,
+    );
   }
+
+  /// What everybody starts with.
+  Look get standard => parse(null);
 }
 
 /// The chosen board and armies.
 class Look {
-  const Look(this.place, this.white, this.black);
+  const Look(this.place, this.white, this.black, {required this.spare});
 
   final Place place;
   final Army white;
   final Army black;
 
-  Look copyWith({Place? place, Army? white, Army? black}) =>
-      Look(place ?? this.place, white ?? this.white, black ?? this.black);
+  /// The pieces for when others cannot be loaded.
+  final Army spare;
+
+  Look copyWith({Place? place, Army? white, Army? black}) => Look(
+    place ?? this.place,
+    white ?? this.white,
+    black ?? this.black,
+    spare: spare,
+  );
+
+  Army army(Side side) => side == Side.white ? white : black;
+
+  Look withArmy(Side side, Army army) =>
+      side == Side.white ? copyWith(white: army) : copyWith(black: army);
 
   @override
   String toString() => '${place.id},${white.id},${black.id}';

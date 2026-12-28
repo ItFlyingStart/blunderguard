@@ -7,16 +7,11 @@ import 'package:vector_math/vector_math.dart' as vm;
 
 import '../../app/theme.dart';
 import '../board/board_changes.dart';
+import 'armies.dart';
 import 'board_camera.dart';
 import 'daylight.dart';
 import 'looks.dart';
 import 'world.dart';
-
-/// The geometry of a model for each slot, which is a part with its own colour.
-typedef _Parts = Map<String, s3.Geometry>;
-
-/// A piece, and the shape it may take while it moves.
-typedef _Figure = ({s3.Mesh stands, s3.Mesh? moves});
 
 /// The build leaves out the lighting code for everything else.
 final _features = s3.SceneFeatures.define(const {s3.SceneFeature.shadows});
@@ -76,15 +71,17 @@ class BoardScene {
   /// Throws when this device cannot draw in 3D.
   static Future<BoardScene> load(Look look, DayTime time) async {
     await s3.Scene.initializeStaticResources();
-    final armies = {
-      for (final army in {look.white, look.black})
-        army.id: await _parts(army.model),
-    };
     final light = DayLight(look.place, time);
+    final loader = ArmyLoader();
+    final (white, black, world) = await (
+      loader.load(look.white, Side.white, spare: look.spare),
+      loader.load(look.black, Side.black, spare: look.spare),
+      World.load(look.place, light),
+    ).wait;
     return BoardScene._(look, light, {
-      Side.white: _army(armies[look.white.id]!, look.white, Side.white),
-      Side.black: _army(armies[look.black.id]!, look.black, Side.black),
-    }, await World.load(look.place, light));
+      Side.white: white,
+      Side.black: black,
+    }, world);
   }
 
   /// A square with a sloping edge, whose top is at height 0.
@@ -120,59 +117,11 @@ class BoardScene {
     return builder.build();
   }
 
-  /// The parts of every model in a file, whose nodes are named model_slot.
-  static Future<Map<String, _Parts>> _parts(String asset) async {
-    final models = <String, _Parts>{};
-    for (final node in (await s3.loadScene(asset)).children) {
-      final [model, ...slot] = node.name.split('_');
-      (models[model] ??= {})[slot.firstOrNull ?? 'side'] =
-          node.mesh!.primitives.first.geometry;
-    }
-    return models;
-  }
-
-  static Map<Role, _Figure> _army(
-    Map<String, _Parts> models,
-    Army army,
-    Side side,
-  ) => {
-    for (final role in Role.values)
-      role: (
-        stands: _mesh(models[role.name]!, army.colours[side]!, shiny: true),
-        moves: switch (models['${role.name}move']) {
-          final parts? => _mesh(parts, army.colours[side]!, shiny: true),
-          null => null,
-        },
-      ),
-  };
-
-  static s3.Mesh _mesh(
-    _Parts parts,
-    Map<String, Color> colours, {
-    bool shiny = false,
-  }) => s3.Mesh.primitives(
-    primitives: [
-      for (final MapEntry(key: slot, value: geometry) in parts.entries)
-        s3.MeshPrimitive(geometry, _slot(slot, colours[slot]!, shiny)),
-    ],
-  );
-
-  static s3.Material _slot(String slot, Color colour, bool shiny) =>
-      switch (slot) {
-        'glow' =>
-          _paint(colour)
-            ..setEmissiveColor(colour.toRgba())
-            ..emissiveStrength = 1.2,
-        'metal' => _paint(colour, roughness: 0.35, metal: 0.6),
-        'ice' || 'water' => _paint(colour, roughness: 0.15),
-        _ => _paint(colour, roughness: shiny ? 0.36 : 0.9),
-      };
-
   final Look look;
   final DayLight light;
   final World _world;
   final scene = s3.Scene();
-  final Map<Side, Map<Role, _Figure>> _armies;
+  final Map<Side, Map<Role, Figure>> _armies;
   final s3.Geometry _tile = _bevelled();
 
   /// Squares with another colour lie just over the normal ones.
@@ -188,15 +137,6 @@ class BoardScene {
   Square? _lifted;
   s3.Node? _flash;
 
-  static s3.PhysicallyBasedMaterial _paint(
-    Color colour, {
-    double roughness = 0.55,
-    double metal = 0,
-  }) => s3.PhysicallyBasedMaterial()
-    ..setBaseColor(colour.toRgba())
-    ..roughnessFactor = roughness
-    ..metallicFactor = metal;
-
   s3.FmatMaterial _square(Color colour, Color vein, [double glow = 0]) =>
       boardMaterial(
         colour,
@@ -211,10 +151,10 @@ class BoardScene {
   late final _last = _square(look.place.last, look.place.last, 0.06);
   late final _selected = _square(AppColors.gold, AppColors.gold, 0.22);
   late final _check = _square(AppColors.mistake, AppColors.mistake, 0.3);
-  late final _mark = _paint(look.place.mark)
+  late final _mark = paint(look.place.mark)
     ..setEmissiveColor(look.place.mark.toRgba())
     ..emissiveStrength = 0.25;
-  late final _light3d = _slot('glow', AppColors.gold, false);
+  late final _light3d = slotMaterial('glow', AppColors.gold);
   final _dot = s3.CylinderGeometry(
     topRadius: 0.15,
     bottomRadius: 0.15,

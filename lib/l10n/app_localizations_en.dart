@@ -1480,6 +1480,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lookBlack => 'Black pieces';
 
   @override
+  String get lookReset => 'Back to the standard board and pieces';
+
+  @override
+  String lookCloser(String name) {
+    return 'Look closer: $name';
+  }
+
+  @override
+  String get lookTurn => 'Drag to turn the pieces.';
+
+  @override
+  String get lookMove => 'Show a move';
+
+  @override
+  String get lookChoose => 'Use these pieces';
+
+  @override
+  String get lookChosen => 'You use these pieces';
+
+  @override
   String get training3d => '3D board for training and replays too';
 
   @override

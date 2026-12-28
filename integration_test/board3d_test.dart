@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:math' show max;
 
 import 'package:blunderguard/app/providers.dart';
 import 'package:blunderguard/data/database.dart';
+import 'package:blunderguard/features/board3d/armies.dart';
 import 'package:blunderguard/features/board3d/board3d_settings.dart';
 import 'package:blunderguard/features/board3d/board_3d.dart';
 import 'package:blunderguard/features/board3d/board_camera.dart';
@@ -11,6 +13,7 @@ import 'package:blunderguard/l10n/app_localizations.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -171,10 +174,43 @@ void main() {
     for (var i = 1; i < count; i++) {
       final army = looks.armies[i % looks.armies.length];
       final place = looks.places[i % looks.places.length];
-      await db.setSetting(SettingKey.boardLook, '${Look(place, army, army)}');
+      await db.setSetting(
+        SettingKey.boardLook,
+        '${place.id},${army.id},${army.id}',
+      );
       await frames(tester, 1500);
       expect(failed, isFalse, reason: '${place.id} ${army.id}');
       expect(tester.takeException(), isNull, reason: '${place.id} ${army.id}');
+    }
+
+    // The board would hide a broken army behind the classic one, so load each
+    // of them without another to fall back on.
+    final loader = ArmyLoader();
+    for (final army in looks.armies) {
+      for (final side in Side.values) {
+        final pieces = await loader.load(army, side, spare: army);
+        expect(pieces.keys, containsAll(Role.values), reason: army.id);
+      }
+    }
+
+    // The classic pieces take over when a model or a picture is missing.
+    final json = jsonDecode(
+      await rootBundle.loadString('assets/board3d/looks.json'),
+    ) as Map<String, dynamic>;
+    final vikings = (json['armies'] as List)
+        .cast<Map<String, dynamic>>()
+        .firstWhere((army) => army['id'] == 'vikings');
+    final classic = looks.armies.first;
+    final expected = await loader.load(classic, Side.white, spare: classic);
+    for (final broken in [
+      Army({...vikings, 'id': 'missing'}),
+      Army({...vikings, 'sculpted': true}),
+    ]) {
+      final pieces = await loader.load(broken, Side.white, spare: classic);
+      expect(
+        pieces[Role.king]!.stands.primitives.first.geometry,
+        same(expected[Role.king]!.stands.primitives.first.geometry),
+      );
     }
 
     // Drawn long enough without trouble, so the next start may use it again.

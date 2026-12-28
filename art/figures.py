@@ -2,6 +2,9 @@
 
 Every part belongs to a slot, such as "side" or "metal". The app gives each slot
 its colour, so that White and Black share the same models.
+
+sculpt.py builds the same figure twice: as the app draws it, and with [fine] on
+and every detail, to make pictures of that detail.
 """
 
 import math
@@ -13,6 +16,7 @@ from mathutils import Matrix, Vector
 from shapes import turned
 
 parts = []
+fine = False
 
 
 def add(slot, part):
@@ -30,12 +34,13 @@ def mesh_part(slot, verts, faces):
 
 
 def lathe(slot, profile, at=(0, 0, 0), segments=28, stretch=(1, 1, 1)):
-    part = turned(slot, profile, None, at, segments=segments, rounding=1)
+    part = turned(slot, profile, None, at, segments=segments * (3 if fine else 1), rounding=3 if fine else 1)
     part.scale = stretch
     return add(slot, part)
 
 
 def ball(slot, at, radius, stretch=(1, 1, 1), segments=16):
+    segments *= 3 if fine else 1
     bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=segments // 2, radius=radius, location=at)
     bpy.context.object.scale = stretch
     return add(slot, bpy.context.object)
@@ -43,10 +48,18 @@ def ball(slot, at, radius, stretch=(1, 1, 1), segments=16):
 
 def rod(slot, a, b, radius, end=None, sides=12):
     a, b = Vector(a), Vector(b)
+    sides *= 3 if fine else 1
     bpy.ops.mesh.primitive_cone_add(vertices=sides, radius1=radius, radius2=radius if end is None else end,
                                     depth=(b - a).length, location=(a + b) / 2,
                                     rotation=(b - a).to_track_quat("Z", "Y").to_euler())
+    if fine:
+        soften(bpy.context.object, min(.025, .3 * max(radius, end or 0)))
     return add(slot, bpy.context.object)
+
+
+def soften(part, width):
+    modifier = part.modifiers.new("bevel", "BEVEL")
+    modifier.width, modifier.segments = width, 3 if fine else 1
 
 
 def box(slot, at, size, turn=(0, 0, 0), bevel=.03, taper=1.0):
@@ -56,8 +69,7 @@ def box(slot, at, size, turn=(0, 0, 0), bevel=.03, taper=1.0):
         shrink = taper if v.co.z > 0 else 1
         v.co = (v.co.x * size[0] * shrink, v.co.y * size[1] * shrink, v.co.z * size[2])
     if bevel:
-        modifier = part.modifiers.new("bevel", "BEVEL")
-        modifier.width, modifier.segments = bevel, 1
+        soften(part, bevel)
     return add(slot, part)
 
 
@@ -74,13 +86,14 @@ def plate(slot, outline, thickness, x=0, bevel=.03):
     bpy.ops.mesh.normals_make_consistent()
     bpy.ops.object.mode_set(mode="OBJECT")
     if bevel:
-        modifier = part.modifiers.new("bevel", "BEVEL")
-        modifier.width, modifier.segments = bevel, 1
+        soften(part, bevel)
     return part
 
 
 def tube(slot, points, radii, sides=12, steps=4):
     """A bent tube through [points], with a radius at each of them."""
+    if fine:
+        sides, steps = sides * 2, steps * 2
     p = [np.array(q, float) for q in (points[0], *points, points[-1])]
     line, sizes = [], []
     for i in range(1, len(p) - 2):

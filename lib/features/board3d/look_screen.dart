@@ -8,6 +8,7 @@ import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
+import 'army_stage.dart';
 import 'board3d_settings.dart';
 import 'daylight.dart';
 import 'looks.dart';
@@ -24,83 +25,223 @@ class LookScreen extends ConsumerWidget {
     void choose(Look look) => unawaited(
       ref.read(databaseProvider).setSetting(SettingKey.boardLook, '$look'),
     );
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.lookTitle)),
-      body: SafeArea(
-        child: looks == null || look == null
-            ? const Center(child: CircularProgressIndicator())
-            : ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  const _LightChoice(),
-                  ..._section(
-                    context,
-                    l10n.lookPlace,
-                    looks.places,
-                    (place) => place.picture,
-                    look.place,
-                    (place) => choose(look.copyWith(place: place)),
-                  ),
-                  ..._section(
-                    context,
-                    l10n.lookWhite,
-                    looks.armies,
-                    (army) => army.picture(Side.white),
-                    look.white,
-                    (army) => choose(look.copyWith(white: army)),
-                  ),
-                  ..._section(
-                    context,
-                    l10n.lookBlack,
-                    looks.armies,
-                    (army) => army.picture(Side.black),
-                    look.black,
-                    (army) => choose(look.copyWith(black: army)),
-                  ),
-                ],
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.lookTitle),
+          actions: [
+            if (looks != null && look != null && look != looks.standard)
+              IconButton(
+                tooltip: l10n.lookReset,
+                onPressed: () => choose(looks.standard),
+                icon: const Icon(Icons.restart_alt),
               ),
+          ],
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l10n.lookPlace),
+              Tab(text: l10n.white),
+              Tab(text: l10n.black),
+            ],
+          ),
+        ),
+        body: SafeArea(
+          child: looks == null || look == null
+              ? const Center(child: CircularProgressIndicator())
+              : TabBarView(
+                  children: [
+                    _Choices(
+                      themes: looks.places,
+                      picture: (place) => place.picture,
+                      chosen: look.place,
+                      onChosen: (place) => choose(look.copyWith(place: place)),
+                      top: const _LightChoice(),
+                    ),
+                    for (final side in Side.values)
+                      _Choices(
+                        themes: looks.armies,
+                        picture: (army) => army.picture(side),
+                        chosen: look.army(side),
+                        onChosen: (army) => choose(look.withArmy(side, army)),
+                        onDetails: (army) => _details(
+                          context,
+                          army,
+                          side,
+                          look,
+                          () => choose(look.withArmy(side, army)),
+                        ),
+                      ),
+                  ],
+                ),
+        ),
       ),
     );
   }
 
-  List<Widget> _section<T extends Theme3D>(
+  void _details(
     BuildContext context,
-    String title,
-    List<T> themes,
-    String Function(T theme) picture,
-    T chosen,
-    void Function(T theme) onChosen,
-  ) => [
-    Semantics(
-      header: true,
-      child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+    Army army,
+    Side side,
+    Look look,
+    VoidCallback onChosen,
+  ) => unawaited(
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (context) => ArmyDetails(
+        army: army,
+        side: side,
+        spare: look.spare,
+        chosen: look.army(side) == army,
+        onChosen: () {
+          onChosen();
+          Navigator.pop(context);
+        },
+      ),
     ),
-    const SizedBox(height: 8),
-    LayoutBuilder(
-      builder: (context, constraints) {
-        // Two columns on a phone, and more where there is room.
-        final columns = (constraints.maxWidth / 170).floor().clamp(1, 6);
-        final width = (constraints.maxWidth - 12 * (columns - 1)) / columns;
-        return Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          children: [
-            for (final theme in themes)
-              SizedBox(
-                width: width,
-                child: _Choice(
-                  theme: theme,
-                  picture: picture(theme),
-                  chosen: theme == chosen,
-                  onTap: () => onChosen(theme),
+  );
+}
+
+/// An army from close by, before choosing it.
+class ArmyDetails extends StatefulWidget {
+  const ArmyDetails({
+    required this.army,
+    required this.side,
+    required this.spare,
+    required this.chosen,
+    required this.onChosen,
+    super.key,
+  });
+
+  final Army army;
+  final Side side;
+  final Army spare;
+  final bool chosen;
+  final VoidCallback onChosen;
+
+  @override
+  State<ArmyDetails> createState() => _ArmyDetailsState();
+}
+
+class _ArmyDetailsState extends State<ArmyDetails> {
+  final _stage = GlobalKey<ArmyStageState>();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final texts = Theme.of(context).textTheme;
+    final name = widget.army.name(Localizations.localeOf(context));
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(name, style: texts.titleLarge, textAlign: TextAlign.center),
+          Text(
+            widget.side == Side.white ? l10n.lookWhite : l10n.lookBlack,
+            style: texts.bodyMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 12),
+          AspectRatio(
+            aspectRatio: 1.15,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: widget.army.sky,
                 ),
               ),
-          ],
-        );
-      },
-    ),
-    const SizedBox(height: 24),
-  ];
+              child: ArmyStage(
+                key: _stage,
+                army: widget.army,
+                side: widget.side,
+                spare: widget.spare,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.lookTurn,
+            style: texts.bodySmall,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => _stage.currentState?.showMove(),
+            icon: const Icon(Icons.play_arrow),
+            label: Text(l10n.lookMove),
+          ),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: widget.chosen ? null : widget.onChosen,
+            icon: const Icon(Icons.check),
+            label: Text(widget.chosen ? l10n.lookChosen : l10n.lookChoose),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Cards with pictures, in two columns on a phone.
+class _Choices<T extends Theme3D> extends StatelessWidget {
+  const _Choices({
+    required this.themes,
+    required this.picture,
+    required this.chosen,
+    required this.onChosen,
+    this.onDetails,
+    this.top,
+    super.key,
+  });
+
+  final List<T> themes;
+  final String Function(T theme) picture;
+  final T chosen;
+  final void Function(T theme) onChosen;
+  final void Function(T theme)? onDetails;
+  final Widget? top;
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(16),
+    children: [
+      ?top,
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final columns = (constraints.maxWidth / 170).floor().clamp(1, 6);
+          final width = (constraints.maxWidth - 12 * (columns - 1)) / columns;
+          return Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              for (final theme in themes)
+                SizedBox(
+                  width: width,
+                  child: _Choice(
+                    theme: theme,
+                    picture: picture(theme),
+                    chosen: theme == chosen,
+                    onTap: () => onChosen(theme),
+                    onDetails: switch (onDetails) {
+                      final show? => () => show(theme),
+                      null => null,
+                    },
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    ],
+  );
 }
 
 /// The time of day around the board.
@@ -152,12 +293,14 @@ class _Choice extends StatelessWidget {
     required this.picture,
     required this.chosen,
     required this.onTap,
+    this.onDetails,
   });
 
   final Theme3D theme;
   final String picture;
   final bool chosen;
   final VoidCallback onTap;
+  final VoidCallback? onDetails;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -195,7 +338,12 @@ class _Choice extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 8, 10),
+              padding: EdgeInsets.fromLTRB(
+                12,
+                onDetails == null ? 8 : 0,
+                onDetails == null ? 8 : 0,
+                onDetails == null ? 10 : 0,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -206,6 +354,14 @@ class _Choice extends StatelessWidget {
                       Icons.check_circle,
                       size: 20,
                       color: AppColors.gold,
+                    ),
+                  if (onDetails case final show?)
+                    IconButton(
+                      tooltip: AppLocalizations.of(
+                        context,
+                      ).lookCloser(theme.name(Localizations.localeOf(context))),
+                      onPressed: show,
+                      icon: const Icon(Icons.threed_rotation),
                     ),
                 ],
               ),

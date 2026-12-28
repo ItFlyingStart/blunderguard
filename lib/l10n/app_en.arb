@@ -1175,6 +1175,19 @@
   "lookPlace": "Board",
   "lookWhite": "White pieces",
   "lookBlack": "Black pieces",
+  "lookReset": "Back to the standard board and pieces",
+  "lookCloser": "Look closer: {name}",
+  "@lookCloser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lookTurn": "Drag to turn the pieces.",
+  "lookMove": "Show a move",
+  "lookChoose": "Use these pieces",
+  "lookChosen": "You use these pieces",
   "training3d": "3D board for training and replays too",
   "soundTitle": "Sound and music",
   "soundHelp": "Moves, surroundings and music.",

@@ -46,6 +46,7 @@ flutter:
     - assets/images/
     - assets/images/board3d/
     - assets/board3d/looks.json
+    - assets/board3d/skins/
     - assets/sounds/effects/
     - assets/sounds/places/
     - assets/sounds/music/
