@@ -1,6 +1,8 @@
 import 'package:blunderguard/data/database.dart';
+import 'package:blunderguard/domain/pgn_import.dart';
 import 'package:blunderguard/engine/engine_service.dart';
 import 'package:dartchess/dartchess.dart' show Position, Side;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,6 +34,24 @@ void main() {
     await playMove(tester, 'f2f3');
     expect(find.text('Your move.'), findsOneWidget);
     expect(find.text('1. f3 e5'), findsOneWidget);
+    // Everything so far can be copied during the game.
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String;
+        }
+        return null;
+      },
+    );
+    await tapText(tester, 'Copy the moves');
+    await tester.pumpAndSettle();
+    expect(copied, '1. f3 e5');
+    expect(find.text('Copied. You can paste it anywhere.'), findsOneWidget);
+    await tapText(tester, 'Copy the game (PGN)');
+    await tester.pumpAndSettle();
+    expect(ParsedGame.fromPgn(copied!).sans, ['f3', 'e5']);
     await playMove(tester, 'g2g4');
     expect(find.text('You lost.'), findsOneWidget);
     expect(find.text('By checkmate'), findsOneWidget);

@@ -10,9 +10,11 @@ import '../../app/async_view.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../domain/game.dart';
+import '../../domain/move_facts.dart';
 import '../../domain/opponent.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/game_board.dart';
+import '../board/move_record.dart';
 import '../board/position_board.dart';
 import '../board3d/board3d_settings.dart';
 import '../board3d/board_camera.dart';
@@ -172,7 +174,8 @@ class _GameView extends ConsumerWidget {
               children: [
                 Text(_status(l10n)),
                 if (game.end case final end?) Text(l10n.endReason(end.name)),
-                if (game.moves.isNotEmpty) Text(_lastMoves()),
+                // A short game is shown below as a whole.
+                if (game.moves.length > 6) Text(_lastMoves()),
               ],
             ),
           ),
@@ -230,6 +233,11 @@ class _GameView extends ConsumerWidget {
               child: Text(l10n.newGame),
             ),
           ],
+          if (game.moves.isNotEmpty)
+            MoveRecord(
+              moves: numberedMoves(game.positions.first, game.sans),
+              pgn: () => game.toPgn(ref.read(clockProvider)()),
+            ),
         ],
       ),
     );
@@ -249,11 +257,11 @@ class _GameView extends ConsumerWidget {
   /// The last few moves in normal notation, such as `12. Nf3 Nc6 13. O-O`.
   String _lastMoves() {
     final buffer = StringBuffer();
-    var first = game.moves.length > 6 ? game.moves.length - 6 : 0;
+    var first = game.moves.length - 6;
     if (first.isOdd) first++;
     for (var ply = first; ply < game.moves.length; ply++) {
       if (ply.isEven) buffer.write('${ply ~/ 2 + 1}. ');
-      buffer.write('${game.positions[ply].makeSan(game.moves[ply]).$2} ');
+      buffer.write('${game.sans[ply]} ');
     }
     return buffer.toString().trimRight();
   }

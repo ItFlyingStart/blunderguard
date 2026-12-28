@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import '../../app/router.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
 import '../board3d/board3d_settings.dart';
+import '../board3d/looks.dart';
 import 'backup_section.dart';
 
 const sourceUrl = 'https://github.com/ItFlyingStart/blunderguard';
@@ -29,6 +31,8 @@ class SettingsScreen extends ConsumerWidget {
               ref.read(databaseProvider).setSetting(SettingKey.language, value),
           child: ListView(
             children: [
+              const _LookTile(),
+              const Divider(),
               ListTile(title: Text(l10n.languageTitle)),
               RadioListTile<String?>(
                 value: null,
@@ -69,12 +73,6 @@ class SettingsScreen extends ConsumerWidget {
                         .setSetting(SettingKey.livingWorld, on ? null : 'off'),
                   ),
                 ),
-              ListTile(
-                title: Text(l10n.lookTitle),
-                subtitle: Text(l10n.lookHelp),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => unawaited(context.push(Routes.look)),
-              ),
               ListTile(
                 title: Text(l10n.boardMotionTitle),
                 subtitle: Wrap(
@@ -126,6 +124,58 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The chosen board and pieces, which open the screen to choose others.
+class _LookTile extends ConsumerWidget {
+  const _LookTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final look = ref.watch(lookProvider).value;
+    return ListTile(
+      leading: const Icon(Icons.palette_outlined),
+      title: Text(l10n.lookTitle),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Text(
+            look == null
+                ? l10n.lookHelp
+                : l10n.lookNow(
+                    look.place.name(locale),
+                    look.white.name(locale),
+                    look.black.name(locale),
+                  ),
+          ),
+          if (look != null)
+            ExcludeSemantics(
+              child: Row(
+                spacing: 8,
+                children: [
+                  for (final picture in [
+                    look.place.picture,
+                    look.white.picture(Side.white),
+                    look.black.picture(Side.black),
+                  ])
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.asset(picture),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => unawaited(context.push(Routes.look)),
     );
   }
 }

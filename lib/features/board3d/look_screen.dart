@@ -56,7 +56,10 @@ class LookScreen extends ConsumerWidget {
                       picture: (place) => place.picture,
                       chosen: look.place,
                       onChosen: (place) => choose(look.copyWith(place: place)),
-                      top: const _LightChoice(),
+                      top: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [_Turn3dOn(), _LightChoice()],
+                      ),
                     ),
                     for (final side in Side.values)
                       _Choices(
@@ -371,4 +374,25 @@ class _Choice extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Offers the 3D board while it is off, because nothing here shows without it.
+class _Turn3dOn extends ConsumerWidget {
+  const _Turn3dOn();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    if (ref.watch(board3dProvider).value ?? true) {
+      return const SizedBox.shrink();
+    }
+    return SwitchListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(l10n.board3d),
+      subtitle: Text(l10n.lookFlat),
+      value: false,
+      onChanged: (on) =>
+          unawaited(ref.read(board3dProvider.notifier).choose(on: on)),
+    );
+  }
 }

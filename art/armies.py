@@ -360,91 +360,8 @@ def medieval_king():
     box("wood", (.46, .72, 1.56), (.1, .1, .26), bevel=.01)
 
 
-# --- Imperial China ---
-
-def china_pawn():
-    z = person("pawn")
-    lathe("accent", [(.54, z + .02), (.52, z + .06), (.22, z + .28), (.05, z + .42), (.01, z + .46)])
-    arm(.4, .3, .9, 1.0)
-    spear(.42, .34, 1.25)
-
-
-def china_rook():
-    """A wide gatehouse with a double roof."""
-    foot()
-    box("side", (0, 0, .74), (1.36, 1.36, .66), taper=.92)
-    for y in (-1, 1):
-        box("wood", (0, y * .66, .68), (.42, .1, .5), bevel=.02)
-    lathe("accent", [(1.16, 1.04), (1.18, 1.1), (.74, 1.32), (.01, 1.32)], segments=4)
-    for part in _last():
-        part.rotation_euler.z = math.pi / 4
-    box("side", (0, 0, 1.42), (.98, .98, .3))
-    for x in (-.42, .42):
-        for y in (-.42, .42):
-            rod("wood", (x, y, 1.28), (x, y, 1.58), .06, sides=6)
-    roof(1.54, .94, .48)
-    ball("metal", (0, 0, 2.08), .13, segments=8)
-
-
 def _last(count=1):
     return parts[-count:]
-
-
-def china_knight():
-    foot()
-    horse("side", "accent", "wood", "accent")
-    for x, y, z in ((-.24, .32, 1.3), (0, .42, 1.26), (.24, .32, 1.3)):
-        ball("metal", (x, y, z), .11, segments=8)
-
-
-def china_bishop():
-    """The scholar, with the long wings of his hat and a scroll."""
-    z = person("bishop")
-    beard(z, .6)
-    lathe("accent", [(.28, z + .08), (.3, z + .12), (.29, z + .36), (.01, z + .38)], segments=16)
-    box("accent", (0, -.08, z + .52), (.42, .3, .4), bevel=.05)
-    for x in (-1, 1):
-        box("accent", (x * .56, -.12, z + .3), (.66, .08, .15), (0, x * 6, 0), bevel=.02)
-        arm(x * .24, .44, 1.24, 1.5)
-    rod("foam", (-.32, .5, 1.3), (.32, .5, 1.3), .11, sides=12)
-    for x in (-.34, .34):
-        rod("wood", (x - .06, .5, 1.3), (x + .06, .5, 1.3), .06, sides=8)
-
-
-def china_queen():
-    """The empress, with a phoenix crown and a fan."""
-    z = person("queen")
-    hair(z, "wood", 0)
-    for x in (-1, 1):
-        ball("wood", (x * .3, -.06, z + .26), .2, segments=10)
-        rod("accent", (x * .56, 0, z + .3), (x * .56, 0, z - .1), .07, .02, 6)
-        rod("metal", (x * .3, 0, z + .32), (x * .6, 0, z + .32), .045, sides=6)
-    # The crown opens like the tail of a phoenix.
-    for i in range(7):
-        a = math.radians(90 + 25 * (i - 3))
-        c, s = math.cos(a), math.sin(a)
-        rod("metal" if i % 2 else "accent", (.16 * c, -.04, z + .24 + .12 * s), (.6 * c, -.1, z + .26 + .62 * s), .05, .1, 6)
-        ball("accent" if i % 2 else "metal", (.62 * c, -.1, z + .27 + .64 * s), .09, segments=6)
-    arm(-.3, .4, 1.4, 1.75)
-    arm(.34, .42, 1.4, 1.75)
-    disc("accent", (.1, .52, 1.62), .26)
-    disc("metal", (.1, .52, 1.62), .1, .1)
-
-
-def china_king():
-    """The emperor. His flat hat has strings of beads in front and behind."""
-    z = person("king")
-    cape()
-    beard(z, .62)
-    lathe("metal", [(.32, z + .1), (.34, z + .12), (.33, z + .46), (.01, z + .46)], segments=16)
-    box("accent", (0, 0, z + .56), (.92, 1.24, .16), bevel=.03)
-    ball("metal", (0, 0, z + .74), .16, segments=10)
-    for y in (-.54, .56):
-        for x in (-.36, -.12, .12, .36):
-            rod("metal", (x, y, z + .5), (x, y, z + .14), .05, .035, 5)
-    for x in (-1, 1):
-        arm(x * .3, .66, 1.5, 1.85)
-    box("metal", (0, .72, 1.62), (.18, .07, .5), bevel=.01)
 
 
 # --- Greece and Rome ---
@@ -1466,7 +1383,7 @@ def animal_king():
 
 
 ROLES = ("pawn", "knight", "bishop", "rook", "queen", "king")
-PREFIXES = {"medieval": "medieval", "china": "china", "vikings": "viking", "greece": "greek", "rome": "roman",
+PREFIXES = {"medieval": "medieval", "vikings": "viking", "greece": "greek", "rome": "roman",
             "heaven": "heaven", "stars": "stars", "andes": "andes", "mechs": "mech",
             "first": "first", "second": "second", "animals": "animal"}
 # A mech also has a shape for driving or flying, such as pawnmove.

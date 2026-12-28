@@ -69,4 +69,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Nothing was changed'), findsOneWidget);
   });
+
+  testWidgets('offers the board and pieces, with 3D on or off', (tester) async {
+    final app = TestApp();
+    await app.db.setSetting(SettingKey.boardLook, 'winter,china,robots');
+    await app.pump(tester);
+    await tester.tap(find.byType(PopupMenuButton<void>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Winter kingdom. White: Imperial China. Black: Robots.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Board and pieces'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Classic').first);
+    await tester.pumpAndSettle();
+    expect(
+      await app.db.readSetting(SettingKey.boardLook),
+      'classic,china,robots',
+    );
+  });
 }

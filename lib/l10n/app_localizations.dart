@@ -809,12 +809,6 @@ abstract class AppLocalizations {
   /// **'Winning chances fell from {before}% to {after}%.'**
   String chanceDrop(int before, int after);
 
-  /// No description provided for @betterMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Better: {move}'**
-  String betterMove(String move);
-
   /// No description provided for @strongestReply.
   ///
   /// In en, this message translates to:
@@ -2500,6 +2494,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value}'**
   String oneDecimal(double value);
+
+  /// No description provided for @movesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get movesTitle;
+
+  /// No description provided for @copyMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the moves'**
+  String get copyMoves;
+
+  /// No description provided for @copyGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the game (PGN)'**
+  String get copyGame;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. You can paste it anywhere.'**
+  String get copied;
+
+  /// No description provided for @explainMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain this move'**
+  String get explainMove;
+
+  /// No description provided for @backToGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the game'**
+  String get backToGame;
+
+  /// No description provided for @whyBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Why {move} is better'**
+  String whyBetter(String move);
+
+  /// No description provided for @whyBest.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} was the best move'**
+  String whyBest(String move);
+
+  /// No description provided for @whyNearlyBest.
+  ///
+  /// In en, this message translates to:
+  /// **'{move} hardly changes the winning chances. The best move was {best}.'**
+  String whyNearlyBest(String move, String best);
+
+  /// No description provided for @whyWorse.
+  ///
+  /// In en, this message translates to:
+  /// **'What goes wrong after {move}'**
+  String whyWorse(String move);
+
+  /// No description provided for @whyQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is lost at once. The pieces just stand less well, and that shows later. Play both lines to see the difference.'**
+  String get whyQuiet;
+
+  /// No description provided for @lineGoes.
+  ///
+  /// In en, this message translates to:
+  /// **'It can go on like this: {line}'**
+  String lineGoes(String line);
+
+  /// No description provided for @playLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Play it from {move}'**
+  String playLine(String move);
+
+  /// No description provided for @chancesCompared.
+  ///
+  /// In en, this message translates to:
+  /// **'Winning chances: {best}% after {better}, {left}% after {played}.'**
+  String chancesCompared(int best, String better, int left, String played);
+
+  /// No description provided for @outcomeMate.
+  ///
+  /// In en, this message translates to:
+  /// **'The line ends in checkmate.'**
+  String get outcomeMate;
+
+  /// No description provided for @outcomeWins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This wins one pawn.} other{This wins material worth {count} pawns.}}'**
+  String outcomeWins(int count);
+
+  /// No description provided for @outcomeLoses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This loses one pawn.} other{This loses material worth {count} pawns.}}'**
+  String outcomeLoses(int count);
+
+  /// No description provided for @outcomeCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{It costs one pawn, but there is nothing better.} other{It costs material worth {count} pawns, but there is nothing better.}}'**
+  String outcomeCosts(int count);
+
+  /// No description provided for @outcomeMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The chance to win one pawn is gone.} other{The chance to win material worth {count} pawns is gone.}}'**
+  String outcomeMissed(int count);
+
+  /// No description provided for @outcomeEven.
+  ///
+  /// In en, this message translates to:
+  /// **'Neither side loses material in this line.'**
+  String get outcomeEven;
+
+  /// No description provided for @factTakes.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes {piece} on {square}.'**
+  String factTakes(String piece, String square);
+
+  /// No description provided for @factCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'It gives check, so the opponent has to react at once.'**
+  String get factCheck;
+
+  /// No description provided for @factCastles.
+  ///
+  /// In en, this message translates to:
+  /// **'It brings the king to safety and the rook into the game.'**
+  String get factCastles;
+
+  /// No description provided for @factSaves.
+  ///
+  /// In en, this message translates to:
+  /// **'On {square}, {piece} was in danger. Now it is safe.'**
+  String factSaves(String piece, String square);
+
+  /// No description provided for @factProtects.
+  ///
+  /// In en, this message translates to:
+  /// **'On {square}, {piece} was in danger. This move solves that.'**
+  String factProtects(String piece, String square);
+
+  /// No description provided for @factThreatens.
+  ///
+  /// In en, this message translates to:
+  /// **'It threatens to win {piece} on {square}.'**
+  String factThreatens(String piece, String square);
+
+  /// No description provided for @factDevelops.
+  ///
+  /// In en, this message translates to:
+  /// **'It brings {piece} into the game. In the opening, all your pieces should join in quickly.'**
+  String factDevelops(String piece);
+
+  /// No description provided for @factCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'It takes space in the centre. From there, pieces reach every side of the board.'**
+  String get factCentre;
+
+  /// No description provided for @factOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'It puts the rook on a file without its own pawns, so nothing of yours blocks it.'**
+  String get factOpenFile;
+
+  /// No description provided for @factPassedPawn.
+  ///
+  /// In en, this message translates to:
+  /// **'No enemy pawn can stop this pawn any more, and it comes closer to becoming a queen.'**
+  String get factPassedPawn;
+
+  /// No description provided for @factActiveKing.
+  ///
+  /// In en, this message translates to:
+  /// **'With few pieces left, the king is a strong piece. It walks towards the centre.'**
+  String get factActiveKing;
+
+  /// No description provided for @factRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'It gives {piece} more room: from {before} to {after} squares.'**
+  String factRoom(String piece, int before, int after);
+
+  /// No description provided for @factLoses.
+  ///
+  /// In en, this message translates to:
+  /// **'On {square}, {piece} is in danger, and the opponent takes it.'**
+  String factLoses(String piece, String square);
+
+  /// No description provided for @factNoCastling.
+  ///
+  /// In en, this message translates to:
+  /// **'You can no longer castle, so it is harder to keep the king safe.'**
+  String get factNoCastling;
+
+  /// No description provided for @lookNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}. White: {white}. Black: {black}.'**
+  String lookNow(String place, String white, String black);
+
+  /// No description provided for @lookFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Boards and pieces like these need the 3D board.'**
+  String get lookFlat;
 }
 
 class _AppLocalizationsDelegate

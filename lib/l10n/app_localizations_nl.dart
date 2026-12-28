@@ -570,11 +570,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String betterMove(String move) {
-    return 'Beter: $move';
-  }
-
-  @override
   String strongestReply(String move) {
     return 'Sterkste antwoord: $move';
   }
@@ -2025,4 +2020,184 @@ class AppLocalizationsNl extends AppLocalizations {
 
     return '$valueString';
   }
+
+  @override
+  String get movesTitle => 'Zetten';
+
+  @override
+  String get copyMoves => 'Kopieer de zetten';
+
+  @override
+  String get copyGame => 'Kopieer de partij (PGN)';
+
+  @override
+  String get copied => 'Gekopieerd. Je kunt het overal plakken.';
+
+  @override
+  String get explainMove => 'Leg deze zet uit';
+
+  @override
+  String get backToGame => 'Terug naar de partij';
+
+  @override
+  String whyBetter(String move) {
+    return 'Waarom $move beter is';
+  }
+
+  @override
+  String whyBest(String move) {
+    return '$move was de beste zet';
+  }
+
+  @override
+  String whyNearlyBest(String move, String best) {
+    return '$move verandert de winstkansen nauwelijks. De beste zet was $best.';
+  }
+
+  @override
+  String whyWorse(String move) {
+    return 'Wat er misgaat na $move';
+  }
+
+  @override
+  String get whyQuiet =>
+      'Er gaat niet meteen iets verloren. De stukken staan alleen minder goed, en dat merk je later. Speel beide varianten om het verschil te zien.';
+
+  @override
+  String lineGoes(String line) {
+    return 'Zo kan het verdergaan: $line';
+  }
+
+  @override
+  String playLine(String move) {
+    return 'Speel het na vanaf $move';
+  }
+
+  @override
+  String chancesCompared(int best, String better, int left, String played) {
+    return 'Winstkansen: $best% na $better, $left% na $played.';
+  }
+
+  @override
+  String get outcomeMate => 'De variant eindigt in schaakmat.';
+
+  @override
+  String outcomeWins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dit wint materiaal ter waarde van $count pionnen.',
+      one: 'Dit wint een pion.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String outcomeLoses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dit verliest materiaal ter waarde van $count pionnen.',
+      one: 'Dit verliest een pion.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String outcomeCosts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Het kost materiaal ter waarde van $count pionnen, maar er is niets beters.',
+      one: 'Het kost een pion, maar er is niets beters.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String outcomeMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'De kans om materiaal ter waarde van $count pionnen te winnen is voorbij.',
+      one: 'De kans om een pion te winnen is voorbij.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get outcomeEven => 'In deze variant verliest niemand materiaal.';
+
+  @override
+  String factTakes(String piece, String square) {
+    return 'Het slaat $piece op $square.';
+  }
+
+  @override
+  String get factCheck =>
+      'Het geeft schaak, dus de tegenstander moet meteen reageren.';
+
+  @override
+  String get factCastles =>
+      'Het brengt de koning in veiligheid en de toren in het spel.';
+
+  @override
+  String factSaves(String piece, String square) {
+    return 'Op $square was $piece in gevaar. Nu is dat voorbij.';
+  }
+
+  @override
+  String factProtects(String piece, String square) {
+    return 'Op $square was $piece in gevaar. Deze zet lost dat op.';
+  }
+
+  @override
+  String factThreatens(String piece, String square) {
+    return 'Het dreigt $piece op $square te winnen.';
+  }
+
+  @override
+  String factDevelops(String piece) {
+    return 'Het brengt $piece in het spel. In de opening moeten al je stukken snel meedoen.';
+  }
+
+  @override
+  String get factCentre =>
+      'Het neemt ruimte in het centrum. Vandaar kunnen stukken overal naartoe.';
+
+  @override
+  String get factOpenFile =>
+      'Het zet de toren op een lijn zonder eigen pionnen, dus niets van jezelf staat in de weg.';
+
+  @override
+  String get factPassedPawn =>
+      'Geen vijandelijke pion kan deze pion nog tegenhouden, en hij komt dichter bij promotie.';
+
+  @override
+  String get factActiveKing =>
+      'Met weinig stukken over is de koning een sterk stuk. Hij loopt naar het centrum.';
+
+  @override
+  String factRoom(String piece, int before, int after) {
+    return 'Het geeft $piece meer ruimte: van $before naar $after velden.';
+  }
+
+  @override
+  String factLoses(String piece, String square) {
+    return 'Op $square staat $piece in gevaar, en de tegenstander slaat toe.';
+  }
+
+  @override
+  String get factNoCastling =>
+      'Rokeren kan niet meer, dus de koning is moeilijker te beschermen.';
+
+  @override
+  String lookNow(String place, String white, String black) {
+    return '$place. Wit: $white. Zwart: $black.';
+  }
+
+  @override
+  String get lookFlat => 'Voor deze borden en stukken is het 3D-bord nodig.';
 }

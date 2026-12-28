@@ -6,6 +6,7 @@ import 'package:blunderguard/engine/engine_service.dart';
 import 'package:blunderguard/engine/search.dart';
 import 'package:blunderguard/features/review/analysis_controller.dart';
 import 'package:blunderguard/features/review/import_screen.dart';
+import 'package:blunderguard/l10n/app_localizations.dart';
 import 'package:dartchess/dartchess.dart' show Position, Side;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -132,7 +133,7 @@ void main() {
       findsOneWidget,
     );
     // The answer stays hidden, so trying again is worth it.
-    expect(find.textContaining('Better:'), findsNothing);
+    expect(find.textContaining('is better'), findsNothing);
     await tapText(tester, 'Try again');
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -150,8 +151,40 @@ void main() {
     await openGame(tester, player: 'Bram');
     await tapText(tester, 'Find my mistakes');
     await tapText(tester, 'Show on the board');
-    expect(find.text('Better: g6'), findsOneWidget);
+    expect(find.text('Why g6 is better'), findsOneWidget);
     expect(find.text('3. Bc4'), findsOneWidget);
+    expect(find.text('What goes wrong after Nf6'), findsOneWidget);
+    expect(find.text('The line ends in checkmate.'), findsOneWidget);
+    expect(
+      find.text('Winning chances: 50% after g6, 0% after Nf6.'),
+      findsOneWidget,
+    );
+    // Both lines can be played on the board.
+    await tapText(tester, 'Play it from Nf6');
+    expect(find.text('3… Nf6'), findsOneWidget);
+    await tester.tap(find.byTooltip('Next move'));
+    await tester.pumpAndSettle();
+    expect(find.text('4. Qxf7#'), findsOneWidget);
+    await tapText(tester, 'Back to the game');
+    expect(find.text('3. Bc4'), findsOneWidget);
+  });
+
+  testWidgets('explains any move after the analysis', (tester) async {
+    await openGame(tester, player: 'Bram');
+    expect(find.text('Explain this move'), findsNothing);
+    await tapText(tester, 'Find my mistakes');
+    await tester.ensureVisible(find.byTooltip('Last position'));
+    await tester.tap(find.byTooltip('Last position'));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Explain this move');
+    expect(find.text('Qxf7# was the best move'), findsOneWidget);
+    expect(find.text('It is checkmate at once.'), findsOneWidget);
+    expect(find.text('It takes the pawn on f7.'), findsOneWidget);
+    // It names the piece and the square, in that order.
+    expect(
+      lookupAppLocalizations(const Locale('en')).factSaves('the knight', 'f3'),
+      'On f3, the knight was in danger. Now it is safe.',
+    );
   });
 
   testWidgets('steps through the moves', (tester) async {

@@ -83,7 +83,7 @@ Pictures are in `before` and `after`, and `stars-before-after.webp` shows the ne
 
 ## A new army
 
-The robots are a sculpted set; see [the notes of the redesign](../redesign/NOTES.md). For the others:
+The robots and Imperial China are sculpted sets; see [the notes of the redesign](../redesign/NOTES.md). For the others:
 
 1. Write six functions in `art/armies.py`, one for each piece, and add the army to `PREFIXES`.
    For people, `person` gives each piece its own body, `cape` is for the king and `uniform` is for

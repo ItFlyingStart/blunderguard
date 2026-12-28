@@ -318,14 +318,6 @@
       }
     }
   },
-  "betterMove": "Better: {move}",
-  "@betterMove": {
-    "placeholders": {
-      "move": {
-        "type": "String"
-      }
-    }
-  },
   "strongestReply": "Strongest reply: {move}",
   "@strongestReply": {
     "placeholders": {
@@ -1503,5 +1495,213 @@
         }
       }
     }
-  }
+  },
+  "movesTitle": "Moves",
+  "copyMoves": "Copy the moves",
+  "copyGame": "Copy the game (PGN)",
+  "copied": "Copied. You can paste it anywhere.",
+  "explainMove": "Explain this move",
+  "backToGame": "Back to the game",
+  "whyBetter": "Why {move} is better",
+  "@whyBetter": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "whyBest": "{move} was the best move",
+  "@whyBest": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "whyNearlyBest": "{move} hardly changes the winning chances. The best move was {best}.",
+  "@whyNearlyBest": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "whyWorse": "What goes wrong after {move}",
+  "@whyWorse": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "whyQuiet": "Nothing is lost at once. The pieces just stand less well, and that shows later. Play both lines to see the difference.",
+  "lineGoes": "It can go on like this: {line}",
+  "@lineGoes": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "playLine": "Play it from {move}",
+  "@playLine": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "chancesCompared": "Winning chances: {best}% after {better}, {left}% after {played}.",
+  "@chancesCompared": {
+    "placeholders": {
+      "best": {
+        "type": "int"
+      },
+      "better": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      },
+      "played": {
+        "type": "String"
+      }
+    }
+  },
+  "outcomeMate": "The line ends in checkmate.",
+  "outcomeWins": "{count, plural, =1{This wins one pawn.} other{This wins material worth {count} pawns.}}",
+  "@outcomeWins": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outcomeLoses": "{count, plural, =1{This loses one pawn.} other{This loses material worth {count} pawns.}}",
+  "@outcomeLoses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outcomeCosts": "{count, plural, =1{It costs one pawn, but there is nothing better.} other{It costs material worth {count} pawns, but there is nothing better.}}",
+  "@outcomeCosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outcomeMissed": "{count, plural, =1{The chance to win one pawn is gone.} other{The chance to win material worth {count} pawns is gone.}}",
+  "@outcomeMissed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outcomeEven": "Neither side loses material in this line.",
+  "factTakes": "It takes {piece} on {square}.",
+  "@factTakes": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "factCheck": "It gives check, so the opponent has to react at once.",
+  "factCastles": "It brings the king to safety and the rook into the game.",
+  "factSaves": "On {square}, {piece} was in danger. Now it is safe.",
+  "@factSaves": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "factProtects": "On {square}, {piece} was in danger. This move solves that.",
+  "@factProtects": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "factThreatens": "It threatens to win {piece} on {square}.",
+  "@factThreatens": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "factDevelops": "It brings {piece} into the game. In the opening, all your pieces should join in quickly.",
+  "@factDevelops": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "factCentre": "It takes space in the centre. From there, pieces reach every side of the board.",
+  "factOpenFile": "It puts the rook on a file without its own pawns, so nothing of yours blocks it.",
+  "factPassedPawn": "No enemy pawn can stop this pawn any more, and it comes closer to becoming a queen.",
+  "factActiveKing": "With few pieces left, the king is a strong piece. It walks towards the centre.",
+  "factRoom": "It gives {piece} more room: from {before} to {after} squares.",
+  "@factRoom": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "factLoses": "On {square}, {piece} is in danger, and the opponent takes it.",
+  "@factLoses": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "factNoCastling": "You can no longer castle, so it is harder to keep the king safe.",
+  "lookNow": "{place}. White: {white}. Black: {black}.",
+  "@lookNow": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "white": {
+        "type": "String"
+      },
+      "black": {
+        "type": "String"
+      }
+    }
+  },
+  "lookFlat": "Boards and pieces like these need the 3D board."
 }

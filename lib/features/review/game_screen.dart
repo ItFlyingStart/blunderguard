@@ -15,14 +15,17 @@ import '../../data/database.dart';
 import '../../data/game_repository.dart';
 import '../../domain/coach.dart';
 import '../../domain/game_review.dart';
+import '../../domain/move_facts.dart';
 import '../../domain/pgn_import.dart';
 import '../../engine/search.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/game_board.dart';
+import '../board/move_record.dart';
 import '../board/position_board.dart';
 import '../board/replay_controls.dart';
 import '../notation/move_words.dart';
 import 'analysis_controller.dart';
+import 'move_explanation.dart';
 import 'tactic_text.dart';
 
 /// Reloaded when the analysis of the game finishes.
@@ -111,14 +114,42 @@ class _GameReviewState extends ConsumerState<_GameReview> {
   /// The mistake whose arrows are shown.
   Mistake? _shown;
 
+  /// Whether the last move is explained.
+  bool _explained = false;
+
+  /// A line that did not happen in the game, and how far it has been played.
+  LineOutcome? _line;
+  int _linePly = 0;
+
   void _go(int ply) => setState(() {
     _ply = ply.clamp(0, _parsed.moves.length);
     _shown = null;
+    _explained = false;
+    _line = null;
   });
+
+  void _playLine(LineOutcome line) {
+    setState(() {
+      _line = line;
+      _linePly = 1;
+    });
+    // The board is at the top, and the button may be far below it.
+    unawaited(
+      Scrollable.maybeOf(_top.currentContext!)?.position.animateTo(
+        0,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      ),
+    );
+  }
+
+  final _top = GlobalKey();
 
   void _show(Mistake mistake) => setState(() {
     _ply = mistake.ply;
     _shown = mistake;
+    _explained = false;
+    _line = null;
   });
 
   Set<Shape> _shapes() {
@@ -147,19 +178,54 @@ class _GameReviewState extends ConsumerState<_GameReview> {
         ref.watch(_evaluationsProvider(game.id)).value ?? const {};
     final mistakes = ref.watch(mistakesProvider(game.id)).value ?? const [];
     final position = _parsed.positions[_ply];
+    final line = _line;
     return BoardLayout(
       board: (size) => GameBoard(
-        position: position,
-        lastMove: _ply == 0 ? null : _parsed.moves[_ply - 1],
+        position: line?.positions[_linePly] ?? position,
+        lastMove: line != null
+            ? (_linePly == 0 ? null : line.moves[_linePly - 1])
+            : _ply == 0
+            ? null
+            : _parsed.moves[_ply - 1],
         orientation: side ?? Side.white,
         size: size,
-        shapes: _shapes(),
+        shapes: line == null ? _shapes() : const {},
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 12,
         children: [
-          ReplayControls(ply: _ply, length: _parsed.moves.length, onGo: _go),
+          KeyedSubtree(
+            key: _top,
+            child: line == null
+                ? ReplayControls(
+                    ply: _ply,
+                    length: _parsed.moves.length,
+                    onGo: _go,
+                  )
+                : ReplayControls(
+                    ply: _linePly,
+                    length: line.moves.length,
+                    onGo: (ply) => setState(() => _linePly = ply),
+                  ),
+          ),
+          if (line != null)
+            CoachCard(
+              title: _linePly == 0
+                  ? l10n.startPosition
+                  : numberedMoves(line.positions[_linePly - 1], [
+                      line.sans[_linePly - 1],
+                    ]),
+              children: [
+                if (_linePly > 0)
+                  Text(moveInWords(l10n, line.sans[_linePly - 1])),
+                Text(line.text),
+                FilledButton.tonal(
+                  onPressed: () => setState(() => _line = null),
+                  child: Text(l10n.backToGame),
+                ),
+              ],
+            ),
           CoachCard(
             title: _ply == 0 ? l10n.startPosition : _parsed.moveLabel(_ply - 1),
             children: [
@@ -170,14 +236,43 @@ class _GameReviewState extends ConsumerState<_GameReview> {
                 '${l10n.gameTitle(_parsed.white, _parsed.black)} '
                 '(${_parsed.result})',
               ),
+              if (_ply > 0 && game.analysedAt != null)
+                if (_explained)
+                  _explanation(_ply - 1, evaluations)
+                else
+                  TextButton.icon(
+                    onPressed: () => setState(() => _explained = true),
+                    icon: const Icon(Icons.psychology_outlined),
+                    label: Text(l10n.explainMove),
+                  ),
             ],
           ),
           if (side == null) _sideChoice(l10n),
           _analysis(l10n),
           if (game.analysedAt != null)
             ..._mistakes(l10n, mistakes, evaluations, side),
+          MoveRecord(
+            moves: numberedMoves(_parsed.positions.first, _parsed.sans),
+            pgn: () => game.pgn,
+          ),
         ],
       ),
+    );
+  }
+
+  Widget _explanation(int ply, Map<int, EngineLine> evaluations) {
+    final before = evaluations[ply];
+    final after = evaluations[ply + 1];
+    final played = _parsed.moves[ply];
+    if (before == null || after == null || played is! NormalMove) {
+      return const SizedBox.shrink();
+    }
+    return MoveExplanation(
+      start: _parsed.positions[ply],
+      played: played,
+      before: before,
+      after: after,
+      onLine: _playLine,
     );
   }
 
@@ -307,14 +402,12 @@ class _GameReviewState extends ConsumerState<_GameReview> {
               final topic? => l10n.missedChance(l10n.topicName(topic.name)),
               null => l10n.missedMate,
             }),
-            if (shown) Text(l10n.explain(tactic)),
           ],
           _ => [if (reply != null) Text(l10n.strongestReply(reply))],
         },
         if (reason?.tactic.topic case final topic?)
           Text(l10n.topicRule(topic.name)),
-        if (shown)
-          Text(l10n.betterMove(san(ply, mistake.bestMove) ?? mistake.bestMove)),
+        if (shown) _explanation(ply, evaluations),
         Wrap(
           spacing: 8,
           children: [

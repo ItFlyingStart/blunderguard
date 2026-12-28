@@ -53,6 +53,11 @@ class ComputerGame {
   /// The starting position and the position after each move.
   final List<Position> positions;
 
+  /// The moves in normal notation.
+  late final List<String> sans = [
+    for (final (i, move) in moves.indexed) positions[i].makeSan(move).$2,
+  ];
+
   Position get position => positions.last;
   bool get playerToMove => end == null && position.turn == playerSide;
   bool get computerToMove => end == null && position.turn != playerSide;
@@ -144,8 +149,7 @@ class ComputerGame {
     };
     final root = PgnNode<PgnNodeData>();
     var node = root;
-    for (final (i, move) in moves.indexed) {
-      final (_, san) = positions[i].makeSan(move);
+    for (final san in sans) {
       final child = PgnChildNode(PgnNodeData(san: san));
       node.children.add(child);
       node = child;

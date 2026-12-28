@@ -18,6 +18,7 @@ import '../../domain/scheduler.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/game_board.dart';
 import '../board/position_board.dart';
+import '../review/move_explanation.dart';
 import '../sound/sounds.dart';
 import 'session_result.dart';
 
@@ -342,6 +343,11 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
                   if (session.puzzle.playedInstead case final move?
                       when session.solved)
                     Text(l10n.youPlayedInstead(move)),
+                  if (session.solved)
+                    MoveReasons(
+                      start: session.startPosition,
+                      line: session.puzzle.moves.sublist(1),
+                    ),
                   if (_review case final review? when !_isRepeat)
                     Text(l10n.nextReview(review.intervalDays)),
                 ],

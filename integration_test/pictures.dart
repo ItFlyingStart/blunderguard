@@ -6,12 +6,17 @@ import 'dart:ui' as ui;
 import 'package:blunderguard/app/providers.dart';
 import 'package:blunderguard/app/theme.dart';
 import 'package:blunderguard/data/database.dart';
+import 'package:blunderguard/domain/pgn_import.dart';
 import 'package:blunderguard/features/board3d/board3d_settings.dart';
 import 'package:blunderguard/features/board3d/board_3d.dart';
 import 'package:blunderguard/features/board3d/board_camera.dart';
 import 'package:blunderguard/features/board3d/daylight.dart';
 import 'package:blunderguard/features/board3d/look_screen.dart';
 import 'package:blunderguard/features/board3d/looks.dart';
+import 'package:blunderguard/features/review/analysis_controller.dart';
+import 'package:blunderguard/features/review/game_screen.dart';
+import 'package:blunderguard/features/review/move_explanation.dart';
+import 'package:blunderguard/features/settings/settings_screen.dart';
 import 'package:blunderguard/l10n/app_localizations.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
@@ -30,6 +35,16 @@ import 'package:vector_math/vector_math.dart' as vm;
 /// See docs/visual-upgrade/NOTES.md.
 const _wanted = String.fromEnvironment('PICTURES');
 const _size = 400.0;
+
+const _reviewed = '''
+[White "Anna"]
+[Black "Bram"]
+[Result "0-1"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. h3 Nf6 5. a4 Nxe4 6. O-O Nf6 7. Ng5 d5
+8. Bb3 h6 9. Nxf7 Kxf7 10. Qf3 Nd4 11. Qc3 Nxb3 12. Qxe5 Nxa1 13. b4 Re8
+14. Qf4 Bd6 15. Qd4 c5 0-1
+''';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -54,7 +69,13 @@ void main() {
     await db.setSetting(SettingKey.livingWorld, 'off');
     await db.setSetting(SettingKey.boardMotion, BoardMotion.off.name);
     final container = ProviderContainer(
-      overrides: [databaseProvider.overrideWithValue(db)],
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        analysisEffortProvider.overrideWithValue((
+          normal: 15000,
+          closer: 40000,
+        )),
+      ],
     );
     addTearDown(container.dispose);
     final looks = await container.read(looksProvider.future);
@@ -132,6 +153,47 @@ void main() {
           await frames(900);
           done['picker-$page'] = await _shot(picture);
         }
+        continue;
+      }
+      if (name == 'settings') {
+        shown.value = const SettingsScreen();
+        await frames(1500);
+        done[name] = await _shot(picture);
+        continue;
+      }
+      if (name == 'review') {
+        // A game with quiet and with sharp mistakes, explained move by move.
+        final game = ParsedGame.fromPgn(_reviewed);
+        await container.read(gamesProvider).add([game], playerName: 'Anna');
+        final row = await db.select(db.games).getSingle();
+        await tester.runAsync(
+          () => container.read(analysisProvider.notifier).start(row),
+        );
+        shown.value = GameScreen(id: row.id);
+        await frames(1500);
+        final all = StringBuffer();
+        final explain = find.text('Explain this move');
+        for (var ply = 0; ply < game.moves.length; ply++) {
+          await tester.tap(find.byTooltip('Next move'));
+          await frames(400);
+          if (ply == 8) done['review-1'] = await _shot(picture);
+          await tester.ensureVisible(explain);
+          await tester.tap(explain);
+          await frames(200);
+          all.writeln('\n## ${game.moveLabel(ply)}');
+          for (final text in tester.widgetList<Text>(
+            find.descendant(
+              of: find.byType(MoveExplanation),
+              matching: find.byType(Text),
+            ),
+          )) {
+            all.writeln('- ${text.data}');
+          }
+          if (ply == 8) done['review-2'] = await _shot(picture);
+          await tester.ensureVisible(find.byTooltip('Next move'));
+          await frames(100);
+        }
+        done['explanations.md'] = base64Encode(utf8.encode('$all'));
         continue;
       }
       if (name.split(':') case ['stage', final id, final side]) {

@@ -565,11 +565,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String betterMove(String move) {
-    return 'Better: $move';
-  }
-
-  @override
   String strongestReply(String move) {
     return 'Strongest reply: $move';
   }
@@ -2015,4 +2010,183 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$valueString';
   }
+
+  @override
+  String get movesTitle => 'Moves';
+
+  @override
+  String get copyMoves => 'Copy the moves';
+
+  @override
+  String get copyGame => 'Copy the game (PGN)';
+
+  @override
+  String get copied => 'Copied. You can paste it anywhere.';
+
+  @override
+  String get explainMove => 'Explain this move';
+
+  @override
+  String get backToGame => 'Back to the game';
+
+  @override
+  String whyBetter(String move) {
+    return 'Why $move is better';
+  }
+
+  @override
+  String whyBest(String move) {
+    return '$move was the best move';
+  }
+
+  @override
+  String whyNearlyBest(String move, String best) {
+    return '$move hardly changes the winning chances. The best move was $best.';
+  }
+
+  @override
+  String whyWorse(String move) {
+    return 'What goes wrong after $move';
+  }
+
+  @override
+  String get whyQuiet =>
+      'Nothing is lost at once. The pieces just stand less well, and that shows later. Play both lines to see the difference.';
+
+  @override
+  String lineGoes(String line) {
+    return 'It can go on like this: $line';
+  }
+
+  @override
+  String playLine(String move) {
+    return 'Play it from $move';
+  }
+
+  @override
+  String chancesCompared(int best, String better, int left, String played) {
+    return 'Winning chances: $best% after $better, $left% after $played.';
+  }
+
+  @override
+  String get outcomeMate => 'The line ends in checkmate.';
+
+  @override
+  String outcomeWins(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This wins material worth $count pawns.',
+      one: 'This wins one pawn.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String outcomeLoses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This loses material worth $count pawns.',
+      one: 'This loses one pawn.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String outcomeCosts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'It costs material worth $count pawns, but there is nothing better.',
+      one: 'It costs one pawn, but there is nothing better.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String outcomeMissed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The chance to win material worth $count pawns is gone.',
+      one: 'The chance to win one pawn is gone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get outcomeEven => 'Neither side loses material in this line.';
+
+  @override
+  String factTakes(String piece, String square) {
+    return 'It takes $piece on $square.';
+  }
+
+  @override
+  String get factCheck =>
+      'It gives check, so the opponent has to react at once.';
+
+  @override
+  String get factCastles =>
+      'It brings the king to safety and the rook into the game.';
+
+  @override
+  String factSaves(String piece, String square) {
+    return 'On $square, $piece was in danger. Now it is safe.';
+  }
+
+  @override
+  String factProtects(String piece, String square) {
+    return 'On $square, $piece was in danger. This move solves that.';
+  }
+
+  @override
+  String factThreatens(String piece, String square) {
+    return 'It threatens to win $piece on $square.';
+  }
+
+  @override
+  String factDevelops(String piece) {
+    return 'It brings $piece into the game. In the opening, all your pieces should join in quickly.';
+  }
+
+  @override
+  String get factCentre =>
+      'It takes space in the centre. From there, pieces reach every side of the board.';
+
+  @override
+  String get factOpenFile =>
+      'It puts the rook on a file without its own pawns, so nothing of yours blocks it.';
+
+  @override
+  String get factPassedPawn =>
+      'No enemy pawn can stop this pawn any more, and it comes closer to becoming a queen.';
+
+  @override
+  String get factActiveKing =>
+      'With few pieces left, the king is a strong piece. It walks towards the centre.';
+
+  @override
+  String factRoom(String piece, int before, int after) {
+    return 'It gives $piece more room: from $before to $after squares.';
+  }
+
+  @override
+  String factLoses(String piece, String square) {
+    return 'On $square, $piece is in danger, and the opponent takes it.';
+  }
+
+  @override
+  String get factNoCastling =>
+      'You can no longer castle, so it is harder to keep the king safe.';
+
+  @override
+  String lookNow(String place, String white, String black) {
+    return '$place. White: $white. Black: $black.';
+  }
+
+  @override
+  String get lookFlat => 'Boards and pieces like these need the 3D board.';
 }
