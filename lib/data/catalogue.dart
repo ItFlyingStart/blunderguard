@@ -76,6 +76,14 @@ class Catalogue extends _$Catalogue {
     };
   }
 
+  Future<Map<String, int>> ratingsById() async {
+    final query = selectOnly(puzzles)..addColumns([puzzles.id, puzzles.rating]);
+    return {
+      for (final row in await query.get())
+        row.read(puzzles.id)!: row.read(puzzles.rating)!,
+    };
+  }
+
   Future<Map<PuzzleTopic, int>> countByTopic() async {
     final count = countAll();
     final query = selectOnly(puzzles)

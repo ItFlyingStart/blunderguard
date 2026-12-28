@@ -32,8 +32,6 @@ sealed class Theme3D {
 
   String get model;
 
-  String get picture;
-
   /// What shows behind the picture, from top to bottom.
   List<Color> get sky;
 }
@@ -297,7 +295,6 @@ class Place extends Theme3D {
   @override
   String get model => 'assets/board3d/place_$id.glb';
 
-  @override
   String get picture => 'assets/images/board3d/place_$id.webp';
 }
 
@@ -323,8 +320,8 @@ class Army extends Theme3D {
   @override
   String get model => 'assets/board3d/army_$id.glb';
 
-  @override
-  String get picture => 'assets/images/board3d/army_$id.webp';
+  String picture(Side side) =>
+      'assets/images/board3d/army_${id}_${side.name}.webp';
 }
 
 /// Everything there is to choose from; the first of each list is the default.

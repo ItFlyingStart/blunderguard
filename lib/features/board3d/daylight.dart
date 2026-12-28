@@ -22,16 +22,16 @@ enum DayTime {
 class DayLight {
   DayLight(Place place, this.time)
     : direction = switch (time) {
-        DayTime.morning => vm.Vector3(-0.95, -0.85, 0.12),
+        DayTime.morning => vm.Vector3(-0.78, -1, 0.12),
         DayTime.afternoon => vm.Vector3(0.72, -1, 0.16),
-        DayTime.sunset => vm.Vector3(1.05, -0.8, 0.1),
+        DayTime.sunset => vm.Vector3(0.86, -1, 0.1),
         DayTime.night => vm.Vector3(-0.6, -1, 0.2),
       },
       lamp = switch (time) {
         DayTime.morning => _mix(place.lamp, const Color(0xffffd2a8), 0.5),
         DayTime.afternoon => place.lamp,
         DayTime.sunset => _mix(place.lamp, const Color(0xffffa468), 0.6),
-        DayTime.night => _mix(place.lamp, const Color(0xff8fb0ff), 0.85),
+        DayTime.night => _mix(place.lamp, const Color(0xffa9c0ff), 0.7),
       },
       strength =
           place.strength *

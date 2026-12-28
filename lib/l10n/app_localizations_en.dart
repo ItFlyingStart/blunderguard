@@ -1897,4 +1897,102 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get livingWorldHelp =>
       'Water, leaves and animals move around the 3D board. Switch this off to save battery.';
+
+  @override
+  String get improvementTitle => 'Am I getting better?';
+
+  @override
+  String get improvementMore => 'See my progress';
+
+  @override
+  String get improvementHelp =>
+      'Your first results compared with your latest. Small changes can be luck, so they count as the same.';
+
+  @override
+  String improvementVerdict(String verdict) {
+    String _temp0 = intl.Intl.selectLogic(verdict, {
+      'better': 'Yes, you are getting better!',
+      'same': 'You are holding your level so far.',
+      'mixed': 'Better in some areas, weaker in others.',
+      'worse': 'Your latest results are weaker than your first. Slow down and check every move.',
+      'other': 'It is too early to tell. Keep training to find out.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trendName(String measure) {
+    String _temp0 = intl.Intl.selectLogic(measure, {
+      'games': 'Mistakes in games',
+      'puzzles': 'Puzzle level',
+      'other': 'Memory',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trendDirection(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'better': 'better',
+      'worse': 'weaker',
+      'other': 'about the same',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trendChange(String first, String last) {
+    return 'From $first to $last';
+  }
+
+  @override
+  String trendMissing(String measure, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more analysed games needed',
+      one: '1 more analysed game needed',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more new puzzles needed',
+      one: '1 more new puzzle needed',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more reviews needed',
+      one: '1 more review needed',
+    );
+    String _temp3 = intl.Intl.selectLogic(measure, {
+      'games': '$_temp0',
+      'puzzles': '$_temp1',
+      'other': '$_temp2',
+    });
+    return '$_temp3';
+  }
+
+  @override
+  String trendHelp(String measure) {
+    String _temp0 = intl.Intl.selectLogic(measure, {
+      'games': 'Serious mistakes per 40 of your moves. Lower is better. Stronger opponents make this harder.',
+      'puzzles':
+          'How hard the new puzzles are that you can solve. Higher is better.',
+      'other': 'How often you solve an earlier exercise without help when it comes back. Higher is better.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String oneDecimal(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
 }

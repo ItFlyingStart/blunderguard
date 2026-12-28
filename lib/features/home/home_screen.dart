@@ -9,6 +9,7 @@ import '../../app/router.dart';
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../plan/plan_widgets.dart';
+import '../progress/improvement_card.dart';
 import '../tour/tour_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -90,6 +91,7 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
+          const ImprovementSummary(),
           if (!hasPlan) ...[const PlanCard(), const SizedBox(height: 16)],
           CoachCard(
             title: l10n.careTitle,

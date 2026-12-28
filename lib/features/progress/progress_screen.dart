@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +10,7 @@ import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../domain/achievement.dart';
 import '../../l10n/app_localizations.dart';
+import 'improvement_card.dart';
 
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
@@ -19,7 +22,10 @@ class ProgressScreen extends ConsumerWidget {
       value: ref.watch(summaryProvider),
       onRetry: () => ref.invalidate(summaryProvider),
       builder: (summary) {
-        if (summary.attempts == 0) {
+        final compared = (ref.watch(trendsProvider).value ?? const []).any(
+          (trend) => trend.direction != null,
+        );
+        if (summary.attempts == 0 && !compared) {
           return EmptyState(
             artwork: Artwork.progress,
             message: l10n.progressEmpty,
@@ -28,11 +34,14 @@ class ProgressScreen extends ConsumerWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            const Padding(padding: EdgeInsets.all(4), child: ImprovementCard()),
             _Stat(l10n.statRating, '${summary.trainingRating}'),
             _Stat(l10n.statSolved, '${summary.attempts}'),
             _Stat(
               l10n.statUnaided,
-              l10n.percent((100 * summary.unaided / summary.attempts).round()),
+              l10n.percent(
+                (100 * summary.unaided / max(1, summary.attempts)).round(),
+              ),
             ),
             _Stat(
               l10n.statMastered,

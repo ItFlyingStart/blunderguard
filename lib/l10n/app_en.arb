@@ -1421,5 +1421,74 @@
     }
   },
   "livingWorld": "Living worlds",
-  "livingWorldHelp": "Water, leaves and animals move around the 3D board. Switch this off to save battery."
+  "livingWorldHelp": "Water, leaves and animals move around the 3D board. Switch this off to save battery.",
+  "improvementTitle": "Am I getting better?",
+  "improvementMore": "See my progress",
+  "improvementHelp": "Your first results compared with your latest. Small changes can be luck, so they count as the same.",
+  "improvementVerdict": "{verdict, select, better{Yes, you are getting better!} same{You are holding your level so far.} mixed{Better in some areas, weaker in others.} worse{Your latest results are weaker than your first. Slow down and check every move.} other{It is too early to tell. Keep training to find out.}}",
+  "@improvementVerdict": {
+    "placeholders": {
+      "verdict": {
+        "type": "String"
+      }
+    }
+  },
+  "trendName": "{measure, select, games{Mistakes in games} puzzles{Puzzle level} other{Memory}}",
+  "@trendName": {
+    "placeholders": {
+      "measure": {
+        "type": "String"
+      }
+    }
+  },
+  "trendDirection": "{direction, select, better{better} worse{weaker} other{about the same}}",
+  "@trendDirection": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "trendChange": "From {first} to {last}",
+  "@trendChange": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "trendMissing": "{measure, select, games{{count, plural, =1{1 more analysed game needed} other{{count} more analysed games needed}}} puzzles{{count, plural, =1{1 more new puzzle needed} other{{count} more new puzzles needed}}} other{{count, plural, =1{1 more review needed} other{{count} more reviews needed}}}}",
+  "@trendMissing": {
+    "placeholders": {
+      "measure": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendHelp": "{measure, select, games{Serious mistakes per 40 of your moves. Lower is better. Stronger opponents make this harder.} puzzles{How hard the new puzzles are that you can solve. Higher is better.} other{How often you solve an earlier exercise without help when it comes back. Higher is better.}}",
+  "@trendHelp": {
+    "placeholders": {
+      "measure": {
+        "type": "String"
+      }
+    }
+  },
+  "oneDecimal": "{value}",
+  "@oneDecimal": {
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  }
 }

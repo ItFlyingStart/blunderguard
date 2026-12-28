@@ -161,7 +161,12 @@ void main() {
     }
 
     for (final theme in [...looks.places, ...looks.armies]) {
-      expect(io.File(theme.picture).existsSync(), isTrue, reason: theme.id);
+      for (final picture in switch (theme) {
+        final Army army => Side.values.map(army.picture),
+        final Place place => [place.picture],
+      }) {
+        expect(io.File(picture).existsSync(), isTrue, reason: picture);
+      }
       expect(theme.name(const Locale('en')), isNotEmpty);
       expect(theme.name(const Locale('nl')), isNotEmpty);
     }

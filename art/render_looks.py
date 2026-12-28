@@ -1,6 +1,6 @@
 """Renders the pictures of the theme chooser from the same models and colours as the app.
 
-Usage: blender -b --factory-startup -P art/render_looks.py -- place_winter army_robots ...
+Usage: blender -b --factory-startup -P art/render_looks.py -- place_winter army_robots_white ...
 Without names it renders all of them.
 """
 
@@ -135,7 +135,7 @@ def block(at, size, colour):
     bpy.context.object.data.materials.append(paint(colour))
 
 
-def render(name, target, direction, distance, lens, lamp, ambient):
+def render(name, target, direction, distance, lens, lamp, ambient, sunny=(.65, .3, .3)):
     scene = bpy.context.scene
     camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     scene.collection.objects.link(camera)
@@ -144,7 +144,7 @@ def render(name, target, direction, distance, lens, lamp, ambient):
     camera.location = Vector(target) + direction * distance
     camera.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
     camera.data.lens = lens
-    bpy.ops.object.light_add(type="SUN", rotation=(.65, .3, .3))
+    bpy.ops.object.light_add(type="SUN", rotation=sunny)
     sun = bpy.context.object.data
     sun.energy, sun.color, sun.angle = lamp["strength"], linear(lamp["colour"])[:3], .05
     world = scene.world = bpy.data.worlds.new("world")
@@ -153,7 +153,8 @@ def render(name, target, direction, distance, lens, lamp, ambient):
     world.node_tree.nodes["Background"].inputs[1].default_value = ambient
     scene.render.engine = "BLENDER_EEVEE"
     scene.eevee.taa_render_samples = 32
-    scene.view_settings.view_transform = "Standard"
+    # The app maps its light to colours in the same way.
+    scene.view_settings.view_transform = "Khronos PBR Neutral" if name.startswith("army") else "Standard"
     scene.render.film_transparent = True
     scene.render.resolution_x, scene.render.resolution_y = 420, 280
     if large := os.environ.get("LARGE"):  # To look at a world while making it.
@@ -168,13 +169,17 @@ def render(name, target, direction, distance, lens, lamp, ambient):
 
 def picture(name):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    kind, which = name.split("_", 1)
+    kind, which, *side = name.split("_")
+    side = side[0] if side else ""
     if kind == "army":
         look = next(a for a in LOOKS["armies"] if a["id"] == which)
-        army(look, "king", "white", (0, .15), -.35 + math.pi)
-        army(look, "knight", "black", (-.98, -.1), .75 + math.pi)
-        army(look, "queen", "black", (.98, -.1), -.35 + math.pi)
-        render(name, (0, 0, .56), (0, -1, .3), 7, 74, {"colour": "ffffff", "strength": 3}, .7)
+        army(look, "king", side, (0, .12), -.35 + math.pi)
+        army(look, "queen", side, (.96, -.1), -.35 + math.pi)
+        army(look, "knight", side, (-.96, -.1), .75 + math.pi)
+        # The same kind of light, shadows and colours as in the app. Without
+        # them the pieces look as if they stand in fog.
+        block((0, 0, -.05), (30, 30, .1), "7d93a6")
+        render(name, (0, 0, .5), (0, -1, .55), 7.4, 88, {"colour": "fff4e4", "strength": 3.1}, .32, (.62, -.45, 0))
         return
     look = next(p for p in LOOKS["places"] if p["id"] == which)
     for x in range(8):
@@ -189,5 +194,5 @@ def picture(name):
 
 
 names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-for name in names or [*(f"place_{p['id']}" for p in LOOKS["places"]), *(f"army_{a['id']}" for a in LOOKS["armies"])]:
+for name in names or [*(f"place_{p['id']}" for p in LOOKS["places"]), *(f"army_{a['id']}_{side}" for a in LOOKS["armies"] for side in SIDES)]:
     picture(name)

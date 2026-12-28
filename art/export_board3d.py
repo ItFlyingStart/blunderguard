@@ -21,6 +21,9 @@ from shapes import BISHOP, FOOT, KING, PAWN, QUEEN, ROOK, knight_head, turned  #
 
 name, out = sys.argv[sys.argv.index("--") + 1:]
 SCALE = .38
+# Small pawns leave the pieces behind them in sight. The court of the stars has
+# pawns that were made small.
+PAWNS = 1 if name == "stars" else .86
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 plain = bpy.data.materials.new("piece")
@@ -108,7 +111,7 @@ def classic():
         bpy.ops.object.join()
         piece = bpy.context.object
         piece.name = piece.data.name = shape.__name__
-        piece.scale = (SCALE,) * 3
+        piece.scale = (SCALE * (PAWNS if shape is pawn else 1),) * 3
         bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
         # Every piece stands on the board, also one whose first part was moved.
         low = min(v.co.z for v in piece.data.vertices)
@@ -127,7 +130,7 @@ elif name.startswith("place_"):
 else:
     for role, build in ARMIES[name].items():
         build()
-        figures.join(role, SCALE)
+        figures.join(role, SCALE * (PAWNS if role.startswith("pawn") else 1))
 
 bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_apply=True, export_animations=False,
                           export_texcoords=False, export_yup=True,

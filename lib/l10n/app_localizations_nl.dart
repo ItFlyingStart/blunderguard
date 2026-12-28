@@ -1908,4 +1908,101 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get livingWorldHelp =>
       'Water, bladeren en dieren bewegen rond het 3D-bord. Zet dit uit om de batterij te sparen.';
+
+  @override
+  String get improvementTitle => 'Word ik beter?';
+
+  @override
+  String get improvementMore => 'Mijn vooruitgang bekijken';
+
+  @override
+  String get improvementHelp =>
+      'Je eerste resultaten vergeleken met je laatste. Kleine verschillen kunnen toeval zijn en tellen dus als gelijk.';
+
+  @override
+  String improvementVerdict(String verdict) {
+    String _temp0 = intl.Intl.selectLogic(verdict, {
+      'better': 'Ja, je wordt beter!',
+      'same': 'Je houdt je niveau tot nu toe vast.',
+      'mixed': 'Beter op sommige punten, zwakker op andere.',
+      'worse': 'Je laatste resultaten zijn zwakker dan je eerste. Neem de tijd en controleer elke zet.',
+      'other': 'Het is nog te vroeg om het te zeggen. Blijf trainen om erachter te komen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trendName(String measure) {
+    String _temp0 = intl.Intl.selectLogic(measure, {
+      'games': 'Fouten in partijen',
+      'puzzles': 'Puzzelniveau',
+      'other': 'Geheugen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trendDirection(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'better': 'beter',
+      'worse': 'zwakker',
+      'other': 'ongeveer gelijk',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trendChange(String first, String last) {
+    return 'Van $first naar $last';
+  }
+
+  @override
+  String trendMissing(String measure, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'nog $count geanalyseerde partijen nodig',
+      one: 'nog 1 geanalyseerde partij nodig',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'nog $count nieuwe puzzels nodig',
+      one: 'nog 1 nieuwe puzzel nodig',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'nog $count herhalingen nodig',
+      one: 'nog 1 herhaling nodig',
+    );
+    String _temp3 = intl.Intl.selectLogic(measure, {
+      'games': '$_temp0',
+      'puzzles': '$_temp1',
+      'other': '$_temp2',
+    });
+    return '$_temp3';
+  }
+
+  @override
+  String trendHelp(String measure) {
+    String _temp0 = intl.Intl.selectLogic(measure, {
+      'games': 'Ernstige fouten per 40 zetten van jou. Lager is beter. Sterkere tegenstanders maken dit moeilijker.',
+      'puzzles': 'Hoe moeilijk de nieuwe puzzels zijn die je kunt oplossen. Hoger is beter.',
+      'other': 'Hoe vaak je een eerdere oefening zonder hulp oplost als die terugkomt. Hoger is beter.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String oneDecimal(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
 }

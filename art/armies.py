@@ -2,7 +2,7 @@
 
 import math
 
-from figures import ball, box, lathe, plate, ring, rod, tube
+from figures import ball, box, lathe, mesh_part, plate, ring, rod, tube
 
 
 def foot():
@@ -46,7 +46,7 @@ def viking_pawn():
     box("metal", (0, .31, 1.52), (.08, .06, .22), bevel=.01)
     shield((-.5, .1, 1.0), .4)
     rod("side", (.28, 0, 1.2), (.52, .2, 1.0), .11, .1)
-    axe(.55, .22, .45, 1.95, .85)
+    axe(.52, .24, .45, 1.7, .85)
 
 
 def viking_rook():
@@ -386,7 +386,7 @@ def medieval_pawn():
     from figures import parts
     parts[-1].rotation_euler.z, parts[-1].location = math.pi / 2, (-.62, .42, 0)
     arm(.52, .2, 1.0, 1.15)
-    spear(.55, .22, 1.95)
+    spear(.5, .26, 1.5)
 
 
 def medieval_rook():
@@ -451,7 +451,7 @@ def china_pawn():
     z = person("pawn")
     lathe("accent", [(.5, z + .02), (.48, z + .05), (.2, z + .28), (.05, z + .4), (.01, z + .5)])
     arm(.52, .2, 1.0, 1.15)
-    spear(.55, .22, 1.85)
+    spear(.5, .26, 1.5)
     plate("metal", [(.24, 1.85), (.52, 1.72), (.6, 2.0), (.48, 2.2), (.44, 1.98)], .05, .55, bevel=.01)
 
 
@@ -546,7 +546,7 @@ def greek_pawn():
     box("metal", (0, .27, z - .04), (.07, .06, .26), bevel=.01)
     round_shield(-.5, 1.0, .44)
     arm(.52, .2, 1.0, 1.15)
-    spear(.55, .22, 1.95)
+    spear(.5, .26, 1.5)
 
 
 def temple(columns, high=1.0, wide=.62):
@@ -816,84 +816,118 @@ def star(slot, at, r, points=8, thick=.07):
     disc(slot, at, r * .42, thick)
 
 
+# Every piece of this court has a body of its own, and a sign on its head that
+# can be read from above, from behind and from the front. Seen from the game's
+# camera a head is small, so the signs are large. Heights: king 1, queen .9,
+# bishop .78, knight .7, rook .62, pawn .48.
+
 def stars_pawn():
     """The court of the stars belongs to no real people or belief."""
-    z = person("pawn", .56)
-    lathe("metal", [(.27, z + .06), (.29, z + .08), (.28, z + .2), (.01, z + .24)])
-    rod("accent", (0, -.03, z + .18), (0, -.1, z + .56), .1, .01, 6)
-    disc("accent", (-.44, .38, .98), .34, .07, 6)
-    star("metal", (-.44, .42, .98), .26, 6, .05)
-    arm(.52, .2, 1.0, 1.15)
-    spear(.55, .22, 1.9)
+    foot()
+    lathe("side", [(.5, .42), (.44, .58), (.27, .86), (.24, .98), (.01, 1.02)])
+    lathe("accent", [(.3, .92), (.37, .95), (.35, 1.02), (.2, 1.05)])
+    ball("skin", (0, .05, 1.24), .25)
+    lathe("metal", [(.35, 1.2), (.38, 1.24), (.36, 1.38), (.25, 1.55), (.01, 1.64)], (0, -.03, 0))
+    star("glow", (0, .42, .72), .17, 5, .05)
 
 
 def stars_rook():
-    """An observatory."""
+    """An observatory: a wide, straight tower with a telescope in its dome."""
     foot()
-    lathe("side", [(.76, .42), (.7, .62), (.62, 1.1), (.62, 1.45), (.74, 1.56), (.74, 1.68), (.01, 1.68)])
-    lathe("accent", [(.62, 1.68), *[(.62 * math.cos(math.radians(a)), 1.68 + .62 * math.sin(math.radians(a))) for a in range(15, 90, 15)], (.01, 2.3)])
+    lathe("side", [(.82, .42), (.8, .5), (.78, 1.3), (.88, 1.38), (.88, 1.5), (.01, 1.5)])
+    for z in (.56, 1.4):
+        ring("accent", (0, 0, z), .83 if z < 1 else .89, .05)
+    lathe("accent", [(.76, 1.5), *[(.76 * math.cos(math.radians(a)), 1.5 + .68 * math.sin(math.radians(a))) for a in range(15, 90, 15)], (.01, 2.18)])
     for i in range(8):
-        a = math.tau * i / 8
-        box("glow", (.62 * math.cos(a), .62 * math.sin(a), 1.2), (.08, .16, .36), (0, 0, 45 * i), bevel=0)
-    rod("metal", (0, .2, 1.98), (0, .92, 2.42), .13, .17, 12)
-    rod("glow", (0, .91, 2.41), (0, .94, 2.43), .13, sides=12)
+        a = math.tau * (i + .5) / 8
+        box("glow", (.78 * math.cos(a), .78 * math.sin(a), 1.0), (.08, .18, .4), (0, 0, 360 * (i + .5) / 8), bevel=0)
+    # The dome is open where the telescope looks out.
+    box("wood", (0, .42, 1.86), (.34, .62, .42), (38, 0, 0), bevel=.02)
+    rod("metal", (0, .25, 1.75), (0, 1.0, 2.2), .15, .19, 12)
+    ring("accent", (0, .95, 2.17), .19, .04, (-59, 0, 0))
+    rod("glow", (0, .99, 2.19), (0, 1.02, 2.21), .16, sides=12)
 
 
 def stars_knight():
-    """A gazelle with long horns."""
+    """An antelope that leaps forward, with long horns."""
     foot()
-    tube("side", [(0, -.1, .4), (0, -.22, .85), (0, -.12, 1.35), (0, .08, 1.8)], [.54, .4, .26, .21], sides=14, steps=5)
-    tube("side", [(0, .0, 1.82), (0, .2, 1.88), (0, .5, 1.68), (0, .68, 1.52)], [.2, .23, .15, .11], sides=12)
+    tube("side", [(0, -.42, .5), (0, -.3, .95), (0, .1, 1.25), (0, .3, 1.7)], [.4, .46, .36, .2], sides=14, steps=5)
+    tube("side", [(0, .2, 1.72), (0, .45, 1.8), (0, .8, 1.62), (0, 1.0, 1.46)], [.22, .25, .17, .12], sides=12)
     for x in (-1, 1):
-        ball("glow", (x * .18, .26, 1.92), .055, segments=8)
-        rod("side", (x * .16, .04, 1.95), (x * .46, -.06, 2.08), .09, .01, 6)
-        tube("metal", [(x * .09, .06, 2.02), (x * .16, -.1, 2.35), (x * .12, -.3, 2.62), (x * .22, -.34, 2.92)], [.065, .055, .04, .01], sides=7)
-    for z, r in ((.9, .43), (1.1, .37), (1.3, .31)):
-        ring("accent", (0, -.2 + (z - .9) * .12, z), r, .045)
-    star("metal", (0, .4, .78), .26)
+        # The front legs are folded for the jump.
+        tube("side", [(x * .22, .1, .98), (x * .26, .56, .98), (x * .25, .72, .72), (x * .24, .5, .6)], [.17, .12, .09, .07], sides=8)
+        tube("side", [(x * .24, -.45, .8), (x * .34, -.2, .6), (x * .32, -.35, .42)], [.24, .16, .12], sides=8)
+        ball("glow", (x * .2, .52, 1.86), .06, segments=8)
+        rod("side", (x * .17, .3, 1.88), (x * .5, .2, 1.96), .1, .01, 6)
+        tube("metal", [(x * .1, .36, 1.95), (x * .2, .12, 2.36), (x * .34, -.28, 2.52), (x * .46, -.74, 2.45)], [.1, .09, .07, .02], sides=8)
+    tube("accent", [(0, -.72, .9), (0, -.92, 1.05), (0, -.98, 1.3)], [.1, .12, .02], sides=8)
+    ring("accent", (0, .16, 1.38), .33, .07, (-26, 0, 0))
+    star("glow", (0, .5, 1.24), .16, 5, .05)
 
 
 def stars_bishop():
-    """The stargazer, with a ring of planets."""
-    z = person("bishop", .56, .66)
-    lathe("accent", [(.29, z + .05), (.31, z + .08), (.2, z + .5), (.05, z + .98), (.01, z + 1.02)])
-    star("glow", (0, .22, z + .32), .13, 5, .04)
-    arm(.52, .3, 1.45, 1.58)
-    rod("wood", (.56, .34, .42), (.56, .34, 2.1), .045, sides=8)
-    ball("glow", (.56, .34, 2.4), .13, segments=10)
-    ring("metal", (.56, .34, 2.4), .28, .03, (70, 20, 0))
-    ring("metal", (.56, .34, 2.4), .24, .025, (20, 60, 0))
-    ball("accent", (.82, .4, 2.46), .07, segments=8)
+    """The stargazer: slim, in a tall pointed hood."""
+    foot()
+    lathe("side", [(.5, .42), (.44, .6), (.36, 1.1), (.4, 1.5), (.3, 1.68), (.01, 1.72)])
+    lathe("accent", [(.37, .98), (.41, 1.0), (.4, 1.08), (.36, 1.1)])
+    ball("skin", (0, .16, 1.84), .23)
+    lathe("accent", [(.44, 1.56), (.46, 1.62), (.41, 1.85), (.27, 2.2), (.1, 2.62), (.01, 2.72)], (0, -.06, 0))
+    arm(.3, .42, 1.28, 1.5)
+    arm(-.3, .42, 1.28, 1.5)
+    # A planet with its ring, close to the chest.
+    ball("glow", (0, .52, 1.36), .17, segments=12)
+    ring("metal", (0, .52, 1.36), .27, .035, (64, 16, 0))
 
 
 def stars_queen():
-    """The queen of the moon."""
-    z = person("queen", .42, .74)
-    hair(z, "accent", .7)
-    crown(z + .1, .26, 6, .14)
-    outline = [(.46 * math.cos(math.radians(a)), .46 * math.sin(math.radians(a))) for a in range(200, 521, 20)]
-    inner = [(.36 * math.cos(math.radians(a)), .13 + .37 * math.sin(math.radians(a))) for a in range(520, 199, -20)]
-    plate("glow", [(y, b) for y, b in outline + inner], .1, bevel=0)
-    part = _last()[0]
-    part.rotation_euler.z, part.location = math.pi / 2, (0, -.05, z + .74)
-    arm(.5, .3, 1.55, 1.75)
-    arm(-.5, .3, 1.55, 1.75)
-    for x in (-1, 1):
-        ball("glow", (x * .54, .34, 1.72), .1, segments=8)
+    """The queen of the moon: a narrow waist, a wide skirt and a crescent."""
+    foot()
+    lathe("side", [(.95, .42), (.93, .52), (.74, .86), (.42, 1.26), (.25, 1.5), (.25, 1.6), (.38, 1.76), (.36, 1.88), (.13, 1.98), (.01, 2.0)])
+    lathe("accent", [(.94, .42), (.99, .44), (.97, .54), (.9, .57)])
+    lathe("accent", [(.27, 1.46), (.31, 1.48), (.31, 1.6), (.27, 1.62)])
+    ball("skin", (0, .02, 2.14), .26)
+    hair(2.14, "accent", 0)
+    arm(.42, .34, 1.32, 1.76)
+    arm(-.42, .34, 1.32, 1.76)
+    # A crescent that opens upwards, thick enough for a phone.
+    points = []
+    for k in range(17):
+        a = math.radians(128 + 17.75 * k)
+        thick = .03 + .27 * math.sin(math.pi * k / 16) ** .8
+        points.append([(r * math.cos(a), y, 2.86 + r * math.sin(a)) for r, y in
+                       ((.5, 0), (.5 - thick / 2, .12), (.5 - thick, 0), (.5 - thick / 2, -.12))])
+    faces = [(4 * k + m, 4 * k + (m + 1) % 4, 4 * k + 4 + (m + 1) % 4, 4 * k + 4 + m) for k in range(16) for m in range(4)]
+    mesh_part("glow", [q for four in points for q in four], [*faces, (3, 2, 1, 0), (64, 65, 66, 67)])
 
 
 def stars_king():
-    """The king of the sun."""
-    z = person("king", .78, .7)
-    cape(2.05, .82)
-    beard(z, .4, "accent")
-    crown(z + .1, .29, 8, .16)
-    disc("glow", (0, -.04, z + .74), .26, .1, 20)
-    rays("metal", (0, -.04, z + .74), .28, .24, 12)
-    arm(.68, .24, 1.5, 1.85)
-    rod("wood", (.72, .26, .42), (.72, .26, 2.45), .05, sides=8)
-    star("metal", (.72, .26, 2.62), .28)
-    arm(-.44, .42, 1.45, 1.82)
+    """The king of the sun: broad shoulders, a heavy cape and the sun as a crown."""
+    foot()
+    # A heavy robe that is open at the front.
+    box("side", (0, .1, 1.18), (1.34, 1.0, 1.56), bevel=.2, taper=.76)
+    for x in (-1, 1):
+        rod("accent", (x * .24, .64, .5), (x * .15, .5, 1.94), .1, .08, 8)
+        rod("side", (x * .52, .52, .46), (x * .42, .4, 1.9), .2, .14, 10)
+    box("accent", (0, -.42, 1.22), (1.74, .26, 1.66), (-9, 0, 0), bevel=.08, taper=.84)
+    for x in (-.66, -.24, .24, .66):
+        rod("accent", (x * 1.1, -.62, .44), (x * .86, -.4, 1.98), .15, .1, 8)
+    star("metal", (0, -.62, 1.34), .4, 8, .08)
+    box("accent", (0, -.08, 2.04), (1.72, .84, .3), bevel=.12, taper=.8)
+    box("metal", (0, .62, 1.08), (.98, .14, .15), bevel=.03)
+    star("glow", (0, .66, 1.12), .2, 8, .08)
+    for x in (-1, 1):
+        ball("metal", (x * .74, -.06, 2.08), .24, (1, 1.2, .7), 12)
+        arm(x * .56, .6, 1.42, 1.9)
+    ball("skin", (0, .06, 2.48), .3)
+    beard(2.5, .5, "accent")
+    lathe("metal", [(.32, 2.6), (.36, 2.63), (.42, 2.86), (.01, 2.86)], segments=16)
+    # The sun lies on his head, so that it is round from above.
+    lathe("glow", [(.4, 2.84), (.42, 2.88), (.34, 3.04), (.01, 3.1)], segments=20)
+    for i in range(10):
+        a = math.tau * (i + .5) / 10
+        c, s = math.cos(a), math.sin(a)
+        rod("metal", (.36 * c, .36 * s, 2.82), (.86 * c, .86 * s, 3.3), .15, .02, 6)
+    rod("metal", (0, 0, 3.0), (0, 0, 3.52), .13, .02, 8)
 
 
 # --- The Andes: stepped walls, a llama, feathers and a golden sun ---

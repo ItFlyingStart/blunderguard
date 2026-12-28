@@ -2404,6 +2404,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Water, leaves and animals move around the 3D board. Switch this off to save battery.'**
   String get livingWorldHelp;
+
+  /// No description provided for @improvementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Am I getting better?'**
+  String get improvementTitle;
+
+  /// No description provided for @improvementMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See my progress'**
+  String get improvementMore;
+
+  /// No description provided for @improvementHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first results compared with your latest. Small changes can be luck, so they count as the same.'**
+  String get improvementHelp;
+
+  /// No description provided for @improvementVerdict.
+  ///
+  /// In en, this message translates to:
+  /// **'{verdict, select, better{Yes, you are getting better!} same{You are holding your level so far.} mixed{Better in some areas, weaker in others.} worse{Your latest results are weaker than your first. Slow down and check every move.} other{It is too early to tell. Keep training to find out.}}'**
+  String improvementVerdict(String verdict);
+
+  /// No description provided for @trendName.
+  ///
+  /// In en, this message translates to:
+  /// **'{measure, select, games{Mistakes in games} puzzles{Puzzle level} other{Memory}}'**
+  String trendName(String measure);
+
+  /// No description provided for @trendDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction, select, better{better} worse{weaker} other{about the same}}'**
+  String trendDirection(String direction);
+
+  /// No description provided for @trendChange.
+  ///
+  /// In en, this message translates to:
+  /// **'From {first} to {last}'**
+  String trendChange(String first, String last);
+
+  /// No description provided for @trendMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{measure, select, games{{count, plural, =1{1 more analysed game needed} other{{count} more analysed games needed}}} puzzles{{count, plural, =1{1 more new puzzle needed} other{{count} more new puzzles needed}}} other{{count, plural, =1{1 more review needed} other{{count} more reviews needed}}}}'**
+  String trendMissing(String measure, int count);
+
+  /// No description provided for @trendHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'{measure, select, games{Serious mistakes per 40 of your moves. Lower is better. Stronger opponents make this harder.} puzzles{How hard the new puzzles are that you can solve. Higher is better.} other{How often you solve an earlier exercise without help when it comes back. Higher is better.}}'**
+  String trendHelp(String measure);
+
+  /// No description provided for @oneDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String oneDecimal(double value);
 }
 
 class _AppLocalizationsDelegate

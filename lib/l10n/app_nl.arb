@@ -384,5 +384,15 @@
   "dayTimeTitle": "Tijd van de dag",
   "dayTime": "{time, select, morning{Ochtend} afternoon{Middag} sunset{Zonsondergang} night{Nacht} other{Zoals mijn klok}}",
   "livingWorld": "Levende werelden",
-  "livingWorldHelp": "Water, bladeren en dieren bewegen rond het 3D-bord. Zet dit uit om de batterij te sparen."
+  "livingWorldHelp": "Water, bladeren en dieren bewegen rond het 3D-bord. Zet dit uit om de batterij te sparen.",
+  "improvementTitle": "Word ik beter?",
+  "improvementMore": "Mijn vooruitgang bekijken",
+  "improvementHelp": "Je eerste resultaten vergeleken met je laatste. Kleine verschillen kunnen toeval zijn en tellen dus als gelijk.",
+  "improvementVerdict": "{verdict, select, better{Ja, je wordt beter!} same{Je houdt je niveau tot nu toe vast.} mixed{Beter op sommige punten, zwakker op andere.} worse{Je laatste resultaten zijn zwakker dan je eerste. Neem de tijd en controleer elke zet.} other{Het is nog te vroeg om het te zeggen. Blijf trainen om erachter te komen.}}",
+  "trendName": "{measure, select, games{Fouten in partijen} puzzles{Puzzelniveau} other{Geheugen}}",
+  "trendDirection": "{direction, select, better{beter} worse{zwakker} other{ongeveer gelijk}}",
+  "trendChange": "Van {first} naar {last}",
+  "trendMissing": "{measure, select, games{{count, plural, =1{nog 1 geanalyseerde partij nodig} other{nog {count} geanalyseerde partijen nodig}}} puzzles{{count, plural, =1{nog 1 nieuwe puzzel nodig} other{nog {count} nieuwe puzzels nodig}}} other{{count, plural, =1{nog 1 herhaling nodig} other{nog {count} herhalingen nodig}}}}",
+  "trendHelp": "{measure, select, games{Ernstige fouten per 40 zetten van jou. Lager is beter. Sterkere tegenstanders maken dit moeilijker.} puzzles{Hoe moeilijk de nieuwe puzzels zijn die je kunt oplossen. Hoger is beter.} other{Hoe vaak je een eerdere oefening zonder hulp oplost als die terugkomt. Hoger is beter.}}",
+  "oneDecimal": "{value}"
 }

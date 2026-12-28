@@ -147,7 +147,9 @@ class ProgressRepository {
               ..where((a) => a.cardId.like('$_puzzlePrefix%'))
               ..limit(1))
             .get();
-    if (tried.isEmpty) await _setTrainingRating(rating);
+    if (tried.isNotEmpty) return;
+    await _setTrainingRating(rating);
+    await _db.setSetting(SettingKey.startRating, '$rating');
   }
 
   Future<void> _setTrainingRating(int value) =>

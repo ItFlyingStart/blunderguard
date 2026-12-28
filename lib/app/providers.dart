@@ -12,6 +12,7 @@ import '../data/game_repository.dart';
 import '../data/open_database.dart';
 import '../data/plan_repository.dart';
 import '../data/progress_repository.dart';
+import '../data/trend_repository.dart';
 import '../domain/achievement.dart';
 import '../domain/champions.dart';
 import '../domain/lesson.dart';
@@ -20,6 +21,7 @@ import '../domain/pattern_quiz.dart';
 import '../domain/puzzle.dart';
 import '../domain/skill.dart';
 import '../domain/training_plan.dart';
+import '../domain/trend.dart';
 import '../domain/woodpecker.dart';
 import '../engine/engine_service.dart';
 import '../engine/stockfish_transport.dart';
@@ -125,6 +127,16 @@ final skillsProvider = FutureProvider<Map<PuzzleTopic, Skill>>((ref) async {
   ref.watch(_progressChangesProvider);
   final progress = ref.watch(progressProvider);
   return progress.skills(await ref.watch(catalogueProvider.future));
+});
+
+/// Whether the player gets better, by each [Measure].
+final trendsProvider = FutureProvider<List<Trend>>((ref) async {
+  ref.watch(_progressChangesProvider);
+  return TrendRepository(
+    ref.watch(databaseProvider),
+    ref.watch(progressProvider),
+    ref.watch(gamesProvider),
+  ).trends(await ref.watch(catalogueProvider.future));
 });
 
 final achievementsProvider = FutureProvider<List<Achievement>>((ref) async {

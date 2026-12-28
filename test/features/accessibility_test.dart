@@ -25,6 +25,20 @@ Future<void> _visitAll(
   await GameRepository(app.db, () => now).add([
     ParsedGame.fromPgn('[White "Anna"]\n[Black "Bram"]\n\n1. e4 e5 *'),
   ], playerName: 'Anna');
+  // Enough reviews to compare the first with the latest.
+  for (var i = 0; i <= 24; i++) {
+    await app.db
+        .into(app.db.attempts)
+        .insert(
+          AttemptsCompanion.insert(
+            cardId: 'puzzle:fork',
+            attemptedAt: now.subtract(Duration(days: 30 - i)),
+            correctFirstTry: i > 12,
+            durationMs: 1000,
+            scheduled: true,
+          ),
+        );
+  }
   await app.pump(tester);
   Future<void> open(Finder finder) async {
     if (finder.evaluate().isEmpty) {

@@ -101,6 +101,7 @@ class Settings extends Table {
 enum SettingKey {
   language,
   trainingRating,
+  startRating,
   currentGame,
   playerName,
   woodpecker,

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dartchess/dartchess.dart' show Side;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,6 +37,7 @@ class LookScreen extends ConsumerWidget {
                     context,
                     l10n.lookPlace,
                     looks.places,
+                    (place) => place.picture,
                     look.place,
                     (place) => choose(look.copyWith(place: place)),
                   ),
@@ -43,6 +45,7 @@ class LookScreen extends ConsumerWidget {
                     context,
                     l10n.lookWhite,
                     looks.armies,
+                    (army) => army.picture(Side.white),
                     look.white,
                     (army) => choose(look.copyWith(white: army)),
                   ),
@@ -50,6 +53,7 @@ class LookScreen extends ConsumerWidget {
                     context,
                     l10n.lookBlack,
                     looks.armies,
+                    (army) => army.picture(Side.black),
                     look.black,
                     (army) => choose(look.copyWith(black: army)),
                   ),
@@ -63,6 +67,7 @@ class LookScreen extends ConsumerWidget {
     BuildContext context,
     String title,
     List<T> themes,
+    String Function(T theme) picture,
     T chosen,
     void Function(T theme) onChosen,
   ) => [
@@ -85,6 +90,7 @@ class LookScreen extends ConsumerWidget {
                 width: width,
                 child: _Choice(
                   theme: theme,
+                  picture: picture(theme),
                   chosen: theme == chosen,
                   onTap: () => onChosen(theme),
                 ),
@@ -143,11 +149,13 @@ class _LightChoice extends ConsumerWidget {
 class _Choice extends StatelessWidget {
   const _Choice({
     required this.theme,
+    required this.picture,
     required this.chosen,
     required this.onTap,
   });
 
   final Theme3D theme;
+  final String picture;
   final bool chosen;
   final VoidCallback onTap;
 
@@ -180,7 +188,7 @@ class _Choice extends StatelessWidget {
                   ),
                 ),
                 child: Image.asset(
-                  theme.picture,
+                  picture,
                   fit: BoxFit.cover,
                   excludeFromSemantics: true,
                 ),
