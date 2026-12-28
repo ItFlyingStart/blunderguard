@@ -47,15 +47,34 @@ colours after lighting. None of this is in the release app.
 - "Change the view" already had a view from nearly above (74 degrees), and pinching already zoomed.
 - The camera did not go up. With smaller pawns the back row can be seen from 54 degrees, and a higher
   camera would hide the surroundings.
-- Mechs have a second shape for while they move. If they stand as vehicles (step 7), they should move as robots.
+- Mechs already had a second shape for while they move: a vehicle. Each now stands as a robot made of that
+  same vehicle, so the bishop became a rocket in both shapes.
 
 ## Final numbers
 
 | What | Value |
 |---|---|
-| Heights in the court of the stars, king = 1 | queen .92, bishop .77, knight .74, rook .67 with its telescope, pawn .47 |
 | Pawns of the other armies | 14% smaller; spears end just above the helmet |
 | Contrast, 11 boards at 4 times of day | Piece and its own square 1.44 or more (was 1.05); light and dark squares 2.4 or more. All in `contrast.md`; `before/contrast.md` is how it was |
+
+Heights with the king as 1, and the triangles of one side in the start position before and after steps 6 and 7:
+
+| Army | Queen | Bishop | Knight | Rook | Pawn | Triangles before | After |
+|---|---|---|---|---|---|---|---|
+| andes | 0.82 | 0.84 | 0.73 | 0.55 | 0.43 | 52176 | 45596 |
+| animals | 0.89 | 0.78 | 0.67 | 0.64 | 0.45 | 54200 | 48018 |
+| china | 0.93 | 0.80 | 0.84 | 0.65 | 0.46 | 46552 | 41776 |
+| classic | 0.89 | 0.84 | 0.84 | 0.57 | 0.53 | 64608 | 64608 |
+| first | 0.84 | 0.77 | 0.69 | 0.51 | 0.40 | 43336 | 43616 |
+| greece | 0.92 | 0.83 | 0.78 | 0.53 | 0.49 | 49972 | 46284 |
+| heaven | 0.86 | 0.73 | 0.77 | 0.60 | 0.47 | 53868 | 42396 |
+| mechs | 0.90 | 0.80 | 0.79 | 0.58 | 0.41 | 36040 | 27184 |
+| medieval | 0.80 | 0.83 | 0.80 | 0.52 | 0.42 | 51084 | 46912 |
+| robots | 0.87 | 0.78 | 0.72 | 0.59 | 0.45 | 46300 | 43932 |
+| rome | 0.90 | 0.81 | 0.80 | 0.52 | 0.47 | 47848 | 42672 |
+| second | 0.86 | 0.82 | 0.71 | 0.67 | 0.44 | 43440 | 41916 |
+| stars | 0.92 | 0.77 | 0.74 | 0.67 | 0.47 | 47012 | 43044 |
+| vikings | 0.93 | 0.82 | 0.74 | 0.67 | 0.48 | 48740 | 52852 |
 
 Seven of the 88 values for a piece on its square are between 1.44 and 1.5, the target. That is too small
 to see, and lighter squares would lose the wood and sand colours.
@@ -65,10 +84,18 @@ Pictures are in `before` and `after`, and `stars-before-after.webp` shows the ne
 ## A new army
 
 1. Write six functions in `art/armies.py`, one for each piece, and add the army to `PREFIXES`.
-   Give each piece another body, not only another head. The court of the stars is the example.
+   For people, `person` gives each piece its own body, `cape` is for the king and `uniform` is for
+   soldiers; `horse` is a rearing horse. Add one large sign on the head. Keep rooks low and wide.
 2. Add it to `armies` in `looks.json`, with a colour for each part that is not `side`.
 3. Run the first three commands above and look at the results.
 
 ## Status
 
-Steps 0 to 5 are done. Step 6 waits for approval of the court of the stars.
+Steps 0 to 8 are done, except one check: speed and memory on a real, mid-range phone. The number of
+triangles above is the best comparison so far.
+
+- No pair of different pieces scores above .62; before, the worst was .67, and the classic pieces have .88.
+- Every army was photographed on the winter, classic and volcano boards, and four mixed pairs on others.
+- `integration_test/board3d_test.dart` plays castling, en passant, promotion and undo on a device.
+- Names of boards and armies did not change, so saved choices stay valid.
+- The tools are outside `lib`, so they are not in the release app.
