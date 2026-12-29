@@ -25,8 +25,6 @@ s3.Material slotMaterial(String slot, Color colour) => switch (slot) {
     paint(colour)
       ..setEmissiveColor(colour.toRgba())
       ..emissiveStrength = 1.2,
-  'metal' => paint(colour, roughness: 0.35, metal: 0.6),
-  'ice' || 'water' => paint(colour, roughness: 0.15),
   _ => paint(colour, roughness: 0.36),
 };
 

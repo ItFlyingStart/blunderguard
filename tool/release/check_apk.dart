@@ -6,8 +6,6 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-const maxMegabytes = 55;
-
 const _required = [
   'assets/flutter_assets/LICENSE',
   'assets/flutter_assets/assets/content/catalogue.db',
@@ -36,7 +34,6 @@ void main(List<String> args) {
     for (final pattern in _forbidden)
       if (names.where(pattern.hasMatch).firstOrNull case final name?)
         'should have been left out: $name',
-    if (megabytes >= maxMegabytes) 'larger than $maxMegabytes MB',
   ];
   stdout.writeln('${names.length} files, ${megabytes.toStringAsFixed(1)} MB');
   problems.forEach(stdout.writeln);

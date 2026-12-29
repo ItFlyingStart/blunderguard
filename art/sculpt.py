@@ -4,7 +4,8 @@ Usage: blender -b --factory-startup -P art/sculpt.py -- robots FOLDER [size]
 
 Every figure is built twice. The fine one has all the grooves, bolts and round
 edges; the other has few enough faces for a phone. What the fine one looks like
-is baked into pictures that all six figures share:
+is baked into pictures that all six figures share. A figure such as pawnmove is
+the shape that a pawn has while it moves.
   army_NAME.glb         the six light models
   NAME_normal.webp      which way the surface faces
   NAME_surface.webp     red: how open it lies, green: roughness, blue: metal
@@ -13,9 +14,12 @@ is baked into pictures that all six figures share:
 """
 
 import importlib
+import json
 import math
 import os
+import struct
 import sys
+import zlib
 
 import bmesh
 import bpy
@@ -149,6 +153,11 @@ def without_hidden(thing, fine, floor):
     for face in shape.faces:
         middle = face.calc_center_median()
         spots = [middle, *(v.co.lerp(middle, .15) for v in face.verts), *(((e.verts[0].co + e.verts[1].co) / 2).lerp(middle, .15) for e in face.edges)]
+        if face.calc_area() > .05 and len(face.verts) == 4:
+            # Something may stand before the middle of a large face.
+            a, b, c, d = (v.co for v in face.verts)
+            grid = [(i + .5) / 7 for i in range(7)]
+            spots += [a.lerp(b, u).lerp(d.lerp(c, u), v) for u in grid for v in grid]
 
         def seen(spot):
             start = spot + face.normal * .035
@@ -198,13 +207,34 @@ def save(pixels, path, quality=88, half=False):
     print("PICTURE", os.path.basename(path), size, os.path.getsize(path) // 1024, "KB")
 
 
+def rounded(path):
+    """Drops the digits that nobody can see, so that the app compresses better."""
+    with open(path, "rb") as file:
+        data = bytearray(file.read())
+    size = struct.unpack("<I", data[12:16])[0]
+    model, start = json.loads(data[20:20 + size]), 28 + size
+    fine = {"POSITION": 4096, "NORMAL": 128, "TEXCOORD_0": 8192}
+    for mesh in model["meshes"]:
+        for kind, index in mesh["primitives"][0]["attributes"].items():
+            spots = model["accessors"][index]
+            count = spots["count"] * {"VEC2": 2, "VEC3": 3}[spots["type"]]
+            at = start + model["bufferViews"][spots["bufferView"]]["byteOffset"] + spots.get("byteOffset", 0)
+            numbers = np.frombuffer(data, np.float32, count, at)
+            numbers[:] = np.round(numbers * fine[kind]) / fine[kind]
+    with open(path, "wb") as file:
+        file.write(data)
+    print("SIZE", len(data) // 1024, "KB, compressed", len(zlib.compress(bytes(data))) // 1024, "KB")
+
+
 def main(name, folder, size=1024):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     army = importlib.import_module(f"figures_{name}")
     SLOTS.update(army.SLOTS)
     lows, highs = [], []
+    moves = [f"{role}move" for role in ROLES if hasattr(army, f"{role}move")]
+    names = [*ROLES, *moves]
     # The foot is the same for all, so it is baked only once.
-    for i, role in enumerate((*ROLES, "plinth")):
+    for i, role in enumerate((*names, "plinth")):
         make = getattr(army, role)
         fine, light = build(make, True), build(make, False)
         gone = without_hidden(light, fine, role == "plinth")
@@ -269,15 +299,20 @@ def main(name, folder, size=1024):
 
     normal = bake(low, high, size, "NORMAL", "shape", 6)
     openness = bake(low, high, size, "AO", "shape", 40)[..., :1]
+    # Embroidery that lies high on the cloth is seen from the inside, where it is
+    # dark and faces the wrong way.
+    inside = (normal[..., 2:] < .46) & (normal.max(-1, keepdims=True) > .1)
+    normal = np.where(inside, 1 - normal, normal)
+    openness = np.where(inside, np.maximum(openness, .8), openness)
     wear = bake(low, high, size, "EMIT", "wear", 6)
     kind = bake(low, high, size, "EMIT", "kind", 4)
     edge = np.clip((1 - wear[..., :1]) * 5, 0, 1)
     broad, small = (np.clip((wear[..., i:i + 1] - .5) * 2.4, -1, 1) for i in (1, 2))
     glow, rough, metal = kind[..., :1], kind[..., 1:2], kind[..., 2:3]
     worn = np.clip(edge * (.75 + .6 * small) * np.clip(openness * 2 - .7, 0, 1), 0, 1) * (1 - glow)
-    save(normal, os.path.join(folder, f"{name}_normal.webp"), 66)
+    save(normal, os.path.join(folder, f"{name}_normal.webp"), 82)
     save(np.concatenate([openness ** .9, np.clip(rough + .08 * broad - .1 * worn, .08, 1), metal], -1),
-         os.path.join(folder, f"{name}_surface.webp"), 58)
+         os.path.join(folder, f"{name}_surface.webp"), 78)
     save(np.repeat(glow, 3, -1), os.path.join(folder, f"{name}_glow.webp"), 80, half=True)
     for side in ("white", "black"):
         colour = bake(low, high, size, "EMIT", side, 4)
@@ -285,14 +320,16 @@ def main(name, folder, size=1024):
         shade = 1 - (1 - np.clip(openness * 1.25, 0, 1)) * .6
         colour = colour * (shade * (1 + .05 * broad) * (1 - glow) + .45 * glow)
         colour = colour + (np.array(linear(army.WORN[side])) - colour) * worn * .55
-        save(np.clip(colour, 0, 1) ** (1 / 2.2), os.path.join(folder, f"{name}_{side}.webp"), 66)
+        save(np.clip(colour, 0, 1) ** (1 / 2.2), os.path.join(folder, f"{name}_{side}.webp"), 84)
 
     bpy.ops.object.select_all(action="DESELECT")
     tree = plain.node_tree
     tree.nodes.remove(tree.nodes["target"])
     *lows, foot = lows
-    for i, light in enumerate(lows):
+    for light in lows:
         light.location.x = foot.location.x = 0
+        if light.name in moves:
+            continue
         copy = foot.copy()
         copy.data = foot.data.copy()
         bpy.context.collection.objects.link(copy)
@@ -303,13 +340,14 @@ def main(name, folder, size=1024):
         bpy.ops.object.join()
     bpy.ops.object.select_all(action="DESELECT")
     for light in lows:
-        light.scale = (SCALE * getattr(army, "SIZES", {}).get(light.name, 1),) * 3
+        light.scale = (SCALE * getattr(army, "SIZES", {}).get(light.name.removesuffix("move"), 1),) * 3
         light.hide_render = False
         light.select_set(True)
     bpy.context.view_layer.objects.active = lows[0]
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     bpy.ops.export_scene.gltf(filepath=os.path.join(folder, f"army_{name}.glb"), export_format="GLB", use_selection=True,
                               export_apply=True, export_animations=False, export_yup=True, export_materials="NONE")
+    rounded(os.path.join(folder, f"army_{name}.glb"))
     for t in lows:
         t.data.calc_loop_triangles()
     print("MODEL", name, sum(len(t.data.loop_triangles) for t in lows), "triangles")

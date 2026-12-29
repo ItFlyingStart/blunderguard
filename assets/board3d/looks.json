@@ -212,18 +212,18 @@
  ],
  "armies": [
   {"id": "classic", "name": {"en": "Classic", "nl": "Klassiek"}},
-  {"id": "medieval", "name": {"en": "Middle Ages", "nl": "Middeleeuwen"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}},
-  {"id": "vikings", "name": {"en": "Vikings", "nl": "Vikingen"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}},
-  {"id": "china", "sculpted": true, "name": {"en": "Imperial China", "nl": "Keizerlijk China"}, "white": {"glow": "7dffd0", "accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6"}, "black": {"glow": "ff7a3c", "accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6"}},
-  {"id": "greece", "name": {"en": "Ancient Greece", "nl": "Oude Griekenland"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6", "glow": "ff8a2b"}},
-  {"id": "rome", "name": {"en": "Ancient Rome", "nl": "Oude Rome"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423"}},
-  {"id": "andes", "name": {"en": "The Andes", "nl": "De Andes"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "cloth": "c94f3d"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "cloth": "7a3f86"}},
-  {"id": "heaven", "name": {"en": "Heavenly court", "nl": "Hemels hof"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "foam": "f4efe6", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "foam": "d8d2c6", "glow": "ff8a2b"}},
-  {"id": "stars", "name": {"en": "Court of the stars", "nl": "Sterrenhof"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "glow": "ff8a2b"}},
-  {"id": "robots", "sculpted": true, "name": {"en": "Robots", "nl": "Robots"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "glow": "ff8a2b"}},
-  {"id": "mechs", "name": {"en": "Transforming mechs", "nl": "Mechs die veranderen"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "rock": "4a4f57", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "rock": "1b2028", "glow": "ff8a2b"}},
-  {"id": "first", "name": {"en": "First World War", "nl": "Eerste Wereldoorlog"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "cloth": "c94f3d", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "cloth": "7a3f86", "glow": "ff8a2b"}},
-  {"id": "second", "name": {"en": "Second World War", "nl": "Tweede Wereldoorlog"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "skin": "e2b18c", "wood": "8a5a34", "rock": "4a4f57", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "skin": "c98f68", "wood": "4f3423", "rock": "1b2028", "glow": "ff8a2b"}},
-  {"id": "animals", "name": {"en": "Animals", "nl": "Dieren"}, "white": {"accent": "d99a2b", "metal": "b9c2cb", "foam": "f4efe6", "rock": "4a4f57", "cloth": "c94f3d", "glow": "38e0ff"}, "black": {"accent": "a23b3b", "metal": "77828e", "foam": "d8d2c6", "rock": "1b2028", "cloth": "7a3f86", "glow": "ff8a2b"}}
+  {"id": "medieval", "sculpted": true, "name": {"en": "Middle Ages", "nl": "Middeleeuwen"}, "white": {"glow": "4fd0ff"}, "black": {"glow": "ff7440"}},
+  {"id": "vikings", "sculpted": true, "name": {"en": "Vikings", "nl": "Vikingen"}, "white": {"glow": "5ff0dc"}, "black": {"glow": "ff8a30"}},
+  {"id": "china", "sculpted": true, "name": {"en": "Imperial China", "nl": "Keizerlijk China"}, "white": {"glow": "7dffd0"}, "black": {"glow": "ff7a3c"}},
+  {"id": "greece", "sculpted": true, "name": {"en": "Ancient Greece", "nl": "Oude Griekenland"}, "white": {"glow": "4fd8ff"}, "black": {"glow": "ff9a30"}},
+  {"id": "rome", "sculpted": true, "name": {"en": "Ancient Rome", "nl": "Oude Rome"}, "white": {"glow": "ffc93c"}, "black": {"glow": "d07aff"}},
+  {"id": "andes", "sculpted": true, "name": {"en": "The Andes", "nl": "De Andes"}, "white": {"glow": "3ff0d0"}, "black": {"glow": "ff6ad5"}},
+  {"id": "heaven", "sculpted": true, "name": {"en": "Heavenly court", "nl": "Hemels hof"}, "white": {"glow": "ffe07a"}, "black": {"glow": "ff7ab0"}},
+  {"id": "stars", "sculpted": true, "name": {"en": "Court of the stars", "nl": "Sterrenhof"}, "white": {"glow": "8fe6ff"}, "black": {"glow": "ffd45c"}},
+  {"id": "robots", "sculpted": true, "name": {"en": "Robots", "nl": "Robots"}, "white": {"glow": "38e0ff"}, "black": {"glow": "ff8a2b"}},
+  {"id": "mechs", "sculpted": true, "name": {"en": "Transforming mechs", "nl": "Mechs die veranderen"}, "white": {"glow": "4ff0a8"}, "black": {"glow": "ff3b52"}},
+  {"id": "first", "sculpted": true, "name": {"en": "First World War", "nl": "Eerste Wereldoorlog"}, "white": {"glow": "ffcf5a"}, "black": {"glow": "ff9a3c"}},
+  {"id": "second", "sculpted": true, "name": {"en": "Second World War", "nl": "Tweede Wereldoorlog"}, "white": {"glow": "ffd968"}, "black": {"glow": "ff7a4a"}},
+  {"id": "animals", "sculpted": true, "name": {"en": "Animals", "nl": "Dieren"}, "white": {"glow": "ffc545"}, "black": {"glow": "ff8038"}}
  ]
 }

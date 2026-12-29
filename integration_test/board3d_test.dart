@@ -197,15 +197,17 @@ void main() {
     final json = jsonDecode(
       await rootBundle.loadString('assets/board3d/looks.json'),
     ) as Map<String, dynamic>;
-    final vikings = (json['armies'] as List)
-        .cast<Map<String, dynamic>>()
-        .firstWhere((army) => army['id'] == 'vikings');
+    final armies = (json['armies'] as List).cast<Map<String, dynamic>>();
     final classic = looks.armies.first;
     final expected = await loader.load(classic, Side.white, spare: classic);
     for (final broken in [
-      Army({...vikings, 'id': 'missing'}),
-      Army({...vikings, 'sculpted': true}),
+      Army({...armies.last, 'id': 'missing'}),
+      Army({...armies.first, 'sculpted': true}),
     ]) {
+      await expectLater(
+        loader.load(broken, Side.white, spare: broken),
+        throwsA(anything),
+      );
       final pieces = await loader.load(broken, Side.white, spare: classic);
       expect(
         pieces[Role.king]!.stands.primitives.first.geometry,

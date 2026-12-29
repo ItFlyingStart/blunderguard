@@ -1,7 +1,7 @@
 """Models everything on the 3D board, with few enough faces for a phone.
 
 Usage: blender -b --factory-startup -P art/export_board3d.py -- NAME out.glb
-NAME is classic, an army in armies.py or place_ and a place in places.py.
+NAME is classic, or place_ and a place in places.py. sculpt.py makes the other armies.
 
 One square is one unit wide. Every piece stands on the origin; the app adds the
 materials, places the pieces and draws the board itself.
@@ -14,16 +14,13 @@ import sys
 import bpy
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-import figures  # noqa: E402
 import places  # noqa: E402
-from armies import ARMIES  # noqa: E402
 from shapes import BISHOP, FOOT, KING, PAWN, QUEEN, ROOK, knight_head, turned  # noqa: E402
 
 name, out = sys.argv[sys.argv.index("--") + 1:]
 SCALE = .38
-# Small pawns leave the pieces behind them in sight. The court of the stars has
-# pawns that were made small.
-PAWNS = 1 if name == "stars" else .86
+# Small pawns leave the pieces behind them in sight.
+PAWNS = .86
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 plain = bpy.data.materials.new("piece")
@@ -125,12 +122,8 @@ def classic():
 
 if name == "classic":
     classic()
-elif name.startswith("place_"):
-    places.build(name.removeprefix("place_"))
 else:
-    for role, build in ARMIES[name].items():
-        build()
-        figures.join(role, SCALE * (PAWNS if role.startswith("pawn") else 1))
+    places.build(name.removeprefix("place_"))
 
 bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", export_apply=True, export_animations=False,
                           export_texcoords=False, export_yup=True,

@@ -11,7 +11,7 @@ import math
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 from shapes import turned
 
@@ -123,34 +123,3 @@ def ring(slot, at, radius, thickness, turn=(0, 0, 0)):
     bpy.ops.mesh.primitive_torus_add(major_radius=radius, minor_radius=thickness, major_segments=24, minor_segments=8,
                                      location=at, rotation=[math.radians(t) for t in turn])
     return add(slot, bpy.context.object)
-
-
-def join(name, scale=1.0, angle=38):
-    """Joins all parts into one object for each slot: name_slot."""
-    count, top = 0, 0
-    slots = {}
-    for part in parts:
-        slots.setdefault(part["slot"], []).append(part)
-    for slot, mine in sorted(slots.items()):
-        bpy.ops.object.select_all(action="DESELECT")
-        for part in mine:
-            part.select_set(True)
-        bpy.context.view_layer.objects.active = mine[0]
-        bpy.ops.object.convert(target="MESH")
-        if len(mine) > 1:
-            bpy.ops.object.join()
-        whole = bpy.context.object
-        whole.data.transform(Matrix.Scale(scale, 4) @ whole.matrix_world)
-        whole.matrix_world = Matrix()
-        whole.name = whole.data.name = f"{name}_{slot}"
-        whole.data.materials.clear()
-        if angle:
-            bpy.ops.object.shade_smooth_by_angle(angle=math.radians(angle))
-        else:
-            bpy.ops.object.shade_flat()
-        bpy.ops.object.convert(target="MESH")
-        whole.data.calc_loop_triangles()
-        count += len(whole.data.loop_triangles)
-        top = max(top, max(v.co.z for v in whole.data.vertices))
-    parts.clear()
-    print("MODEL", name, count, "triangles, height", round(top, 2))

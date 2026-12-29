@@ -8,8 +8,10 @@ import math
 
 import numpy as np
 
+import people
 from figures import ball, box, lathe, mesh_part, plate, ring, rod, tube
-from organic import Robe, around, clay, cloud, curve, detail, loft, spiral, tilt
+from organic import Robe, around, clay, cloud, detail, loft, spiral, tilt
+from people import hand
 
 SLOTS = {
     "silk": {"white": "f7eedb", "black": "474456", "rough": .5, "metal": 0},
@@ -45,33 +47,7 @@ def plinth():
 
 
 def face(z, r=.25, faces=420, stern=False):
-    """A calm face: closed lips, narrow eyes and a small nose."""
-    def head():
-        ball("skin", (0, 0, z), r, (.93, .96, 1.06))
-        ball("skin", (0, r * .28, z - r * .5), r * .62, (1, 1, .9))
-        ball("skin", (0, r * .95, z - r * .12), r * .13, (.9, 1, 1.3), 10)
-        for x in (-1, 1):
-            ball("skin", (x * r * .9, 0, z - r * .05), r * .2, (.5, .8, 1.3), 10)
-            ball("skin", (x * r * .45, r * .62, z - r * .25), r * .3, segments=10)
-    clay("skin", head, .022, 4, faces)
-    for x in (-1, 1):
-        eye = [(x * r * .16, r * .95, z + r * .06), (x * r * .38, r * .93, z + r * .13), (x * r * .62, r * .76, z + r * .12)]
-        detail(tube("ink", eye, [r * .045, r * .075, r * .03], sides=6))
-        lift = -.05 if stern else .06
-        brow = [(x * r * .14, r * .95, z + r * (.3 + lift)), (x * r * .42, r * .9, z + r * .42), (x * r * .68, r * .72, z + r * .36)]
-        detail(tube("ink", brow, [r * .05, r * .06, r * .025], sides=6))
-    lip = [(-r * .2, r * .89, z - r * .48), (0, r * .95, z - r * .5), (r * .2, r * .89, z - r * .48)]
-    detail(tube("jade", lip, [r * .03, r * .065, r * .03], sides=6))
-
-
-def hand(at, r=.09, lean=0):
-    x, y, z = at
-    def fingers():
-        ball("skin", at, r, (1, 1.15, .9), 10)
-        for i in (-1, 0, 1):
-            tube("skin", [(x + i * r * .55, y, z + r * .2), (x + i * r * .5 + lean * r, y + r * 1.1, z), (x + i * r * .45 + lean * r, y + r * .9, z - r * .8)],
-                 [r * .36, r * .34, r * .28], sides=6, steps=2)
-    clay("skin", fingers, .02, 2, 90)
+    people.face(z, r, faces, stern, lip="jade")
 
 
 def sleeve(way, shoulder, elbow, wrist, wide=.24, high=.32, slot="silk"):

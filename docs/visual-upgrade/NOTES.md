@@ -9,7 +9,7 @@ from pictures; this page says how it fits the code, and what has been done.
 |---|---|
 | Renderer | `flutter_scene`, inside Flutter. `lib/features/board3d/board_scene.dart` draws the board and the pieces, `world.dart` the surroundings |
 | Light | One sun with shadows and light from the sky. `daylight.dart` changes both for each time of day |
-| Models of the pieces | Made by Blender scripts: `art/armies.py`, with simple parts from `art/figures.py`. `art/export_board3d.py` writes the `.glb` files. Never edit those files |
+| Models of the pieces | Made by Blender scripts: `art/export_board3d.py` the classic pieces, `art/sculpt.py` the others, with simple parts from `art/figures.py`. Never edit the `.glb` files |
 | Colours of boards and pieces | `assets/board3d/looks.json`. Cream and navy are in `Army` in `looks.dart` |
 | Camera | `board_camera.dart`; the fixed views are `BoardView` in `board3d_settings.dart` |
 | Pictures in the picker | `art/render_looks.py`, from the same models and colours |
@@ -19,8 +19,8 @@ from pictures; this page says how it fits the code, and what has been done.
 `blender` is Blender 5.3. The pictures of the real board need a device or emulator.
 
 ```sh
-# One army: the model, its two pictures and its silhouettes
-blender -b --factory-startup -P art/export_board3d.py -- stars assets/board3d/army_stars.glb
+# One army: the model and its skin (copy them to assets/board3d), its two pictures and its silhouettes
+blender -b --factory-startup -P art/sculpt.py -- stars FOLDER
 blender -b --factory-startup -P art/render_looks.py -- army_stars_white army_stars_black
 blender -b --factory-startup -P art/silhouettes.py -- docs/visual-upgrade/silhouettes stars
 # Silhouettes and ranking of every army, and a test of the score
@@ -83,20 +83,21 @@ Pictures are in `before` and `after`, and `stars-before-after.webp` shows the ne
 
 ## A new army
 
-The robots and Imperial China are sculpted sets; see [the notes of the redesign](../redesign/NOTES.md). For the others:
+Since the redesign every army but the classic one is sculpted; see [the notes of the redesign](../redesign/NOTES.md).
+The heights and triangles above are those of the armies before that.
 
-1. Write six functions in `art/armies.py`, one for each piece, and add the army to `PREFIXES`.
-   For people, `person` gives each piece its own body, `cape` is for the king and `uniform` is for
-   soldiers; `horse` is a rearing horse. Add one large sign on the head. Keep rooks low and wide.
-2. Add it to `armies` in `looks.json`, with a colour for each part that is not `side`.
-3. Run the first three commands above and look at the results.
+1. Write `art/figures_NAME.py` with `SLOTS`, `plinth` and six functions, one for each piece. Add one large sign
+   on the head. Keep rooks low and wide.
+2. Add it to `armies` in `looks.json`, with `"sculpted": true` and the colour that shines for each side.
+3. Run the commands above and look at the results.
 
 ## Status
 
 Steps 0 to 8 are done, except one check: speed and memory on a real, mid-range phone. The number of
 triangles above is the best comparison so far.
 
-- No pair of different pieces scores above .62; before, the worst was .67, and the classic pieces have .88. The sculpted robots came later and have .64.
+- No pair of different pieces scores above .67, and the classic pieces have .88. Before the redesign the limit was .62;
+  the sculpted figures are fuller, so their outlines share more, but their colours and signs differ more.
 - Every army was photographed on the winter, classic and volcano boards, and four mixed pairs on others.
 - `integration_test/board3d_test.dart` plays castling, en passant, promotion and undo on a device.
 - Names of boards and armies did not change, so saved choices stay valid.
