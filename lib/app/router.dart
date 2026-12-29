@@ -2,8 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/trainer_repository.dart';
 import '../domain/notation.dart';
 import '../domain/puzzle.dart';
+import '../domain/trainer_lesson.dart';
 import '../features/board3d/look_screen.dart';
 import '../features/champions/champion_game_screen.dart';
 import '../features/champions/matches_screen.dart';
@@ -24,6 +26,8 @@ import '../features/train/category_screens.dart';
 import '../features/train/pattern_quiz_screen.dart';
 import '../features/train/puzzle_screen.dart';
 import '../features/train/train_screen.dart';
+import '../features/trainer/trainer_screen.dart';
+import '../features/trainer/trainer_session_screen.dart';
 import '../features/woodpecker/woodpecker_runner.dart';
 import '../features/woodpecker/woodpecker_screen.dart';
 import 'shell.dart';
@@ -48,6 +52,11 @@ abstract final class Routes {
   static const lessons = '/lessons';
   static const topics = '/topics';
   static const ahead = '/ahead';
+  static const trainerSession = '/ahead/session';
+  static String trainerStage(TrainerStage stage) =>
+      '/ahead/stage/${stage.name}';
+  static String trainerEndgame(TrainerType type) =>
+      '/ahead/endgame/${type.name}';
   static const patterns = '/patterns';
   static const woodpecker = '/woodpecker';
   static const woodpeckerRound = '/woodpecker/round';
@@ -90,8 +99,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/calculate/:moves',
-        builder: (_, state) => PuzzleScreen.calculate(
-          int.tryParse(state.pathParameters['moves']!) ?? 2,
+        builder: (_, state) => TrainerSessionScreen(
+          session: RealGames(int.tryParse(state.pathParameters['moves']!) ?? 2),
         ),
       ),
       GoRoute(path: Routes.look, builder: (_, _) => const LookScreen()),
@@ -100,7 +109,29 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.sound, builder: (_, _) => const SoundScreen()),
       GoRoute(path: Routes.lessons, builder: (_, _) => const LessonsScreen()),
       GoRoute(path: Routes.topics, builder: (_, _) => const TopicsScreen()),
-      GoRoute(path: Routes.ahead, builder: (_, _) => const AheadScreen()),
+      GoRoute(path: Routes.ahead, builder: (_, _) => const TrainerScreen()),
+      GoRoute(
+        path: Routes.trainerSession,
+        builder: (_, _) => const TrainerSessionScreen(session: DailySession()),
+      ),
+      GoRoute(
+        path: '/ahead/stage/:stage',
+        builder: (_, state) => TrainerSessionScreen(
+          session: StageSession(
+            TrainerStage.values.asNameMap()[state.pathParameters['stage']] ??
+                TrainerStage.crawl,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/ahead/endgame/:type',
+        builder: (_, state) => TrainerSessionScreen(
+          session: EndgameSession(
+            TrainerType.values.asNameMap()[state.pathParameters['type']] ??
+                TrainerType.twoRooks,
+          ),
+        ),
+      ),
       GoRoute(
         path: Routes.patterns,
         builder: (_, _) => const PatternQuizScreen(),

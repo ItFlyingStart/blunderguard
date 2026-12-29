@@ -5,8 +5,8 @@ import 'database.steps.dart';
 part 'database.g.dart';
 
 /// One try at a puzzle, a mistake from the player's own games, a lesson, a
-/// key moment of a title game, a level of the notation course or a puzzle in a
-/// Woodpecker round.
+/// key moment of a title game, a level of the notation course, a puzzle in a
+/// Woodpecker round or a lesson of the calculation trainer.
 class Attempts extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get cardId => text()();
@@ -17,6 +17,10 @@ class Attempts extends Table {
 
   /// Whether the card was due, as opposed to extra practice.
   BoolColumn get scheduled => boolean()();
+
+  /// Which of the player's own moves went wrong first, counting from 0. Null
+  /// when none did, or when the exercise has no moves.
+  IntColumn get wrongMove => integer().nullable()();
 }
 
 /// The memory schedule for one card.
@@ -114,6 +118,8 @@ enum SettingKey {
   tour,
   dayTime,
   livingWorld,
+  trainerStart,
+  trainerReported,
 }
 
 @DriftDatabase(
@@ -125,7 +131,7 @@ class AppDatabase extends _$AppDatabase {
   /// After changing a table, raise this, run `dart run drift_dev
   /// make-migrations` and add the upgrade step.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -137,6 +143,9 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(schema.mistakes, schema.mistakes.acceptable);
         // Skill scores are worked out from the attempts instead.
         await m.deleteTable('skills');
+      },
+      from2To3: (m, schema) async {
+        await m.addColumn(schema.attempts, schema.attempts.wrongMove);
       },
     ),
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),

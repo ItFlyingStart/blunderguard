@@ -68,6 +68,23 @@ void main() {
     expect(id, 2);
   });
 
+  test('restores a backup from before the trainer', () async {
+    final source = await filled();
+    addTearDown(source.close);
+    final old = jsonDecode(
+      utf8.decode(await createBackup(source, now)),
+    ) as Map<String, dynamic>;
+    old['schema'] = 2;
+    final tables = old['tables'] as Map<String, dynamic>;
+    for (final row in tables['attempts'] as List<dynamic>) {
+      (row as Map<String, dynamic>).remove('wrong_move');
+    }
+    final target = AppDatabase(NativeDatabase.memory());
+    addTearDown(target.close);
+    await restoreBackup(target, utf8.encode(jsonEncode(old)));
+    expect(await contents(target), await contents(source));
+  });
+
   test('refuses a bad backup and keeps the existing data', () async {
     final db = await filled();
     addTearDown(db.close);

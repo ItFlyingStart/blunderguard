@@ -802,27 +802,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sectionTraps => 'Vallen voor je tegenstander';
 
   @override
-  String get thinkAhead => 'Rekenen en onthouden';
-
-  @override
   String calculate(int moves) {
     return 'Reken $moves zetten vooruit';
   }
 
   @override
-  String get calculateHelp =>
-      'De stukken blijven staan terwijl je de zetten invoert.';
-
-  @override
   String get calculateTask =>
       'Speel de zetten in je hoofd. Tik op het veld waar het stuk nu staat en dan waar het heen gaat.';
-
-  @override
-  String get calculateNext =>
-      'Goed. Stel je ook het antwoord voor en voer je volgende zet in.';
-
-  @override
-  String get showPieces => 'Toon de stukken';
 
   @override
   String get patternQuiz => 'Herken het patroon';
@@ -1745,7 +1731,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'notation': 'Zetten lezen en schrijven',
       'lesson': 'Volgende les',
       'topic': 'Puzzels: $topic',
-      'calculate': 'Denk $number zetten vooruit',
+      'calculate': 'Rekentrainer',
       'woodpecker': 'Spechttraining',
       'champions': 'Sleutelmomenten uit titelpartijen',
       'play': 'Partij tegen niveau $number',
@@ -1843,7 +1829,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tourAhead =>
-      'Vooruitdenken: los op in je hoofd, zonder stukken te verzetten.';
+      'Rekentrainer: 10.000 korte lessen, van het bord zien tot hele varianten in je hoofd.';
 
   @override
   String get tourChampions =>
@@ -2200,4 +2186,322 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get lookFlat => 'Voor deze borden en stukken is het 3D-bord nodig.';
+
+  @override
+  String get trainer => 'Rekentrainer';
+
+  @override
+  String get trainerIntro =>
+      'Leer zetten in je hoofd te zien. Het bord staat stil terwijl je denkt, en de hulp verdwijnt langzaam.';
+
+  @override
+  String trainerStage(String stage) {
+    String _temp0 = intl.Intl.selectLogic(stage, {
+      'crawl': 'Kruipen',
+      'walk': 'Lopen',
+      'run': 'Rennen',
+      'longWalk': 'Lange wandeling',
+      'longRun': 'Lange loop',
+      'runFaster': 'Sneller rennen',
+      'other': 'Eindspelen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerSkill(String stage) {
+    String _temp0 = intl.Intl.selectLogic(stage, {
+      'crawl': 'Het bord zien zonder te kijken',
+      'walk': 'Eén zet zien: schaaks, ongedekte stukken, mat in 1',
+      'run': 'Ik zet, zij antwoorden, ik zet',
+      'longWalk': 'Eén variant van 3 of 4 eigen zetten',
+      'longRun': 'Een goede, een redelijke en een slechte zet vergelijken',
+      'runFaster': 'Nieuwe stellingen tegen de klok',
+      'other': 'Speel het uit tegen de computer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerEndgame(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'twoRooks': 'Mat met twee torens',
+      'kingQueen': 'Mat met de dame',
+      'kingRook': 'Mat met één toren',
+      'ruleOfSquare': 'De regel van het vierkant',
+      'kingPawnWin': 'Koning en pion: winnen',
+      'kingPawnHold': 'Koning en pion: remise houden',
+      'lucena': 'Toreneindspel: Lucena',
+      'other': 'Toreneindspel: Philidor',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerNow(String stage) {
+    return 'Je bent hier: $stage';
+  }
+
+  @override
+  String trainerLevel(int level) {
+    return 'Niveau $level van 10';
+  }
+
+  @override
+  String trainerNextStage(int good) {
+    String _temp0 = intl.Intl.pluralLogic(
+      good,
+      locale: localeName,
+      other: 'Eén goede dag gehad. Nog één met minstens 8 van de 10 goed opent de volgende fase.',
+      zero: 'De volgende fase opent na twee trainingsdagen met minstens 8 van de 10 goed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerLast =>
+      'Alle fasen zijn open. Er blijven nieuwe lessen komen.';
+
+  @override
+  String trainerDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gemiste lessen komen vandaag terug',
+      one: '1 gemiste les komt vandaag terug',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerStart => 'Start 10 lessen';
+
+  @override
+  String get trainerStages => 'De fasen';
+
+  @override
+  String get trainerLocked => 'Nog niet open. Tik om hier te beginnen.';
+
+  @override
+  String trainerSkip(String stage) {
+    return 'Beginnen bij \"$stage\"?';
+  }
+
+  @override
+  String get trainerSkipHelp =>
+      'Deze fase gaat vanzelf open na goede trainingsdagen. Zijn de fasen ervoor makkelijk voor je, dan kun je nu al hier beginnen. Ze blijven open, voor de warming-up.';
+
+  @override
+  String get trainerSkipYes => 'Hier beginnen';
+
+  @override
+  String trainerWins(int wins) {
+    return '$wins van 3 keer winst op rij';
+  }
+
+  @override
+  String get trainerLearned => 'Geleerd';
+
+  @override
+  String trainerOpensWith(String stage) {
+    return 'Opent met \"$stage\"';
+  }
+
+  @override
+  String get trainerRealGames => 'Uit echte partijen';
+
+  @override
+  String get trainerRealGamesHelp =>
+      'Puzzels uit partijen tussen mensen, op dezelfde manier op te lossen. Ze komen terug in je dagelijkse oefening.';
+
+  @override
+  String get trainerCharacters => 'De figuren';
+
+  @override
+  String get trainerCharactersHelp =>
+      'Elk stuk is altijd hetzelfde figuur met een eigen kleur. Zo kun je varianten makkelijker voor je zien en onthouden.';
+
+  @override
+  String trainerCharacter(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'pawn': 'Kaars: een geel spoor',
+      'knight': 'Groene kikker: slijm waar hij landt',
+      'bishop': 'Blauwe schaatser: een blauw spoor',
+      'rook': 'Rode trein: een rood spoor',
+      'queen': 'Paarse draak: een paars spoor',
+      'other': 'Zenuwachtig ei: trilt bij schaak, breekt bij mat',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerReported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gemelde lessen',
+      one: '1 gemelde les',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerReportedHelp => 'Deze lessen krijg je niet meer.';
+
+  @override
+  String get trainerReportedClear => 'Weer gebruiken';
+
+  @override
+  String get trainerReport => 'Meld deze les';
+
+  @override
+  String get trainerReportDone => 'Gemeld. Je krijgt deze les niet meer.';
+
+  @override
+  String trainerChoice(String choice) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'light': 'Licht',
+      'dark': 'Donker',
+      'yes': 'Ja',
+      'other': 'Nee',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerNoBoard => 'Deze keer geen bord. Stel het je voor.';
+
+  @override
+  String get trainerTapSquares =>
+      'Tik op de velden. Tik nog eens om er een terug te nemen.';
+
+  @override
+  String get trainerTapRoute => 'Tik op elk veld waar de kikker landt.';
+
+  @override
+  String get trainerTapMoves =>
+      'Tik waar het stuk staat en dan waar het heen gaat. Tik hieronder op een zet om die terug te nemen.';
+
+  @override
+  String get trainerCheck => 'Controleer mijn antwoord';
+
+  @override
+  String get trainerUndo => 'Neem terug';
+
+  @override
+  String get trainerPredict => 'Goed! En wat zullen zij antwoorden?';
+
+  @override
+  String trainerForeseen(String move) {
+    return 'Precies wat je zag: $move. Nu je volgende zet.';
+  }
+
+  @override
+  String trainerOther(String move) {
+    return 'Kan ook, maar deze keer spelen ze $move. Nu je volgende zet.';
+  }
+
+  @override
+  String get trainerShowReply => 'Vertel me het antwoord';
+
+  @override
+  String trainerReplyIs(String move) {
+    return 'Ze spelen $move. Nu je volgende zet.';
+  }
+
+  @override
+  String trainerEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zetten ingevoerd',
+      one: '1 zet ingevoerd',
+      zero: 'Nog geen zetten ingevoerd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trainerTime(String time) {
+    return 'Tijd over: $time';
+  }
+
+  @override
+  String get trainerRight => 'Goed!';
+
+  @override
+  String get trainerHalf => 'Goed, met een hint. Dat telt voor de helft.';
+
+  @override
+  String get trainerWrong => 'Niet goed. Deze les komt morgen terug.';
+
+  @override
+  String get trainerTimeUp => 'De tijd is om. Deze les komt morgen terug.';
+
+  @override
+  String trainerYourMove(int number, String move) {
+    return 'Zet $number: je speelde $move.';
+  }
+
+  @override
+  String trainerGrade(String grade) {
+    String _temp0 = intl.Intl.selectLogic(grade, {
+      'green': 'Beste',
+      'yellow': 'Redelijk',
+      'other': 'Verliest',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerYourChoice => 'jouw keuze';
+
+  @override
+  String get trainerReplay => 'Naspelen';
+
+  @override
+  String get trainerStory => 'Onthoud het zo';
+
+  @override
+  String get trainerGiveUp => 'Opgeven';
+
+  @override
+  String trainerMoves(int moves, int best) {
+    return 'Jij: $moves, best: $best';
+  }
+
+  @override
+  String trainerOwnMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zetten',
+      one: '1 zet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trainerEnd(String end, String move) {
+    String _temp0 = intl.Intl.selectLogic(end, {
+      'checkmate': 'Schaakmat!',
+      'promoted': 'De pion is erdoor en het nieuwe stuk is veilig.',
+      'wonRook': 'Je hebt de laatste toren gewonnen.',
+      'held': 'Twintig zetten volgehouden. Dat is remise.',
+      'draw': 'Remise. Goed gehouden!',
+      'wrongStart': 'Met die eerste zet geef je het weg.',
+      'winGone': 'Na $move is de winst weg.',
+      'drawGone': 'Na $move is de remise weg.',
+      'drawnInstead': 'Het is remise, dus de winst is weg.',
+      'mated': 'Je staat schaakmat.',
+      'pawnThrough': 'De pion is erdoor gekomen.',
+      'other': 'Je hebt opgegeven.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerOpened(String stage) {
+    return 'Nieuwe fase open: $stage!';
+  }
 }

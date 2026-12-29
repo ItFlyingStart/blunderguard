@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:chessground/chessground.dart';
@@ -5,6 +6,7 @@ import 'package:dartchess/dartchess.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
+import 'promotion.dart';
 import 'square_labels.dart';
 
 /// A chess board showing [position]. The player can move when [onMove] is set.
@@ -94,7 +96,7 @@ class _PositionBoardState extends State<PositionBoard> {
     });
   }
 
-  void _onSpokenTap(Square square) {
+  Future<void> _onSpokenTap(Square square) async {
     if (widget.onSquare case final onSquare?) return onSquare(square);
     final position = widget.playFrom ?? widget.position;
     final from = _spokenSelection;
@@ -102,7 +104,7 @@ class _PositionBoardState extends State<PositionBoard> {
         from != null &&
         position.board.roleAt(from) == Role.pawn &&
         (square.rank == Rank.first || square.rank == Rank.eighth);
-    final move = from == null
+    NormalMove? move = from == null
         ? null
         : NormalMove(
             from: from,
@@ -110,8 +112,15 @@ class _PositionBoardState extends State<PositionBoard> {
             promotion: promotes ? Role.queen : null,
           );
     if (move != null && position.isLegal(move)) {
+      if (promotes) {
+        final role = await askPromotion(context, position.turn);
+        if (!mounted) return;
+        move = role == null
+            ? null
+            : NormalMove(from: from, to: square, promotion: role);
+      }
       setState(() => _spokenSelection = null);
-      _onMove(move);
+      if (move != null) _onMove(move);
     } else {
       // An imagined piece is not on the board, so any square will do.
       final own =
@@ -150,7 +159,7 @@ class _PositionBoardState extends State<PositionBoard> {
             orientation: widget.orientation,
             selected: _spokenSelection,
             onTap: widget.onMove != null || widget.onSquare != null
-                ? _onSpokenTap
+                ? (square) => unawaited(_onSpokenTap(square))
                 : null,
             touch: widget.playFrom != null || widget.onSquare != null,
           ),

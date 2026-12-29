@@ -51,6 +51,7 @@ class ProgressRepository {
   static const _momentPrefix = 'champion:';
   static const _notationPrefix = 'notation:';
   static const _woodpeckerPrefix = 'woodpecker:';
+  static const _trainerPrefix = 'trainer:';
 
   /// Null if the card's puzzle or game no longer exists.
   Future<Puzzle?> puzzleFor(String cardId, Catalogue catalogue) async {
@@ -70,6 +71,7 @@ class ProgressRepository {
     required int hintsUsed,
     required Duration duration,
     int? puzzleRating,
+    int? wrongMove,
   }) => _db.transaction(() async {
     final now = _now();
     final previous = await review(cardId);
@@ -84,6 +86,7 @@ class ProgressRepository {
             hintsUsed: Value(hintsUsed),
             durationMs: duration.inMilliseconds,
             scheduled: previous?.isDue(now) ?? true,
+            wrongMove: Value(wrongMove),
           ),
         );
     if (previous == null && puzzleRating != null) {
@@ -155,14 +158,16 @@ class ProgressRepository {
   Future<void> _setTrainingRating(int value) =>
       _db.setSetting(SettingKey.trainingRating, '$value');
 
-  /// Exercises finished today, not counting lessons or Woodpecker rounds,
-  /// which have a schedule of their own.
+  /// Exercises finished today, not counting lessons, Woodpecker rounds or the
+  /// calculation trainer, which have a schedule of their own.
   Future<int> doneToday() async {
     final now = _now();
     final rows = await _attemptsSince(DateTime(now.year, now.month, now.day));
     return {
       for (final row in rows)
-        if (!row.cardId.startsWith(_woodpeckerPrefix)) row.cardId,
+        if (!row.cardId.startsWith(_woodpeckerPrefix) &&
+            !row.cardId.startsWith(_trainerPrefix))
+          row.cardId,
     }.length;
   }
 

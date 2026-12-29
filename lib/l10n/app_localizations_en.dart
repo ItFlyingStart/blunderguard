@@ -797,27 +797,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionTraps => 'Traps for your opponent';
 
   @override
-  String get thinkAhead => 'Calculate and remember';
-
-  @override
   String calculate(int moves) {
     return 'Calculate $moves moves ahead';
   }
 
   @override
-  String get calculateHelp =>
-      'The pieces stay where they are while you enter the moves.';
-
-  @override
   String get calculateTask =>
       'Picture the moves in your head. Tap where the piece stands now, then where it goes.';
-
-  @override
-  String get calculateNext =>
-      'Good. Picture the reply too, then enter your next move.';
-
-  @override
-  String get showPieces => 'Show the pieces';
 
   @override
   String get patternQuiz => 'Recognise the pattern';
@@ -1737,7 +1723,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'notation': 'Read and write moves',
       'lesson': 'Next lesson',
       'topic': 'Puzzles: $topic',
-      'calculate': 'Think $number moves ahead',
+      'calculate': 'Calculation trainer',
       'woodpecker': 'Woodpecker training',
       'champions': 'Key moments from title games',
       'play': 'Game against level $number',
@@ -1835,7 +1821,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourAhead =>
-      'Think ahead: solve in your head, without moving pieces.';
+      'Calculation trainer: 10,000 short lessons, from seeing the board to whole lines in your head.';
 
   @override
   String get tourChampions =>
@@ -2189,4 +2175,322 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookFlat => 'Boards and pieces like these need the 3D board.';
+
+  @override
+  String get trainer => 'Calculation trainer';
+
+  @override
+  String get trainerIntro =>
+      'Learn to see moves in your head. The board stands still while you think, and the help slowly fades.';
+
+  @override
+  String trainerStage(String stage) {
+    String _temp0 = intl.Intl.selectLogic(stage, {
+      'crawl': 'Crawl',
+      'walk': 'Walk',
+      'run': 'Run',
+      'longWalk': 'Long walk',
+      'longRun': 'Long run',
+      'runFaster': 'Run faster',
+      'other': 'Endgames',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerSkill(String stage) {
+    String _temp0 = intl.Intl.selectLogic(stage, {
+      'crawl': 'See the board without looking',
+      'walk': 'See one move: checks, loose pieces, mate in 1',
+      'run': 'I go, they reply, I go',
+      'longWalk': 'One line of 3 or 4 of your own moves',
+      'longRun': 'Compare a good, an okay and a bad move',
+      'runFaster': 'New positions against the clock',
+      'other': 'Play it out against the computer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerEndgame(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'twoRooks': 'Mate with two rooks',
+      'kingQueen': 'Mate with the queen',
+      'kingRook': 'Mate with one rook',
+      'ruleOfSquare': 'The rule of the square',
+      'kingPawnWin': 'King and pawn: win',
+      'kingPawnHold': 'King and pawn: hold the draw',
+      'lucena': 'Rook ending: Lucena',
+      'other': 'Rook ending: Philidor',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerNow(String stage) {
+    return 'You are here: $stage';
+  }
+
+  @override
+  String trainerLevel(int level) {
+    return 'Level $level of 10';
+  }
+
+  @override
+  String trainerNextStage(int good) {
+    String _temp0 = intl.Intl.pluralLogic(
+      good,
+      locale: localeName,
+      other: 'One good day done. One more with at least 8 of 10 right opens the next stage.',
+      zero: 'The next stage opens after two training days with at least 8 of 10 right.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerLast => 'All stages are open. New lessons keep coming.';
+
+  @override
+  String trainerDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missed lessons come back today',
+      one: '1 missed lesson comes back today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerStart => 'Start 10 lessons';
+
+  @override
+  String get trainerStages => 'The stages';
+
+  @override
+  String get trainerLocked => 'Not open yet. Tap to start here.';
+
+  @override
+  String trainerSkip(String stage) {
+    return 'Start at \"$stage\"?';
+  }
+
+  @override
+  String get trainerSkipHelp =>
+      'This stage opens by itself after good training days. If the stages before it are easy for you, you can start here now. They stay open, for the warm-up.';
+
+  @override
+  String get trainerSkipYes => 'Start here';
+
+  @override
+  String trainerWins(int wins) {
+    return '$wins of 3 wins in a row';
+  }
+
+  @override
+  String get trainerLearned => 'Learned';
+
+  @override
+  String trainerOpensWith(String stage) {
+    return 'Opens with \"$stage\"';
+  }
+
+  @override
+  String get trainerRealGames => 'From real games';
+
+  @override
+  String get trainerRealGamesHelp =>
+      'Puzzles from games between people, solved in the same way. They come back in your daily practice.';
+
+  @override
+  String get trainerCharacters => 'The characters';
+
+  @override
+  String get trainerCharactersHelp =>
+      'Every piece is always the same character with its own colour. That makes lines easier to picture and to remember.';
+
+  @override
+  String trainerCharacter(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'pawn': 'Candle: a yellow trail',
+      'knight': 'Green frog: slime where it lands',
+      'bishop': 'Blue skater: a blue trail',
+      'rook': 'Red train: a red trail',
+      'queen': 'Purple dragon: a purple trail',
+      'other': 'Nervous egg: shakes in check, cracks at mate',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerReported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reported lessons',
+      one: '1 reported lesson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerReportedHelp => 'You do not get these lessons any more.';
+
+  @override
+  String get trainerReportedClear => 'Use them again';
+
+  @override
+  String get trainerReport => 'Report this lesson';
+
+  @override
+  String get trainerReportDone =>
+      'Reported. You will not get this lesson again.';
+
+  @override
+  String trainerChoice(String choice) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'light': 'Light',
+      'dark': 'Dark',
+      'yes': 'Yes',
+      'other': 'No',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerNoBoard => 'No board this time. Picture it.';
+
+  @override
+  String get trainerTapSquares =>
+      'Tap the squares. Tap again to take one back.';
+
+  @override
+  String get trainerTapRoute => 'Tap each square where the frog lands.';
+
+  @override
+  String get trainerTapMoves =>
+      'Tap where the piece stands, then where it goes. Tap a move below to take it back.';
+
+  @override
+  String get trainerCheck => 'Check my answer';
+
+  @override
+  String get trainerUndo => 'Take back';
+
+  @override
+  String get trainerPredict => 'Right! And what will they reply?';
+
+  @override
+  String trainerForeseen(String move) {
+    return 'Just as you saw: $move. Now your next move.';
+  }
+
+  @override
+  String trainerOther(String move) {
+    return 'Possible, but this time they play $move. Now your next move.';
+  }
+
+  @override
+  String get trainerShowReply => 'Tell me the reply';
+
+  @override
+  String trainerReplyIs(String move) {
+    return 'They play $move. Now your next move.';
+  }
+
+  @override
+  String trainerEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves entered',
+      one: '1 move entered',
+      zero: 'No moves entered yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trainerTime(String time) {
+    return 'Time left: $time';
+  }
+
+  @override
+  String get trainerRight => 'Right!';
+
+  @override
+  String get trainerHalf => 'Right, with a hint. That counts for half.';
+
+  @override
+  String get trainerWrong => 'Not right. This lesson comes back tomorrow.';
+
+  @override
+  String get trainerTimeUp => 'Time is up. This lesson comes back tomorrow.';
+
+  @override
+  String trainerYourMove(int number, String move) {
+    return 'Move $number: you played $move.';
+  }
+
+  @override
+  String trainerGrade(String grade) {
+    String _temp0 = intl.Intl.selectLogic(grade, {
+      'green': 'Best',
+      'yellow': 'Okay',
+      'other': 'Loses',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trainerYourChoice => 'your choice';
+
+  @override
+  String get trainerReplay => 'Replay';
+
+  @override
+  String get trainerStory => 'Remember it like this';
+
+  @override
+  String get trainerGiveUp => 'Give up';
+
+  @override
+  String trainerMoves(int moves, int best) {
+    return 'You: $moves, best: $best';
+  }
+
+  @override
+  String trainerOwnMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moves',
+      one: '1 move',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trainerEnd(String end, String move) {
+    String _temp0 = intl.Intl.selectLogic(end, {
+      'checkmate': 'Checkmate!',
+      'promoted': 'The pawn is through, and the new piece is safe.',
+      'wonRook': 'You won the last rook.',
+      'held': 'Twenty moves held. That is a draw.',
+      'draw': 'A draw. Well held!',
+      'wrongStart': 'That first move gives it away.',
+      'winGone': 'After $move the win is gone.',
+      'drawGone': 'After $move the draw is gone.',
+      'drawnInstead': 'It is a draw, so the win is gone.',
+      'mated': 'That is checkmate against you.',
+      'pawnThrough': 'The pawn got through.',
+      'other': 'You gave up.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trainerOpened(String stage) {
+    return 'New stage open: $stage!';
+  }
 }

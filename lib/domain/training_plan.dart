@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'puzzle.dart';
 import 'skill.dart';
+import 'trainer_progress.dart';
 
 /// How well the player says they play, with the puzzle rating to start from.
 enum PlanLevel {
@@ -103,7 +104,7 @@ class PlanStep {
   final Activity activity;
   final PuzzleTopic? topic;
 
-  /// How many moves to calculate, or the level of the opponent.
+  /// The level of the opponent.
   final int number;
 
   @override
@@ -125,12 +126,6 @@ class PlayerState {
   final int lessonsLeft;
   final bool notationLeft;
   final bool hasGames;
-
-  int get _movesAhead => switch (rating) {
-    < 1000 => 2,
-    < 1500 => 3,
-    _ => 4,
-  };
 
   int get opponentLevel => switch (rating) {
     < 800 => 1,
@@ -215,8 +210,6 @@ class PlanChoices {
             topic: player.skills[topic] ?? Skill.unknown,
         }, 6);
         return PlanStep(activity, topic: topics[session % topics.length]);
-      case Activity.calculate:
-        return PlanStep(activity, number: player._movesAhead);
       case Activity.play:
         return PlanStep(activity, number: player.opponentLevel);
       default:
@@ -230,7 +223,7 @@ class DayWork {
   const DayWork({
     this.dailyFinished = false,
     this.topics = const {},
-    this.lengths = const [],
+    this.trainer = 0,
     this.lessons = 0,
     this.notation = 0,
     this.woodpecker = 0,
@@ -242,8 +235,8 @@ class DayWork {
   final bool dailyFinished;
   final Map<PuzzleTopic, int> topics;
 
-  /// The number of moves in each puzzle.
-  final List<int> lengths;
+  /// Lessons of the calculation trainer.
+  final int trainer;
   final int lessons;
   final int notation;
   final int woodpecker;
@@ -258,7 +251,7 @@ class DayWork {
     Activity.notation => notation > 0,
     Activity.lesson => lessons > 0,
     Activity.topic => (topics[step.topic] ?? 0) >= 5,
-    Activity.calculate => lengths.where((n) => n >= step.number).length >= 3,
+    Activity.calculate => trainer >= trainerSessionSize,
     Activity.woodpecker => woodpecker >= 5,
     Activity.champions => moments >= 2,
     Activity.play => games > 0,

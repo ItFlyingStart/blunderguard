@@ -47,7 +47,7 @@ void openStep(BuildContext context, WidgetRef ref, PlanStep step) {
     Activity.notation => Routes.notation,
     Activity.lesson => _nextLesson(ref),
     Activity.topic => Routes.topic(step.topic!),
-    Activity.calculate => Routes.calculate(step.number),
+    Activity.calculate => Routes.trainerSession,
     Activity.woodpecker => Routes.woodpecker,
     Activity.champions => Routes.champions,
     Activity.play => Routes.play,

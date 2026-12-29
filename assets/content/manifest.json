@@ -1,6 +1,7 @@
 {
-  "version": "33bdbe85bd5aaf37",
+  "version": "4866be6b51ea5b86",
   "puzzles": 7438,
   "source": "https://database.lichess.org/#puzzles",
-  "licence": "CC0-1.0"
+  "licence": "CC0-1.0",
+  "trainerLessons": 10000
 }

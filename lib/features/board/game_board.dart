@@ -22,7 +22,6 @@ class GameBoard extends ConsumerStatefulWidget {
     this.lastMove,
     this.onMove,
     this.shapes = const {},
-    this.playFrom,
     this.training = true,
     super.key,
   });
@@ -33,9 +32,6 @@ class GameBoard extends ConsumerStatefulWidget {
   final Move? lastMove;
   final void Function(Move move)? onMove;
   final Set<Shape> shapes;
-
-  /// See [PositionBoard.playFrom]. Imagining a position needs the flat board.
-  final Position? playFrom;
 
   /// Whether this is training or a replay instead of a game being played.
   final bool training;
@@ -95,7 +91,6 @@ class _GameBoardState extends ConsumerState<GameBoard> {
     ref.watch(boardMotionProvider);
     _in3d =
         (ref.watch(board3dProvider).value ?? false) &&
-        widget.playFrom == null &&
         (!widget.training || (ref.watch(training3dProvider).value ?? true));
     return _in3d
         ? Board3D(
@@ -113,7 +108,6 @@ class _GameBoardState extends ConsumerState<GameBoard> {
             orientation: widget.orientation,
             size: widget.size,
             shapes: widget.shapes,
-            playFrom: widget.playFrom,
             onMove: widget.onMove,
           );
   }

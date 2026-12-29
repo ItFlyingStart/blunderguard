@@ -12,6 +12,7 @@ import '../data/game_repository.dart';
 import '../data/open_database.dart';
 import '../data/plan_repository.dart';
 import '../data/progress_repository.dart';
+import '../data/trainer_repository.dart';
 import '../data/trend_repository.dart';
 import '../domain/achievement.dart';
 import '../domain/champions.dart';
@@ -20,6 +21,8 @@ import '../domain/notation.dart';
 import '../domain/pattern_quiz.dart';
 import '../domain/puzzle.dart';
 import '../domain/skill.dart';
+import '../domain/trainer_lesson.dart';
+import '../domain/trainer_progress.dart';
 import '../domain/training_plan.dart';
 import '../domain/trend.dart';
 import '../domain/woodpecker.dart';
@@ -220,17 +223,40 @@ final sessionProvider = FutureProvider.autoDispose
       );
     });
 
-/// Puzzles to calculate that many moves ahead.
-final calculationProvider = FutureProvider.autoDispose
-    .family<List<Puzzle>, int>(
-      (ref, moves) async => ref
-          .read(progressProvider)
-          .calculationPuzzles(
-            await ref.read(catalogueProvider.future),
-            moves: moves,
-            count: 5,
-          ),
-    );
+final trainerRepositoryProvider = Provider<TrainerRepository>(
+  (ref) =>
+      TrainerRepository(ref.watch(databaseProvider), ref.watch(clockProvider)),
+);
+
+/// How far the player is in the calculation trainer.
+final trainerProvider = FutureProvider<TrainerProgress>((ref) async {
+  final trainer = ref.watch(trainerRepositoryProvider);
+  ref.watch(_trainerChangesProvider);
+  return trainer.progress(await ref.watch(catalogueProvider.future));
+});
+
+final _trainerChangesProvider = StreamProvider<int>((ref) {
+  var count = 0;
+  return ref
+      .watch(trainerRepositoryProvider)
+      .watchChanges()
+      .map((_) => ++count);
+});
+
+/// The lessons of a session, chosen once.
+final trainerSessionProvider = FutureProvider.autoDispose
+    .family<List<TrainerLesson>, TrainerSession>((ref, session) async {
+      final catalogue = await ref.read(catalogueProvider.future);
+      if (session case RealGames(:final moves)) {
+        final puzzles = await ref
+            .read(progressProvider)
+            .calculationPuzzles(catalogue, moves: moves, count: 5);
+        return puzzles.map(TrainerLesson.fromPuzzle).toList();
+      }
+      return ref
+          .read(trainerRepositoryProvider)
+          .lessons(catalogue, session, ref.read(randomProvider));
+    });
 
 /// Replaced in tests.
 final randomProvider = Provider<Random>((ref) => Random());

@@ -533,7 +533,6 @@
   },
   "playHeading": "Your • move",
   "sectionTraps": "Traps for your opponent",
-  "thinkAhead": "Calculate and remember",
   "calculate": "Calculate {moves} moves ahead",
   "@calculate": {
     "placeholders": {
@@ -542,10 +541,7 @@
       }
     }
   },
-  "calculateHelp": "The pieces stay where they are while you enter the moves.",
   "calculateTask": "Picture the moves in your head. Tap where the piece stands now, then where it goes.",
-  "calculateNext": "Good. Picture the reply too, then enter your next move.",
-  "showPieces": "Show the pieces",
   "patternQuiz": "Recognise the pattern",
   "patternQuizHelp": "Watch the moves and name the idea behind them.",
   "patternQuestion": "Which pattern was this?",
@@ -1342,7 +1338,7 @@
     }
   },
   "planStepDone": "Finished",
-  "planStep": "{activity, select, daily{Daily practice} notation{Read and write moves} lesson{Next lesson} topic{Puzzles: {topic}} calculate{Think {number} moves ahead} woodpecker{Woodpecker training} champions{Key moments from title games} play{Game against level {number}} other{Review one of your games}}",
+  "planStep": "{activity, select, daily{Daily practice} notation{Read and write moves} lesson{Next lesson} topic{Puzzles: {topic}} calculate{Calculation trainer} woodpecker{Woodpecker training} champions{Key moments from title games} play{Game against level {number}} other{Review one of your games}}",
   "@planStep": {
     "placeholders": {
       "activity": {
@@ -1400,7 +1396,7 @@
   "tourLessons": "Lessons: one idea at a time, with a rule to remember.",
   "tourTopics": "Puzzles by theme: forks, pins, mates and more.",
   "tourWoodpecker": "Woodpecker: repeat a set until you see the answers at once.",
-  "tourAhead": "Think ahead: solve in your head, without moving pieces.",
+  "tourAhead": "Calculation trainer: 10,000 short lessons, from seeing the board to whole lines in your head.",
   "tourChampions": "Title games: find the moves that made champions.",
   "tourPlay": "Play against the computer at eight levels, and take moves back as often as you like.",
   "tour3d": "3D board: switch it on during a game or in Settings, and choose from many worlds and armies.",
@@ -1703,5 +1699,239 @@
       }
     }
   },
-  "lookFlat": "Boards and pieces like these need the 3D board."
+  "lookFlat": "Boards and pieces like these need the 3D board.",
+  "trainer": "Calculation trainer",
+  "trainerIntro": "Learn to see moves in your head. The board stands still while you think, and the help slowly fades.",
+  "trainerStage": "{stage, select, crawl{Crawl} walk{Walk} run{Run} longWalk{Long walk} longRun{Long run} runFaster{Run faster} other{Endgames}}",
+  "@trainerStage": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerSkill": "{stage, select, crawl{See the board without looking} walk{See one move: checks, loose pieces, mate in 1} run{I go, they reply, I go} longWalk{One line of 3 or 4 of your own moves} longRun{Compare a good, an okay and a bad move} runFaster{New positions against the clock} other{Play it out against the computer}}",
+  "@trainerSkill": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerEndgame": "{type, select, twoRooks{Mate with two rooks} kingQueen{Mate with the queen} kingRook{Mate with one rook} ruleOfSquare{The rule of the square} kingPawnWin{King and pawn: win} kingPawnHold{King and pawn: hold the draw} lucena{Rook ending: Lucena} other{Rook ending: Philidor}}",
+  "@trainerEndgame": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerNow": "You are here: {stage}",
+  "@trainerNow": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerLevel": "Level {level} of 10",
+  "@trainerLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "trainerNextStage": "{good, plural, =0{The next stage opens after two training days with at least 8 of 10 right.} other{One good day done. One more with at least 8 of 10 right opens the next stage.}}",
+  "@trainerNextStage": {
+    "placeholders": {
+      "good": {
+        "type": "int"
+      }
+    }
+  },
+  "trainerLast": "All stages are open. New lessons keep coming.",
+  "trainerDue": "{count, plural, =1{1 missed lesson comes back today} other{{count} missed lessons come back today}}",
+  "@trainerDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainerStart": "Start 10 lessons",
+  "trainerStages": "The stages",
+  "trainerLocked": "Not open yet. Tap to start here.",
+  "trainerSkip": "Start at \"{stage}\"?",
+  "@trainerSkip": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerSkipHelp": "This stage opens by itself after good training days. If the stages before it are easy for you, you can start here now. They stay open, for the warm-up.",
+  "trainerSkipYes": "Start here",
+  "trainerWins": "{wins} of 3 wins in a row",
+  "@trainerWins": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      }
+    }
+  },
+  "trainerLearned": "Learned",
+  "trainerOpensWith": "Opens with \"{stage}\"",
+  "@trainerOpensWith": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerRealGames": "From real games",
+  "trainerRealGamesHelp": "Puzzles from games between people, solved in the same way. They come back in your daily practice.",
+  "trainerCharacters": "The characters",
+  "trainerCharactersHelp": "Every piece is always the same character with its own colour. That makes lines easier to picture and to remember.",
+  "trainerCharacter": "{role, select, pawn{Candle: a yellow trail} knight{Green frog: slime where it lands} bishop{Blue skater: a blue trail} rook{Red train: a red trail} queen{Purple dragon: a purple trail} other{Nervous egg: shakes in check, cracks at mate}}",
+  "@trainerCharacter": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerReported": "{count, plural, =1{1 reported lesson} other{{count} reported lessons}}",
+  "@trainerReported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainerReportedHelp": "You do not get these lessons any more.",
+  "trainerReportedClear": "Use them again",
+  "trainerReport": "Report this lesson",
+  "trainerReportDone": "Reported. You will not get this lesson again.",
+  "trainerChoice": "{choice, select, light{Light} dark{Dark} yes{Yes} other{No}}",
+  "@trainerChoice": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerNoBoard": "No board this time. Picture it.",
+  "trainerTapSquares": "Tap the squares. Tap again to take one back.",
+  "trainerTapRoute": "Tap each square where the frog lands.",
+  "trainerTapMoves": "Tap where the piece stands, then where it goes. Tap a move below to take it back.",
+  "trainerCheck": "Check my answer",
+  "trainerUndo": "Take back",
+  "trainerPredict": "Right! And what will they reply?",
+  "trainerForeseen": "Just as you saw: {move}. Now your next move.",
+  "@trainerForeseen": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerOther": "Possible, but this time they play {move}. Now your next move.",
+  "@trainerOther": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerShowReply": "Tell me the reply",
+  "trainerReplyIs": "They play {move}. Now your next move.",
+  "@trainerReplyIs": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerEntered": "{count, plural, =0{No moves entered yet} =1{1 move entered} other{{count} moves entered}}",
+  "@trainerEntered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainerTime": "Time left: {time}",
+  "@trainerTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerRight": "Right!",
+  "trainerHalf": "Right, with a hint. That counts for half.",
+  "trainerWrong": "Not right. This lesson comes back tomorrow.",
+  "trainerTimeUp": "Time is up. This lesson comes back tomorrow.",
+  "trainerYourMove": "Move {number}: you played {move}.",
+  "@trainerYourMove": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerGrade": "{grade, select, green{Best} yellow{Okay} other{Loses}}",
+  "@trainerGrade": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerYourChoice": "your choice",
+  "trainerReplay": "Replay",
+  "trainerStory": "Remember it like this",
+  "trainerGiveUp": "Give up",
+  "trainerMoves": "You: {moves}, best: {best}",
+  "@trainerMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      }
+    }
+  },
+  "trainerOwnMoves": "{count, plural, =1{1 move} other{{count} moves}}",
+  "@trainerOwnMoves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainerEnd": "{end, select, checkmate{Checkmate!} promoted{The pawn is through, and the new piece is safe.} wonRook{You won the last rook.} held{Twenty moves held. That is a draw.} draw{A draw. Well held!} wrongStart{That first move gives it away.} winGone{After {move} the win is gone.} drawGone{After {move} the draw is gone.} drawnInstead{It is a draw, so the win is gone.} mated{That is checkmate against you.} pawnThrough{The pawn got through.} other{You gave up.}}",
+  "@trainerEnd": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      },
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "trainerOpened": "New stage open: {stage}!",
+  "@trainerOpened": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  }
 }

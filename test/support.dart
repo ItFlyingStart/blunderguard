@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:blunderguard/app/app.dart';
 import 'package:blunderguard/app/providers.dart';
@@ -44,7 +45,11 @@ const blackMatePuzzle = Puzzle(
   themes: ['mate', 'mateIn1'],
 );
 
-Future<Catalogue> memoryCatalogue(List<Puzzle> puzzles) async {
+/// With these [puzzles], and the bundled [trainer] lessons with these ids.
+Future<Catalogue> memoryCatalogue(
+  List<Puzzle> puzzles, {
+  List<String> trainer = const [],
+}) async {
   final catalogue = Catalogue(memoryDatabase());
   await catalogue.batch(
     (batch) => batch.insertAll(catalogue.puzzles, [
@@ -59,6 +64,21 @@ Future<Catalogue> memoryCatalogue(List<Puzzle> puzzles) async {
         ),
     ]),
   );
+  if (trainer.isNotEmpty) {
+    final bundled = Catalogue(
+      DatabaseConnection(
+        NativeDatabase(File('assets/content/catalogue.db')),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    final lessons = await (bundled.select(
+      bundled.trainerLessons,
+    )..where((lesson) => lesson.id.isIn(trainer))).get();
+    await bundled.close();
+    await catalogue.batch(
+      (batch) => batch.insertAll(catalogue.trainerLessons, lessons),
+    );
+  }
   return catalogue;
 }
 
@@ -67,7 +87,11 @@ class TestApp {
   TestApp({
     this.puzzles = const [forkPuzzle, blackMatePuzzle],
     this.newcomer = false,
+    this.trainer = const [],
   });
+
+  /// The ids of the bundled trainer lessons to use.
+  final List<String> trainer;
 
   /// Whether the tour of the app was not seen yet.
   final bool newcomer;
@@ -88,7 +112,7 @@ class TestApp {
     if (!newcomer) await db.setSetting(SettingKey.tour, 'seen');
     // A load cached by an earlier test would never finish in this one.
     rootBundle.clear();
-    final catalogue = await memoryCatalogue(puzzles);
+    final catalogue = await memoryCatalogue(puzzles, trainer: trainer);
     addTearDown(catalogue.close);
     addTearDown(db.close);
     await tester.pumpWidget(

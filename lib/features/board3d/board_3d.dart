@@ -6,13 +6,13 @@ import 'package:dartchess/dartchess.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_scene/scene.dart' as s3;
-import 'package:intl/intl.dart' show toBeginningOfSentenceCase;
 import 'package:material_ui/material_ui.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../board/board_changes.dart';
+import '../board/promotion.dart';
 import '../board/square_labels.dart';
 import '../sound/sounds.dart';
 import 'board3d_settings.dart';
@@ -413,7 +413,7 @@ class _Board3DState extends ConsumerState<Board3D>
     final promotes =
         position.board.roleAt(from) == Role.pawn &&
         (to.rank == Rank.first || to.rank == Rank.eighth);
-    final role = promotes ? await _askPromotion(position.turn) : null;
+    final role = promotes ? await askPromotion(context, position.turn) : null;
     if (!mounted || position.fen != widget.position.fen) return;
     if (!promotes || role != null) {
       widget.onMove?.call(NormalMove(from: from, to: to, promotion: role));
@@ -421,26 +421,6 @@ class _Board3DState extends ConsumerState<Board3D>
     setState(() => _selected = null);
     _highlight();
   }
-
-  Future<Role?> _askPromotion(Side side) => showDialog<Role>(
-    context: context,
-    builder: (context) {
-      final l10n = AppLocalizations.of(context);
-      return SimpleDialog(
-        title: Text(l10n.promoteTo),
-        children: [
-          for (final role in [Role.queen, Role.rook, Role.bishop, Role.knight])
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(context, role),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-              child: Text(
-                toBeginningOfSentenceCase(l10n.pieceName(side.name, role.name)),
-              ),
-            ),
-        ],
-      );
-    },
-  );
 
   @override
   Widget build(BuildContext context) {

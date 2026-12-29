@@ -25,7 +25,7 @@ class TrainScreen extends ConsumerWidget {
         (Artwork.lessons, l10n.lessons, Routes.lessons),
         (Artwork.topics, l10n.puzzlesByTopic, Routes.topics),
         (Artwork.woodpecker, l10n.woodpecker, Routes.woodpecker),
-        (Artwork.ahead, l10n.thinkAhead, Routes.ahead),
+        (Artwork.ahead, l10n.trainer, Routes.ahead),
         (Artwork.champions, l10n.championGames, Routes.champions),
       ])
         _Tile(

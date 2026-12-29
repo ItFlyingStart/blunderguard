@@ -41,9 +41,9 @@ Future<void> restoreBackup(AppDatabase db, Uint8List bytes) async {
       'schema': final int schema,
       'tables': final Map<String, dynamic> tables,
     }
-        // Raise this together with a conversion when a table changes.
-        when schema == db.schemaVersion =>
-      tables,
+        // Add a conversion here when a table changes.
+        when schema == db.schemaVersion || schema == 2 =>
+      schema == 2 ? _from2To3(tables) : tables,
     _ => throw const FormatException('Not a usable backup'),
   };
   try {
@@ -85,3 +85,15 @@ Future<void> restoreBackup(AppDatabase db, Uint8List bytes) async {
   }
   db.markTablesUpdated(db.allTables);
 }
+
+/// Version 3 added a column for the first wrong move.
+Map<String, dynamic> _from2To3(Map<String, dynamic> tables) => {
+  ...tables,
+  'attempts': switch (tables['attempts']) {
+    final List<dynamic> rows => [
+      for (final row in rows)
+        row is Map<String, dynamic> ? {...row, 'wrong_move': null} : row,
+    ],
+    final other => other,
+  },
+};

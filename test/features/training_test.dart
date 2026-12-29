@@ -187,40 +187,39 @@ void main() {
     }
   });
 
-  testWidgets('calculating keeps the pieces still until it is solved', (
-    tester,
-  ) async {
+  testWidgets('puzzles are also solved on a frozen board', (tester) async {
     await app.pump(tester);
     await openTopic(
       tester,
       'Calculate 2 moves ahead',
-      category: 'Calculate and remember',
+      category: 'Calculation trainer',
     );
     PositionBoard board() => tester.widget(find.byType(PositionBoard));
     final start = board().position.fen;
     await playMove(tester, 'd5e7');
     expect(board().position.fen, start);
-    expect(find.text('2. Ne7+ Kf8'), findsOneWidget);
+    expect(find.text('Right! And what will they reply?'), findsOneWidget);
+    await playMove(tester, 'g8f8');
+    expect(find.text('1.Ne7+ Kf8'), findsOneWidget);
     // The knight is still drawn on d5, but has to be moved from e7.
     await playMove(tester, 'e7c8');
-    expect(board().position.fen, isNot(start));
-    expect(find.text('2. Ne7+ Kf8 3. Nxc8'), findsOneWidget);
+    expect(find.text('Right!'), findsOneWidget);
     expect(find.textContaining('dinner fork'), findsOneWidget);
     expect(await streakOf('puzzle:fork'), 1);
     expect((await app.db.select(app.db.attempts).get()), hasLength(1));
   });
 
-  testWidgets('showing the pieces while calculating counts as help', (
-    tester,
-  ) async {
+  testWidgets('a hint while calculating counts as help', (tester) async {
     await app.pump(tester);
     await openTopic(
       tester,
       'Calculate 2 moves ahead',
-      category: 'Calculate and remember',
+      category: 'Calculation trainer',
     );
+    await tapText(tester, 'Hint');
+    await tester.pumpAndSettle();
     await playMove(tester, 'd5e7');
-    await tapText(tester, 'Show the pieces');
+    await tapText(tester, 'Tell me the reply');
     await tester.pumpAndSettle();
     await playMove(tester, 'e7c8');
     expect(await streakOf('puzzle:fork'), 0);
@@ -232,14 +231,19 @@ void main() {
     await openTopic(
       tester,
       'Calculate 2 moves ahead',
-      category: 'Calculate and remember',
+      category: 'Calculation trainer',
     );
-    for (final square in ['d5, white knight', 'e7, empty', 'e7, empty']) {
+    for (final square in [
+      'd5, white knight',
+      'e7, empty',
+      'g8, black king',
+      'f8, empty',
+      'e7, empty',
+      'c8, black queen',
+    ]) {
       tester.semantics.tap(find.semantics.byLabel(square));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(milliseconds: 700));
     }
-    tester.semantics.tap(find.semantics.byLabel('c8, black queen'));
-    await tester.pumpAndSettle(const Duration(milliseconds: 700));
     expect(await streakOf('puzzle:fork'), 1);
     semantics.dispose();
   });
@@ -249,7 +253,7 @@ void main() {
     await openTopic(
       tester,
       'Recognise the pattern',
-      category: 'Calculate and remember',
+      category: 'Calculation trainer',
     );
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tapText(tester, 'Forks');

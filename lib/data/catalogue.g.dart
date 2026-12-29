@@ -413,10 +413,380 @@ class PuzzlesCompanion extends UpdateCompanion<PuzzleRecord> {
   }
 }
 
+class $TrainerLessonsTable extends TrainerLessons
+    with TableInfo<$TrainerLessonsTable, TrainerRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TrainerLessonsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<TrainerStage, String> stage =
+      GeneratedColumn<String>(
+        'stage',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<TrainerStage>($TrainerLessonsTable.$converterstage);
+  @override
+  late final GeneratedColumnWithTypeConverter<TrainerType, String> type =
+      GeneratedColumn<String>(
+        'type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<TrainerType>($TrainerLessonsTable.$convertertype);
+  static const VerificationMeta _difficultyMeta = const VerificationMeta(
+    'difficulty',
+  );
+  @override
+  late final GeneratedColumn<int> difficulty = GeneratedColumn<int>(
+    'difficulty',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _contentMeta = const VerificationMeta(
+    'content',
+  );
+  @override
+  late final GeneratedColumn<String> content = GeneratedColumn<String>(
+    'content',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, stage, type, difficulty, content];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'trainer_lessons';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TrainerRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('difficulty')) {
+      context.handle(
+        _difficultyMeta,
+        difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_difficultyMeta);
+    }
+    if (data.containsKey('content')) {
+      context.handle(
+        _contentMeta,
+        content.isAcceptableOrUnknown(data['content']!, _contentMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_contentMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TrainerRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TrainerRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      stage: $TrainerLessonsTable.$converterstage.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}stage'],
+        )!,
+      ),
+      type: $TrainerLessonsTable.$convertertype.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}type'],
+        )!,
+      ),
+      difficulty: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}difficulty'],
+      )!,
+      content: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}content'],
+      )!,
+    );
+  }
+
+  @override
+  $TrainerLessonsTable createAlias(String alias) {
+    return $TrainerLessonsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<TrainerStage, String, String> $converterstage =
+      const EnumNameConverter<TrainerStage>(TrainerStage.values);
+  static JsonTypeConverter2<TrainerType, String, String> $convertertype =
+      const EnumNameConverter<TrainerType>(TrainerType.values);
+}
+
+class TrainerRecord extends DataClass implements Insertable<TrainerRecord> {
+  final String id;
+  final TrainerStage stage;
+  final TrainerType type;
+  final int difficulty;
+
+  /// The rest of the lesson as JSON; see [TrainerLesson.fromJson].
+  final String content;
+  const TrainerRecord({
+    required this.id,
+    required this.stage,
+    required this.type,
+    required this.difficulty,
+    required this.content,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['stage'] = Variable<String>(
+        $TrainerLessonsTable.$converterstage.toSql(stage),
+      );
+    }
+    {
+      map['type'] = Variable<String>(
+        $TrainerLessonsTable.$convertertype.toSql(type),
+      );
+    }
+    map['difficulty'] = Variable<int>(difficulty);
+    map['content'] = Variable<String>(content);
+    return map;
+  }
+
+  TrainerLessonsCompanion toCompanion(bool nullToAbsent) {
+    return TrainerLessonsCompanion(
+      id: Value(id),
+      stage: Value(stage),
+      type: Value(type),
+      difficulty: Value(difficulty),
+      content: Value(content),
+    );
+  }
+
+  factory TrainerRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TrainerRecord(
+      id: serializer.fromJson<String>(json['id']),
+      stage: $TrainerLessonsTable.$converterstage.fromJson(
+        serializer.fromJson<String>(json['stage']),
+      ),
+      type: $TrainerLessonsTable.$convertertype.fromJson(
+        serializer.fromJson<String>(json['type']),
+      ),
+      difficulty: serializer.fromJson<int>(json['difficulty']),
+      content: serializer.fromJson<String>(json['content']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'stage': serializer.toJson<String>(
+        $TrainerLessonsTable.$converterstage.toJson(stage),
+      ),
+      'type': serializer.toJson<String>(
+        $TrainerLessonsTable.$convertertype.toJson(type),
+      ),
+      'difficulty': serializer.toJson<int>(difficulty),
+      'content': serializer.toJson<String>(content),
+    };
+  }
+
+  TrainerRecord copyWith({
+    String? id,
+    TrainerStage? stage,
+    TrainerType? type,
+    int? difficulty,
+    String? content,
+  }) => TrainerRecord(
+    id: id ?? this.id,
+    stage: stage ?? this.stage,
+    type: type ?? this.type,
+    difficulty: difficulty ?? this.difficulty,
+    content: content ?? this.content,
+  );
+  TrainerRecord copyWithCompanion(TrainerLessonsCompanion data) {
+    return TrainerRecord(
+      id: data.id.present ? data.id.value : this.id,
+      stage: data.stage.present ? data.stage.value : this.stage,
+      type: data.type.present ? data.type.value : this.type,
+      difficulty: data.difficulty.present
+          ? data.difficulty.value
+          : this.difficulty,
+      content: data.content.present ? data.content.value : this.content,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TrainerRecord(')
+          ..write('id: $id, ')
+          ..write('stage: $stage, ')
+          ..write('type: $type, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('content: $content')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, stage, type, difficulty, content);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TrainerRecord &&
+          other.id == this.id &&
+          other.stage == this.stage &&
+          other.type == this.type &&
+          other.difficulty == this.difficulty &&
+          other.content == this.content);
+}
+
+class TrainerLessonsCompanion extends UpdateCompanion<TrainerRecord> {
+  final Value<String> id;
+  final Value<TrainerStage> stage;
+  final Value<TrainerType> type;
+  final Value<int> difficulty;
+  final Value<String> content;
+  final Value<int> rowid;
+  const TrainerLessonsCompanion({
+    this.id = const Value.absent(),
+    this.stage = const Value.absent(),
+    this.type = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.content = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TrainerLessonsCompanion.insert({
+    required String id,
+    required TrainerStage stage,
+    required TrainerType type,
+    required int difficulty,
+    required String content,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       stage = Value(stage),
+       type = Value(type),
+       difficulty = Value(difficulty),
+       content = Value(content);
+  static Insertable<TrainerRecord> custom({
+    Expression<String>? id,
+    Expression<String>? stage,
+    Expression<String>? type,
+    Expression<int>? difficulty,
+    Expression<String>? content,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (stage != null) 'stage': stage,
+      if (type != null) 'type': type,
+      if (difficulty != null) 'difficulty': difficulty,
+      if (content != null) 'content': content,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TrainerLessonsCompanion copyWith({
+    Value<String>? id,
+    Value<TrainerStage>? stage,
+    Value<TrainerType>? type,
+    Value<int>? difficulty,
+    Value<String>? content,
+    Value<int>? rowid,
+  }) {
+    return TrainerLessonsCompanion(
+      id: id ?? this.id,
+      stage: stage ?? this.stage,
+      type: type ?? this.type,
+      difficulty: difficulty ?? this.difficulty,
+      content: content ?? this.content,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (stage.present) {
+      map['stage'] = Variable<String>(
+        $TrainerLessonsTable.$converterstage.toSql(stage.value),
+      );
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(
+        $TrainerLessonsTable.$convertertype.toSql(type.value),
+      );
+    }
+    if (difficulty.present) {
+      map['difficulty'] = Variable<int>(difficulty.value);
+    }
+    if (content.present) {
+      map['content'] = Variable<String>(content.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TrainerLessonsCompanion(')
+          ..write('id: $id, ')
+          ..write('stage: $stage, ')
+          ..write('type: $type, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('content: $content, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$Catalogue extends GeneratedDatabase {
   _$Catalogue(QueryExecutor e) : super(e);
   $CatalogueManager get managers => $CatalogueManager(this);
   late final $PuzzlesTable puzzles = $PuzzlesTable(this);
+  late final $TrainerLessonsTable trainerLessons = $TrainerLessonsTable(this);
   late final Index puzzlesByTopic = Index(
     'puzzles_by_topic',
     'CREATE INDEX puzzles_by_topic ON puzzles (topic, rating)',
@@ -425,7 +795,11 @@ abstract class _$Catalogue extends GeneratedDatabase {
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [puzzles, puzzlesByTopic];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    puzzles,
+    trainerLessons,
+    puzzlesByTopic,
+  ];
 }
 
 typedef $$PuzzlesTableCreateCompanionBuilder = PuzzlesCompanion Function({
@@ -652,10 +1026,225 @@ typedef $$PuzzlesTableProcessedTableManager =
       PuzzleRecord,
       PrefetchHooks Function()
     >;
+typedef $$TrainerLessonsTableCreateCompanionBuilder =
+    TrainerLessonsCompanion Function({
+      required String id,
+      required TrainerStage stage,
+      required TrainerType type,
+      required int difficulty,
+      required String content,
+      Value<int> rowid,
+    });
+typedef $$TrainerLessonsTableUpdateCompanionBuilder =
+    TrainerLessonsCompanion Function({
+      Value<String> id,
+      Value<TrainerStage> stage,
+      Value<TrainerType> type,
+      Value<int> difficulty,
+      Value<String> content,
+      Value<int> rowid,
+    });
+
+class $$TrainerLessonsTableFilterComposer
+    extends Composer<_$Catalogue, $TrainerLessonsTable> {
+  $$TrainerLessonsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<TrainerStage, TrainerStage, String>
+  get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<TrainerType, TrainerType, String> get type =>
+      $composableBuilder(
+        column: $table.type,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get content => $composableBuilder(
+    column: $table.content,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TrainerLessonsTableOrderingComposer
+    extends Composer<_$Catalogue, $TrainerLessonsTable> {
+  $$TrainerLessonsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get content => $composableBuilder(
+    column: $table.content,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TrainerLessonsTableAnnotationComposer
+    extends Composer<_$Catalogue, $TrainerLessonsTable> {
+  $$TrainerLessonsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<TrainerStage, String> get stage =>
+      $composableBuilder(column: $table.stage, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<TrainerType, String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<int> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get content =>
+      $composableBuilder(column: $table.content, builder: (column) => column);
+}
+
+class $$TrainerLessonsTableTableManager
+    extends
+        RootTableManager<
+          _$Catalogue,
+          $TrainerLessonsTable,
+          TrainerRecord,
+          $$TrainerLessonsTableFilterComposer,
+          $$TrainerLessonsTableOrderingComposer,
+          $$TrainerLessonsTableAnnotationComposer,
+          $$TrainerLessonsTableCreateCompanionBuilder,
+          $$TrainerLessonsTableUpdateCompanionBuilder,
+          (
+            TrainerRecord,
+            BaseReferences<_$Catalogue, $TrainerLessonsTable, TrainerRecord>,
+          ),
+          TrainerRecord,
+          PrefetchHooks Function()
+        > {
+  $$TrainerLessonsTableTableManager(_$Catalogue db, $TrainerLessonsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TrainerLessonsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TrainerLessonsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TrainerLessonsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<TrainerStage> stage = const Value.absent(),
+                Value<TrainerType> type = const Value.absent(),
+                Value<int> difficulty = const Value.absent(),
+                Value<String> content = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TrainerLessonsCompanion(
+                id: id,
+                stage: stage,
+                type: type,
+                difficulty: difficulty,
+                content: content,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required TrainerStage stage,
+                required TrainerType type,
+                required int difficulty,
+                required String content,
+                Value<int> rowid = const Value.absent(),
+              }) => TrainerLessonsCompanion.insert(
+                id: id,
+                stage: stage,
+                type: type,
+                difficulty: difficulty,
+                content: content,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TrainerLessonsTable, TrainerRecord>(table),
+                  BaseReferences<
+                    _$Catalogue,
+                    $TrainerLessonsTable,
+                    TrainerRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TrainerLessonsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$Catalogue,
+      $TrainerLessonsTable,
+      TrainerRecord,
+      $$TrainerLessonsTableFilterComposer,
+      $$TrainerLessonsTableOrderingComposer,
+      $$TrainerLessonsTableAnnotationComposer,
+      $$TrainerLessonsTableCreateCompanionBuilder,
+      $$TrainerLessonsTableUpdateCompanionBuilder,
+      (
+        TrainerRecord,
+        BaseReferences<_$Catalogue, $TrainerLessonsTable, TrainerRecord>,
+      ),
+      TrainerRecord,
+      PrefetchHooks Function()
+    >;
 
 class $CatalogueManager {
   final _$Catalogue _db;
   $CatalogueManager(this._db);
   $$PuzzlesTableTableManager get puzzles =>
       $$PuzzlesTableTableManager(_db, _db.puzzles);
+  $$TrainerLessonsTableTableManager get trainerLessons =>
+      $$TrainerLessonsTableTableManager(_db, _db.trainerLessons);
 }

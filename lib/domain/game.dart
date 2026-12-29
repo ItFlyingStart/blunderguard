@@ -12,6 +12,23 @@ enum GameEnd {
   resignation,
 }
 
+/// How a game with these [positions] ended by the rules, or null when it goes
+/// on.
+GameEnd? endOfGame(List<Position> positions) {
+  final position = positions.last;
+  if (position.isCheckmate) return GameEnd.checkmate;
+  if (position.isStalemate) return GameEnd.stalemate;
+  if (position.isInsufficientMaterial) return GameEnd.insufficientMaterial;
+  if (position.halfmoves >= 100) return GameEnd.fiftyMoves;
+  // The same pieces, turn, castling and en passant rights: all but the
+  // two move counters.
+  String key(Position p) => p.fen.split(' ').take(4).join(' ');
+  final current = key(position);
+  return positions.where((p) => key(p) == current).length >= 3
+      ? GameEnd.repetition
+      : null;
+}
+
 /// A game against the computer, from the normal starting position.
 class ComputerGame {
   ComputerGame({
@@ -106,20 +123,7 @@ class ComputerGame {
 
   late final GameEnd? end = _findEnd();
 
-  GameEnd? _findEnd() {
-    if (resigned) return GameEnd.resignation;
-    if (position.isCheckmate) return GameEnd.checkmate;
-    if (position.isStalemate) return GameEnd.stalemate;
-    if (position.isInsufficientMaterial) return GameEnd.insufficientMaterial;
-    if (position.halfmoves >= 100) return GameEnd.fiftyMoves;
-    // The same pieces, turn, castling and en passant rights: all but the
-    // two move counters.
-    String key(Position p) => p.fen.split(' ').take(4).join(' ');
-    final current = key(position);
-    return positions.where((p) => key(p) == current).length >= 3
-        ? GameEnd.repetition
-        : null;
-  }
+  GameEnd? _findEnd() => resigned ? GameEnd.resignation : endOfGame(positions);
 
   /// Null for a draw, and while the game is going on.
   Side? get winner => switch (end) {

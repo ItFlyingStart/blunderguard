@@ -108,15 +108,19 @@ void main() {
   test('knows when a step is finished', () {
     const work = DayWork(
       topics: {PuzzleTopic.fork: 5, PuzzleTopic.pin: 4},
-      lengths: [2, 3, 3, 4],
+      trainer: 10,
       moments: 1,
       games: 1,
     );
     bool finished(String step) => work.finished(PlanStep.tryParse(step)!);
     expect(finished('topic:fork'), isTrue);
     expect(finished('topic:pin'), isFalse);
+    // Plans from before the trainer had a number of moves here.
     expect(finished('calculate:3'), isTrue);
-    expect(finished('calculate:4'), isFalse);
+    expect(
+      const DayWork(trainer: 9).finished(const PlanStep(Activity.calculate)),
+      isFalse,
+    );
     expect(finished('champions'), isFalse);
     expect(finished('play:2'), isTrue);
     expect(finished('daily'), isFalse);

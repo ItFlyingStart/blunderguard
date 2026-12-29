@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -62,6 +63,30 @@ void main() {
         final mistake = await db.select(db.mistakes).getSingle();
         expect((mistake.bestMove, mistake.acceptable), ('b2b3', ''));
         expect((await db.select(db.reviews).getSingle()).streak, 2);
+      },
+    );
+  });
+
+  test('version 3 keeps attempts', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 2,
+      newVersion: 3,
+      createOld: v2.DatabaseAtV2.new,
+      createNew: v3.DatabaseAtV3.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, old) => batch.insert(
+        old.attempts,
+        v2.AttemptsCompanion.insert(
+          cardId: 'puzzle:x',
+          attemptedAt: 5,
+          correctFirstTry: 1,
+          durationMs: 1200,
+          scheduled: 1,
+        ),
+      ),
+      validateItems: (db) async {
+        final attempt = await db.select(db.attempts).getSingle();
+        expect((attempt.cardId, attempt.wrongMove), ('puzzle:x', null));
       },
     );
   });

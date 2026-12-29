@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "total": 10000,
+ "stages": [
+  {
+   "file": "1-crawl.json",
+   "stage": "crawl",
+   "count": 2000,
+   "types": {
+    "square-colour": 64,
+    "same-colour": 186,
+    "knight-jumps": 64,
+    "slide-path": 350,
+    "knight-route": 700,
+    "track-pieces": 636
+   }
+  },
+  {
+   "file": "2-walk.json",
+   "stage": "walk",
+   "count": 2500,
+   "types": {
+    "mate-in-1": 1000,
+    "loose-pieces": 500,
+    "free-piece": 450,
+    "find-checks": 550
+   }
+  },
+  {
+   "file": "3-run.json",
+   "stage": "run",
+   "count": 1365,
+   "types": {
+    "two-moves": 1365
+   }
+  },
+  {
+   "file": "4-long-walk.json",
+   "stage": "long-walk",
+   "count": 835,
+   "types": {
+    "long-line": 835
+   }
+  },
+  {
+   "file": "5-long-run.json",
+   "stage": "long-run",
+   "count": 1000,
+   "types": {
+    "compare": 1000
+   }
+  },
+  {
+   "file": "6-run-faster.json",
+   "stage": "run-faster",
+   "count": 1300,
+   "types": {
+    "timed-tactic": 500,
+    "loose-pieces": 150,
+    "find-checks": 300,
+    "track-pieces": 350
+   }
+  },
+  {
+   "file": "7-endgames.json",
+   "stage": "endgames",
+   "count": 1000,
+   "types": {
+    "two-rooks": 150,
+    "king-queen": 150,
+    "king-rook": 200,
+    "rule-of-square": 120,
+    "king-pawn-win": 180,
+    "king-pawn-hold": 50,
+    "lucena": 90,
+    "philidor": 60
+   }
+  }
+ ]
+}

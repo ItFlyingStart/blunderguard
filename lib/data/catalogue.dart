@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../domain/puzzle.dart';
+import '../domain/trainer_lesson.dart';
 
 part 'catalogue.g.dart';
 
@@ -20,9 +23,24 @@ class Puzzles extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-/// The bundled puzzles. The app only reads it; tool/content/build_catalogue.dart
-/// writes it. A new build replaces the whole file, so it needs no migrations.
-@DriftDatabase(tables: [Puzzles])
+@DataClassName('TrainerRecord')
+class TrainerLessons extends Table {
+  TextColumn get id => text()();
+  TextColumn get stage => textEnum<TrainerStage>()();
+  TextColumn get type => textEnum<TrainerType>()();
+  IntColumn get difficulty => integer()();
+
+  /// The rest of the lesson as JSON; see [TrainerLesson.fromJson].
+  TextColumn get content => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// The bundled puzzles and trainer lessons. The app only reads it;
+/// tool/content/build_catalogue.dart writes it. A new build replaces the whole
+/// file, so it needs no migrations.
+@DriftDatabase(tables: [Puzzles, TrainerLessons])
 class Catalogue extends _$Catalogue {
   Catalogue(super.e);
 
@@ -93,6 +111,41 @@ class Catalogue extends _$Catalogue {
       for (final row in await query.get())
         row.readWithConverter(puzzles.topic)!: row.read(count)!,
     };
+  }
+
+  /// What there is to choose from in the calculation trainer.
+  Future<List<TrainerEntry>> trainerEntries() async {
+    final t = trainerLessons;
+    final query = selectOnly(t)
+      ..addColumns([t.id, t.stage, t.type, t.difficulty])
+      ..orderBy([OrderingTerm(expression: t.id)]);
+    return [
+      for (final row in await query.get())
+        (
+          id: row.read(t.id)!,
+          stage: row.readWithConverter(t.stage)!,
+          type: row.readWithConverter(t.type)!,
+          difficulty: row.read(t.difficulty)!,
+        ),
+    ];
+  }
+
+  /// The lessons called [ids], in that order.
+  Future<List<TrainerLesson>> trainer(List<String> ids) async {
+    final rows = await (select(
+      trainerLessons,
+    )..where((t) => t.id.isIn(ids))).get();
+    final found = {for (final row in rows) row.id: row};
+    return [
+      for (final id in ids)
+        if (found[id] case final row?)
+          TrainerLesson.fromJson((
+            id: row.id,
+            stage: row.stage,
+            type: row.type,
+            difficulty: row.difficulty,
+          ), jsonDecode(row.content) as Map<String, dynamic>),
+    ];
   }
 
   static Puzzle _toPuzzle(PuzzleRecord row) => Puzzle(

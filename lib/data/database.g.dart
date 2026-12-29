@@ -92,6 +92,17 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
       'CHECK ("scheduled" IN (0, 1))',
     ),
   );
+  static const VerificationMeta _wrongMoveMeta = const VerificationMeta(
+    'wrongMove',
+  );
+  @override
+  late final GeneratedColumn<int> wrongMove = GeneratedColumn<int>(
+    'wrong_move',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -101,6 +112,7 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
     hintsUsed,
     durationMs,
     scheduled,
+    wrongMove,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -169,6 +181,12 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
     } else if (isInserting) {
       context.missing(_scheduledMeta);
     }
+    if (data.containsKey('wrong_move')) {
+      context.handle(
+        _wrongMoveMeta,
+        wrongMove.isAcceptableOrUnknown(data['wrong_move']!, _wrongMoveMeta),
+      );
+    }
     return context;
   }
 
@@ -206,6 +224,10 @@ class $AttemptsTable extends Attempts with TableInfo<$AttemptsTable, Attempt> {
         DriftSqlType.bool,
         data['${effectivePrefix}scheduled'],
       )!,
+      wrongMove: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}wrong_move'],
+      ),
     );
   }
 
@@ -225,6 +247,10 @@ class Attempt extends DataClass implements Insertable<Attempt> {
 
   /// Whether the card was due, as opposed to extra practice.
   final bool scheduled;
+
+  /// Which of the player's own moves went wrong first, counting from 0. Null
+  /// when none did, or when the exercise has no moves.
+  final int? wrongMove;
   const Attempt({
     required this.id,
     required this.cardId,
@@ -233,6 +259,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     required this.hintsUsed,
     required this.durationMs,
     required this.scheduled,
+    this.wrongMove,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -244,6 +271,9 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     map['hints_used'] = Variable<int>(hintsUsed);
     map['duration_ms'] = Variable<int>(durationMs);
     map['scheduled'] = Variable<bool>(scheduled);
+    if (!nullToAbsent || wrongMove != null) {
+      map['wrong_move'] = Variable<int>(wrongMove);
+    }
     return map;
   }
 
@@ -256,6 +286,9 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       hintsUsed: Value(hintsUsed),
       durationMs: Value(durationMs),
       scheduled: Value(scheduled),
+      wrongMove: wrongMove == null && nullToAbsent
+          ? const Value.absent()
+          : Value(wrongMove),
     );
   }
 
@@ -272,6 +305,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       hintsUsed: serializer.fromJson<int>(json['hintsUsed']),
       durationMs: serializer.fromJson<int>(json['durationMs']),
       scheduled: serializer.fromJson<bool>(json['scheduled']),
+      wrongMove: serializer.fromJson<int?>(json['wrongMove']),
     );
   }
   @override
@@ -285,6 +319,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
       'hintsUsed': serializer.toJson<int>(hintsUsed),
       'durationMs': serializer.toJson<int>(durationMs),
       'scheduled': serializer.toJson<bool>(scheduled),
+      'wrongMove': serializer.toJson<int?>(wrongMove),
     };
   }
 
@@ -296,6 +331,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     int? hintsUsed,
     int? durationMs,
     bool? scheduled,
+    Value<int?> wrongMove = const Value.absent(),
   }) => Attempt(
     id: id ?? this.id,
     cardId: cardId ?? this.cardId,
@@ -304,6 +340,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     hintsUsed: hintsUsed ?? this.hintsUsed,
     durationMs: durationMs ?? this.durationMs,
     scheduled: scheduled ?? this.scheduled,
+    wrongMove: wrongMove.present ? wrongMove.value : this.wrongMove,
   );
   Attempt copyWithCompanion(AttemptsCompanion data) {
     return Attempt(
@@ -320,6 +357,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
           ? data.durationMs.value
           : this.durationMs,
       scheduled: data.scheduled.present ? data.scheduled.value : this.scheduled,
+      wrongMove: data.wrongMove.present ? data.wrongMove.value : this.wrongMove,
     );
   }
 
@@ -332,7 +370,8 @@ class Attempt extends DataClass implements Insertable<Attempt> {
           ..write('correctFirstTry: $correctFirstTry, ')
           ..write('hintsUsed: $hintsUsed, ')
           ..write('durationMs: $durationMs, ')
-          ..write('scheduled: $scheduled')
+          ..write('scheduled: $scheduled, ')
+          ..write('wrongMove: $wrongMove')
           ..write(')'))
         .toString();
   }
@@ -346,6 +385,7 @@ class Attempt extends DataClass implements Insertable<Attempt> {
     hintsUsed,
     durationMs,
     scheduled,
+    wrongMove,
   );
   @override
   bool operator ==(Object other) =>
@@ -357,7 +397,8 @@ class Attempt extends DataClass implements Insertable<Attempt> {
           other.correctFirstTry == this.correctFirstTry &&
           other.hintsUsed == this.hintsUsed &&
           other.durationMs == this.durationMs &&
-          other.scheduled == this.scheduled);
+          other.scheduled == this.scheduled &&
+          other.wrongMove == this.wrongMove);
 }
 
 class AttemptsCompanion extends UpdateCompanion<Attempt> {
@@ -368,6 +409,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
   final Value<int> hintsUsed;
   final Value<int> durationMs;
   final Value<bool> scheduled;
+  final Value<int?> wrongMove;
   const AttemptsCompanion({
     this.id = const Value.absent(),
     this.cardId = const Value.absent(),
@@ -376,6 +418,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     this.hintsUsed = const Value.absent(),
     this.durationMs = const Value.absent(),
     this.scheduled = const Value.absent(),
+    this.wrongMove = const Value.absent(),
   });
   AttemptsCompanion.insert({
     this.id = const Value.absent(),
@@ -385,6 +428,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     this.hintsUsed = const Value.absent(),
     required int durationMs,
     required bool scheduled,
+    this.wrongMove = const Value.absent(),
   }) : cardId = Value(cardId),
        attemptedAt = Value(attemptedAt),
        correctFirstTry = Value(correctFirstTry),
@@ -398,6 +442,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     Expression<int>? hintsUsed,
     Expression<int>? durationMs,
     Expression<bool>? scheduled,
+    Expression<int>? wrongMove,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -407,6 +452,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
       if (hintsUsed != null) 'hints_used': hintsUsed,
       if (durationMs != null) 'duration_ms': durationMs,
       if (scheduled != null) 'scheduled': scheduled,
+      if (wrongMove != null) 'wrong_move': wrongMove,
     });
   }
 
@@ -418,6 +464,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     Value<int>? hintsUsed,
     Value<int>? durationMs,
     Value<bool>? scheduled,
+    Value<int?>? wrongMove,
   }) {
     return AttemptsCompanion(
       id: id ?? this.id,
@@ -427,6 +474,7 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
       hintsUsed: hintsUsed ?? this.hintsUsed,
       durationMs: durationMs ?? this.durationMs,
       scheduled: scheduled ?? this.scheduled,
+      wrongMove: wrongMove ?? this.wrongMove,
     );
   }
 
@@ -454,6 +502,9 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
     if (scheduled.present) {
       map['scheduled'] = Variable<bool>(scheduled.value);
     }
+    if (wrongMove.present) {
+      map['wrong_move'] = Variable<int>(wrongMove.value);
+    }
     return map;
   }
 
@@ -466,7 +517,8 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
           ..write('correctFirstTry: $correctFirstTry, ')
           ..write('hintsUsed: $hintsUsed, ')
           ..write('durationMs: $durationMs, ')
-          ..write('scheduled: $scheduled')
+          ..write('scheduled: $scheduled, ')
+          ..write('wrongMove: $wrongMove')
           ..write(')'))
         .toString();
   }
@@ -2498,6 +2550,7 @@ typedef $$AttemptsTableCreateCompanionBuilder = AttemptsCompanion Function({
   Value<int> hintsUsed,
   required int durationMs,
   required bool scheduled,
+  Value<int?> wrongMove,
 });
 typedef $$AttemptsTableUpdateCompanionBuilder = AttemptsCompanion Function({
   Value<int> id,
@@ -2507,6 +2560,7 @@ typedef $$AttemptsTableUpdateCompanionBuilder = AttemptsCompanion Function({
   Value<int> hintsUsed,
   Value<int> durationMs,
   Value<bool> scheduled,
+  Value<int?> wrongMove,
 });
 
 class $$AttemptsTableFilterComposer
@@ -2550,6 +2604,11 @@ class $$AttemptsTableFilterComposer
 
   ColumnFilters<bool> get scheduled => $composableBuilder(
     column: $table.scheduled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get wrongMove => $composableBuilder(
+    column: $table.wrongMove,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -2597,6 +2656,11 @@ class $$AttemptsTableOrderingComposer
     column: $table.scheduled,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get wrongMove => $composableBuilder(
+    column: $table.wrongMove,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AttemptsTableAnnotationComposer
@@ -2634,6 +2698,9 @@ class $$AttemptsTableAnnotationComposer
 
   GeneratedColumn<bool> get scheduled =>
       $composableBuilder(column: $table.scheduled, builder: (column) => column);
+
+  GeneratedColumn<int> get wrongMove =>
+      $composableBuilder(column: $table.wrongMove, builder: (column) => column);
 }
 
 class $$AttemptsTableTableManager
@@ -2671,6 +2738,7 @@ class $$AttemptsTableTableManager
                 Value<int> hintsUsed = const Value.absent(),
                 Value<int> durationMs = const Value.absent(),
                 Value<bool> scheduled = const Value.absent(),
+                Value<int?> wrongMove = const Value.absent(),
               }) => AttemptsCompanion(
                 id: id,
                 cardId: cardId,
@@ -2679,6 +2747,7 @@ class $$AttemptsTableTableManager
                 hintsUsed: hintsUsed,
                 durationMs: durationMs,
                 scheduled: scheduled,
+                wrongMove: wrongMove,
               ),
           createCompanionCallback:
               ({
@@ -2689,6 +2758,7 @@ class $$AttemptsTableTableManager
                 Value<int> hintsUsed = const Value.absent(),
                 required int durationMs,
                 required bool scheduled,
+                Value<int?> wrongMove = const Value.absent(),
               }) => AttemptsCompanion.insert(
                 id: id,
                 cardId: cardId,
@@ -2697,6 +2767,7 @@ class $$AttemptsTableTableManager
                 hintsUsed: hintsUsed,
                 durationMs: durationMs,
                 scheduled: scheduled,
+                wrongMove: wrongMove,
               ),
           withReferenceMapper: (p0) => p0
               .map(

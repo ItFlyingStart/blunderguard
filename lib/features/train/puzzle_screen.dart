@@ -23,38 +23,24 @@ import '../sound/sounds.dart';
 import 'session_result.dart';
 
 class PuzzleScreen extends ConsumerWidget {
-  const PuzzleScreen({required this.topic, super.key})
-    : mistakeId = null,
-      moves = null;
+  const PuzzleScreen({required this.topic, super.key}) : mistakeId = null;
 
   /// One mistake from the player's own game.
-  const PuzzleScreen.mistake(int this.mistakeId, {super.key})
-    : topic = null,
-      moves = null;
-
-  /// Puzzles to solve without seeing the pieces move.
-  const PuzzleScreen.calculate(int this.moves, {super.key})
-    : topic = null,
-      mistakeId = null;
+  const PuzzleScreen.mistake(int this.mistakeId, {super.key}) : topic = null;
 
   /// Null for the daily training.
   final PuzzleTopic? topic;
   final int? mistakeId;
-  final int? moves;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final (value, title) = switch ((mistakeId, topic, moves)) {
-      (_, _, final moves?) => (
-        ref.watch(calculationProvider(moves)),
-        l10n.calculate(moves),
-      ),
-      (final id?, _, _) => (
+    final (value, title) = switch ((mistakeId, topic)) {
+      (final id?, _) => (
         ref.watch(mistakeSessionProvider(id)),
         l10n.ownMistake,
       ),
-      (_, final topic?, _) => (
+      (_, final topic?) => (
         ref.watch(sessionProvider(topic)),
         l10n.topicName(topic.name),
       ),
@@ -62,9 +48,8 @@ class PuzzleScreen extends ConsumerWidget {
     };
     return AsyncView(
       value: value,
-      onRetry: () => switch ((mistakeId, moves)) {
-        (_, final moves?) => ref.invalidate(calculationProvider(moves)),
-        (final id?, _) => ref.invalidate(mistakeSessionProvider(id)),
+      onRetry: () => switch (mistakeId) {
+        final id? => ref.invalidate(mistakeSessionProvider(id)),
         _ => ref.invalidate(sessionProvider(topic)),
       },
       builder: (puzzles) => puzzles.isEmpty
@@ -75,11 +60,7 @@ class PuzzleScreen extends ConsumerWidget {
                 message: mistakeId == null ? l10n.noPuzzlesLeft : l10n.gameGone,
               ),
             )
-          : PuzzleRunner(
-              puzzles: puzzles,
-              title: title,
-              calculate: moves != null,
-            ),
+          : PuzzleRunner(puzzles: puzzles, title: title),
     ).withScaffold(title);
   }
 }
@@ -97,18 +78,10 @@ extension on AsyncView<List<Puzzle>> {
 /// Runs through [puzzles]. Ones that needed help come back once at the end, as
 /// practice that does not count as spaced recall.
 class PuzzleRunner extends ConsumerStatefulWidget {
-  const PuzzleRunner({
-    required this.puzzles,
-    required this.title,
-    this.calculate = false,
-    super.key,
-  });
+  const PuzzleRunner({required this.puzzles, required this.title, super.key});
 
   final List<Puzzle> puzzles;
   final String title;
-
-  /// Keeps the pieces where they are until the puzzle is solved.
-  final bool calculate;
 
   @override
   ConsumerState<PuzzleRunner> createState() => _PuzzleRunnerState();
@@ -132,13 +105,9 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
   bool _finished = false;
   bool _fullReminder = true;
 
-  /// The player asked to see the pieces.
-  bool _shown = false;
   MoveOutcome? _outcome;
   ReviewState? _review;
 
-  bool get _blind =>
-      widget.calculate && _setupShown && !_shown && !_session.solved;
   bool get _isRepeat => _index >= widget.puzzles.length;
 
   @override
@@ -158,7 +127,6 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
   void _start() {
     _session = PuzzleSession(_queue[_index]);
     _setupShown = false;
-    _shown = false;
     _recorded = false;
     _outcome = null;
     _review = null;
@@ -188,9 +156,8 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
       hintsUsed: _session.hintsUsed,
       duration: _clock.elapsed,
       puzzleRating: switch (_session.puzzle.source) {
-        // Imagining the moves is harder than the rating says.
-        PuzzleSource.catalogue when !widget.calculate => _session.puzzle.rating,
-        _ => null,
+        PuzzleSource.catalogue => _session.puzzle.rating,
+        PuzzleSource.mistake => null,
       },
     );
   }
@@ -202,11 +169,7 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
       case MoveOutcome.wrong:
         ref.read(soundsProvider.notifier).effect(SoundEffect.wrong);
       case MoveOutcome.correct:
-        if (_blind) {
-          setState(_session.playReply);
-        } else {
-          _timer = Timer(_moveDelay, () => setState(_session.playReply));
-        }
+        _timer = Timer(_moveDelay, () => setState(_session.playReply));
       case MoveOutcome.solved:
         unawaited(_onSolved());
     }
@@ -250,9 +213,7 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
     }
     return switch (_outcome) {
       MoveOutcome.wrong => l10n.notBest,
-      MoveOutcome.correct when _blind => l10n.calculateNext,
       MoveOutcome.correct => l10n.goodKeepGoing,
-      _ when _blind => l10n.calculateTask,
       _ => switch (_session.puzzle.topic) {
         PuzzleTopic.mateIn1 => l10n.findMateIn(1),
         PuzzleTopic.mateIn2 => l10n.findMateIn(2),
@@ -301,13 +262,8 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
       body: SafeArea(
         child: BoardLayout(
           board: (size) => GameBoard(
-            position: _blind
-                ? session.startPosition
-                : _setupShown
-                ? session.position
-                : session.setupPosition,
-            playFrom: _blind ? session.position : null,
-            lastMove: _setupShown && !_blind ? session.lastMove : null,
+            position: _setupShown ? session.position : session.setupPosition,
+            lastMove: _setupShown ? session.lastMove : null,
             orientation: session.playerSide,
             size: size,
             shapes: _shapes(),
@@ -326,11 +282,6 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
                     : l10n.blackToMove,
                 children: [
                   Text(_message(l10n)),
-                  if (widget.calculate && session.line.isNotEmpty)
-                    Text(
-                      session.line,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
                   if (session.solved || session.hint != HintLevel.none)
                     Text(_patternRule(l10n)),
                   if (session.puzzle.topic case final topic?
@@ -382,15 +333,6 @@ class _PuzzleRunnerState extends ConsumerState<PuzzleRunner> {
           HintLevel.piece || HintLevel.move => l10n.hintMove,
         }),
       ),
-      if (_blind)
-        OutlinedButton.icon(
-          onPressed: () => setState(() {
-            _shown = true;
-            _session.addHelp();
-          }),
-          icon: const Icon(Icons.visibility),
-          label: Text(l10n.showPieces),
-        ),
     ];
   }
 

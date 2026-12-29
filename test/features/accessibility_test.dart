@@ -2,6 +2,7 @@ import 'package:blunderguard/app/artwork.dart';
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/data/game_repository.dart';
 import 'package:blunderguard/domain/pgn_import.dart';
+import 'package:blunderguard/domain/trainer_lesson.dart';
 import 'package:blunderguard/features/sound/sound_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -97,7 +98,23 @@ Future<void> _visitAll(
   await back();
   await open(find.byKey(const ValueKey(Artwork.ahead)));
   await check('ahead');
+  for (final stage in [
+    TrainerStage.crawl,
+    TrainerStage.walk,
+    TrainerStage.run,
+    TrainerStage.runFaster,
+  ]) {
+    await open(find.byKey(ValueKey(stage)));
+    await check('puzzle');
+    await back();
+  }
+  await open(find.byKey(const ValueKey(TrainerStage.longRun)));
+  await check('puzzle');
+  await open(find.byType(FilledButton).first);
+  await check('feedback');
+  await back();
   for (final finder in [
+    find.byKey(const ValueKey(TrainerType.kingQueen)),
     find.byKey(const ValueKey(2)),
     find.byIcon(Icons.lightbulb),
   ]) {
@@ -177,7 +194,17 @@ void main() {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        final app = TestApp();
+        final app = TestApp(
+          trainer: [
+            'S1-0665',
+            'S2-0384',
+            'S3-0001',
+            'S5-0001',
+            'S6-0001',
+            'E-0151',
+          ],
+        );
+        await app.db.setSetting(SettingKey.trainerStart, 'runFaster');
         await app.db.setSetting(SettingKey.language, language);
         await _visitAll(tester, app, (screen) async {
           // Text that does not fit throws by itself.

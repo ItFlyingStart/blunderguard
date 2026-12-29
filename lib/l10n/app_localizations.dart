@@ -1121,41 +1121,17 @@ abstract class AppLocalizations {
   /// **'Traps for your opponent'**
   String get sectionTraps;
 
-  /// No description provided for @thinkAhead.
-  ///
-  /// In en, this message translates to:
-  /// **'Calculate and remember'**
-  String get thinkAhead;
-
   /// No description provided for @calculate.
   ///
   /// In en, this message translates to:
   /// **'Calculate {moves} moves ahead'**
   String calculate(int moves);
 
-  /// No description provided for @calculateHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'The pieces stay where they are while you enter the moves.'**
-  String get calculateHelp;
-
   /// No description provided for @calculateTask.
   ///
   /// In en, this message translates to:
   /// **'Picture the moves in your head. Tap where the piece stands now, then where it goes.'**
   String get calculateTask;
-
-  /// No description provided for @calculateNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Good. Picture the reply too, then enter your next move.'**
-  String get calculateNext;
-
-  /// No description provided for @showPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Show the pieces'**
-  String get showPieces;
 
   /// No description provided for @patternQuiz.
   ///
@@ -2192,7 +2168,7 @@ abstract class AppLocalizations {
   /// No description provided for @planStep.
   ///
   /// In en, this message translates to:
-  /// **'{activity, select, daily{Daily practice} notation{Read and write moves} lesson{Next lesson} topic{Puzzles: {topic}} calculate{Think {number} moves ahead} woodpecker{Woodpecker training} champions{Key moments from title games} play{Game against level {number}} other{Review one of your games}}'**
+  /// **'{activity, select, daily{Daily practice} notation{Read and write moves} lesson{Next lesson} topic{Puzzles: {topic}} calculate{Calculation trainer} woodpecker{Woodpecker training} champions{Key moments from title games} play{Game against level {number}} other{Review one of your games}}'**
   String planStep(String activity, String topic, int number);
 
   /// No description provided for @planWhy.
@@ -2318,7 +2294,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourAhead.
   ///
   /// In en, this message translates to:
-  /// **'Think ahead: solve in your head, without moving pieces.'**
+  /// **'Calculation trainer: 10,000 short lessons, from seeing the board to whole lines in your head.'**
   String get tourAhead;
 
   /// No description provided for @tourChampions.
@@ -2710,6 +2686,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Boards and pieces like these need the 3D board.'**
   String get lookFlat;
+
+  /// No description provided for @trainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation trainer'**
+  String get trainer;
+
+  /// No description provided for @trainerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn to see moves in your head. The board stands still while you think, and the help slowly fades.'**
+  String get trainerIntro;
+
+  /// No description provided for @trainerStage.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, crawl{Crawl} walk{Walk} run{Run} longWalk{Long walk} longRun{Long run} runFaster{Run faster} other{Endgames}}'**
+  String trainerStage(String stage);
+
+  /// No description provided for @trainerSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, crawl{See the board without looking} walk{See one move: checks, loose pieces, mate in 1} run{I go, they reply, I go} longWalk{One line of 3 or 4 of your own moves} longRun{Compare a good, an okay and a bad move} runFaster{New positions against the clock} other{Play it out against the computer}}'**
+  String trainerSkill(String stage);
+
+  /// No description provided for @trainerEndgame.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, twoRooks{Mate with two rooks} kingQueen{Mate with the queen} kingRook{Mate with one rook} ruleOfSquare{The rule of the square} kingPawnWin{King and pawn: win} kingPawnHold{King and pawn: hold the draw} lucena{Rook ending: Lucena} other{Rook ending: Philidor}}'**
+  String trainerEndgame(String type);
+
+  /// No description provided for @trainerNow.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here: {stage}'**
+  String trainerNow(String stage);
+
+  /// No description provided for @trainerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} of 10'**
+  String trainerLevel(int level);
+
+  /// No description provided for @trainerNextStage.
+  ///
+  /// In en, this message translates to:
+  /// **'{good, plural, =0{The next stage opens after two training days with at least 8 of 10 right.} other{One good day done. One more with at least 8 of 10 right opens the next stage.}}'**
+  String trainerNextStage(int good);
+
+  /// No description provided for @trainerLast.
+  ///
+  /// In en, this message translates to:
+  /// **'All stages are open. New lessons keep coming.'**
+  String get trainerLast;
+
+  /// No description provided for @trainerDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 missed lesson comes back today} other{{count} missed lessons come back today}}'**
+  String trainerDue(int count);
+
+  /// No description provided for @trainerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start 10 lessons'**
+  String get trainerStart;
+
+  /// No description provided for @trainerStages.
+  ///
+  /// In en, this message translates to:
+  /// **'The stages'**
+  String get trainerStages;
+
+  /// No description provided for @trainerLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not open yet. Tap to start here.'**
+  String get trainerLocked;
+
+  /// No description provided for @trainerSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at \"{stage}\"?'**
+  String trainerSkip(String stage);
+
+  /// No description provided for @trainerSkipHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This stage opens by itself after good training days. If the stages before it are easy for you, you can start here now. They stay open, for the warm-up.'**
+  String get trainerSkipHelp;
+
+  /// No description provided for @trainerSkipYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get trainerSkipYes;
+
+  /// No description provided for @trainerWins.
+  ///
+  /// In en, this message translates to:
+  /// **'{wins} of 3 wins in a row'**
+  String trainerWins(int wins);
+
+  /// No description provided for @trainerLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'Learned'**
+  String get trainerLearned;
+
+  /// No description provided for @trainerOpensWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens with \"{stage}\"'**
+  String trainerOpensWith(String stage);
+
+  /// No description provided for @trainerRealGames.
+  ///
+  /// In en, this message translates to:
+  /// **'From real games'**
+  String get trainerRealGames;
+
+  /// No description provided for @trainerRealGamesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles from games between people, solved in the same way. They come back in your daily practice.'**
+  String get trainerRealGamesHelp;
+
+  /// No description provided for @trainerCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'The characters'**
+  String get trainerCharacters;
+
+  /// No description provided for @trainerCharactersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every piece is always the same character with its own colour. That makes lines easier to picture and to remember.'**
+  String get trainerCharactersHelp;
+
+  /// No description provided for @trainerCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, pawn{Candle: a yellow trail} knight{Green frog: slime where it lands} bishop{Blue skater: a blue trail} rook{Red train: a red trail} queen{Purple dragon: a purple trail} other{Nervous egg: shakes in check, cracks at mate}}'**
+  String trainerCharacter(String role);
+
+  /// No description provided for @trainerReported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 reported lesson} other{{count} reported lessons}}'**
+  String trainerReported(int count);
+
+  /// No description provided for @trainerReportedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not get these lessons any more.'**
+  String get trainerReportedHelp;
+
+  /// No description provided for @trainerReportedClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Use them again'**
+  String get trainerReportedClear;
+
+  /// No description provided for @trainerReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this lesson'**
+  String get trainerReport;
+
+  /// No description provided for @trainerReportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported. You will not get this lesson again.'**
+  String get trainerReportDone;
+
+  /// No description provided for @trainerChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice, select, light{Light} dark{Dark} yes{Yes} other{No}}'**
+  String trainerChoice(String choice);
+
+  /// No description provided for @trainerNoBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'No board this time. Picture it.'**
+  String get trainerNoBoard;
+
+  /// No description provided for @trainerTapSquares.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the squares. Tap again to take one back.'**
+  String get trainerTapSquares;
+
+  /// No description provided for @trainerTapRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap each square where the frog lands.'**
+  String get trainerTapRoute;
+
+  /// No description provided for @trainerTapMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap where the piece stands, then where it goes. Tap a move below to take it back.'**
+  String get trainerTapMoves;
+
+  /// No description provided for @trainerCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my answer'**
+  String get trainerCheck;
+
+  /// No description provided for @trainerUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get trainerUndo;
+
+  /// No description provided for @trainerPredict.
+  ///
+  /// In en, this message translates to:
+  /// **'Right! And what will they reply?'**
+  String get trainerPredict;
+
+  /// No description provided for @trainerForeseen.
+  ///
+  /// In en, this message translates to:
+  /// **'Just as you saw: {move}. Now your next move.'**
+  String trainerForeseen(String move);
+
+  /// No description provided for @trainerOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible, but this time they play {move}. Now your next move.'**
+  String trainerOther(String move);
+
+  /// No description provided for @trainerShowReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me the reply'**
+  String get trainerShowReply;
+
+  /// No description provided for @trainerReplyIs.
+  ///
+  /// In en, this message translates to:
+  /// **'They play {move}. Now your next move.'**
+  String trainerReplyIs(String move);
+
+  /// No description provided for @trainerEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No moves entered yet} =1{1 move entered} other{{count} moves entered}}'**
+  String trainerEntered(int count);
+
+  /// No description provided for @trainerTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left: {time}'**
+  String trainerTime(String time);
+
+  /// No description provided for @trainerRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right!'**
+  String get trainerRight;
+
+  /// No description provided for @trainerHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Right, with a hint. That counts for half.'**
+  String get trainerHalf;
+
+  /// No description provided for @trainerWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not right. This lesson comes back tomorrow.'**
+  String get trainerWrong;
+
+  /// No description provided for @trainerTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up. This lesson comes back tomorrow.'**
+  String get trainerTimeUp;
+
+  /// No description provided for @trainerYourMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {number}: you played {move}.'**
+  String trainerYourMove(int number, String move);
+
+  /// No description provided for @trainerGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'{grade, select, green{Best} yellow{Okay} other{Loses}}'**
+  String trainerGrade(String grade);
+
+  /// No description provided for @trainerYourChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'your choice'**
+  String get trainerYourChoice;
+
+  /// No description provided for @trainerReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get trainerReplay;
+
+  /// No description provided for @trainerStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember it like this'**
+  String get trainerStory;
+
+  /// No description provided for @trainerGiveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get trainerGiveUp;
+
+  /// No description provided for @trainerMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {moves}, best: {best}'**
+  String trainerMoves(int moves, int best);
+
+  /// No description provided for @trainerOwnMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 move} other{{count} moves}}'**
+  String trainerOwnMoves(int count);
+
+  /// No description provided for @trainerEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{end, select, checkmate{Checkmate!} promoted{The pawn is through, and the new piece is safe.} wonRook{You won the last rook.} held{Twenty moves held. That is a draw.} draw{A draw. Well held!} wrongStart{That first move gives it away.} winGone{After {move} the win is gone.} drawGone{After {move} the draw is gone.} drawnInstead{It is a draw, so the win is gone.} mated{That is checkmate against you.} pawnThrough{The pawn got through.} other{You gave up.}}'**
+  String trainerEnd(String end, String move);
+
+  /// No description provided for @trainerOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'New stage open: {stage}!'**
+  String trainerOpened(String stage);
 }
 
 class _AppLocalizationsDelegate

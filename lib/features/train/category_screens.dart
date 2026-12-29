@@ -12,6 +12,7 @@ import '../../app/theme.dart';
 import '../../domain/lesson.dart';
 import '../../domain/puzzle.dart';
 import '../../l10n/app_localizations.dart';
+import 'category_group.dart';
 
 /// The lessons, with a check mark on those that are completed.
 class LessonsScreen extends ConsumerWidget {
@@ -53,7 +54,7 @@ class LessonsScreen extends ConsumerWidget {
                 l10n.trainMotto(Artwork.lessons.name),
               ),
               for (final section in LessonSection.values)
-                _Group(
+                CategoryGroup(
                   symbol: _symbol(section),
                   title: _title(l10n, section),
                   children: [
@@ -124,7 +125,7 @@ class TopicsScreen extends StatelessWidget {
               (TopicGroup.tactics, Icons.bolt, AppColors.gold),
               (TopicGroup.endgame, Icons.flag, AppColors.sky),
             ])
-              _Group(
+              CategoryGroup(
                 symbol: (icon, color),
                 title: l10n.topicGroup(group.name),
                 children: [
@@ -142,104 +143,6 @@ class TopicsScreen extends StatelessWidget {
               ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Calculating without moving the pieces, and naming patterns.
-class AheadScreen extends StatelessWidget {
-  const AheadScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.thinkAhead)),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            PictureBanner(Artwork.ahead, l10n.trainMotto(Artwork.ahead.name)),
-            const SizedBox(height: 16),
-            Text(l10n.calculateHelp),
-            const SizedBox(height: 8),
-            for (final (moves, icon) in const [
-              (2, Icons.looks_two),
-              (3, Icons.looks_3),
-              (4, Icons.looks_4),
-            ])
-              Card(
-                key: ValueKey(moves),
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  leading: RoundIcon(icon, color: AppColors.sky),
-                  title: Text(l10n.calculate(moves)),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => unawaited(context.push(Routes.calculate(moves))),
-                ),
-              ),
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: ListTile(
-                leading: const RoundIcon(
-                  Icons.lightbulb,
-                  color: AppColors.gold,
-                ),
-                title: Text(l10n.patternQuiz),
-                subtitle: Text(l10n.patternQuizHelp),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => unawaited(context.push(Routes.patterns)),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A heading with a symbol, and one card with the rows below it.
-class _Group extends StatelessWidget {
-  const _Group({
-    required this.symbol,
-    required this.title,
-    required this.children,
-  });
-
-  final (IconData, Color) symbol;
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final (icon, color) = symbol;
-    return Padding(
-      padding: const EdgeInsets.only(top: 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 4,
-        children: [
-          Row(
-            spacing: 12,
-            children: [
-              RoundIcon(icon, color: color),
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    title,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Column(children: children),
-          ),
-        ],
       ),
     );
   }

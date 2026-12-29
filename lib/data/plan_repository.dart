@@ -115,12 +115,9 @@ class PlanRepository {
     int count(String kind) =>
         cards.where((card) => card.startsWith('$kind:')).length;
     final topics = <PuzzleTopic, int>{};
-    final lengths = <int>[];
     for (final card in cards.where((card) => card.startsWith('puzzle:'))) {
       final puzzle = await _progress.puzzleFor(card, catalogue);
-      if (puzzle == null) continue;
-      lengths.add(puzzle.moves.length ~/ 2);
-      if (puzzle.topic case final topic?) {
+      if (puzzle?.topic case final topic?) {
         topics.update(topic, (n) => n + 1, ifAbsent: () => 1);
       }
     }
@@ -135,7 +132,7 @@ class PlanRepository {
     return DayWork(
       dailyFinished: (await _progress.dailyPuzzles(catalogue)).isEmpty,
       topics: topics,
-      lengths: lengths,
+      trainer: count('trainer'),
       lessons: count('lesson'),
       notation: count('notation'),
       woodpecker: count('woodpecker'),

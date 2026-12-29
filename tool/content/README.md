@@ -3,7 +3,8 @@
 | File | Origin |
 |---|---|
 | `tool/content/puzzles.csv` | Selected from the [Lichess puzzle database](https://database.lichess.org/#puzzles), CC0 |
-| `assets/content/catalogue.db`, `manifest.json` | Built from `puzzles.csv` |
+| `plan/Trainer/chess-calculation-trainer/lessons/*.json` | The 10,000 lessons of the calculation trainer |
+| `assets/content/catalogue.db`, `manifest.json` | Built from `puzzles.csv` and those lessons |
 | `assets/content/lessons.json` | Written for Blunder Guard, GPL-3.0 |
 | `tool/content/champions/*.pgn` | World title matches from [Lichess](https://lichess.org/page/world-championships), CC BY-SA 4.0, without comments |
 | `tool/content/champions/matches.json` | Stories and notes written for Blunder Guard |
@@ -30,6 +31,14 @@ finds each solution move clearly better than every alternative.
 
 Puzzles that are already in `puzzles.csv` stay as they are, so that players keep
 their progress. Delete that file first to check everything again.
+
+## The calculation trainer
+
+`build_catalogue.dart` also packs the lessons of the calculation trainer.
+`test/content/trainer_test.dart` checks each of them with the rules of the app:
+lines, mates, checks, loose pieces and routes. The Dutch texts come from
+`lib/domain/trainer_text.dart`; the same test fails for a sentence that it does
+not know. Keep the ids of the lessons, because the progress of players uses them.
 
 ## Rebuild the title matches
 
