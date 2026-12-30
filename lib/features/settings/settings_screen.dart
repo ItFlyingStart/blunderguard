@@ -103,8 +103,11 @@ class SettingsScreen extends ConsumerWidget {
               const BackupSection(),
               const Divider(),
               ListTile(
+                key: const ValueKey('privacy'),
                 title: Text(l10n.privacyTitle),
                 subtitle: Text(l10n.privacyText),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => unawaited(context.push(Routes.privacy)),
               ),
               ListTile(
                 title: Text(l10n.aboutTitle),

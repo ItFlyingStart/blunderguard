@@ -165,7 +165,7 @@
   "backupConfirm": "Alle voortgang en partijen op deze telefoon vervangen door de reservekopie? Dit kan niet ongedaan worden gemaakt.",
   "replace": "Vervangen",
   "privacyTitle": "Privacy",
-  "privacyText": "Blunder Guard werkt volledig offline. Er is geen account, geen reclame en geen tracking, en de app kan het internet niet gebruiken. Je partijen en voortgang blijven op deze telefoon, tenzij je ze zelf bewaart of deelt.",
+  "privacyText": "Werkt volledig offline. Geen account, geen reclame en geen tracking. Lees het privacybeleid.",
   "aboutTitle": "Over Blunder Guard",
   "aboutText": "Blunder Guard is vrije software onder de GNU General Public License, versie 3. Schaakanalyse door Stockfish. Puzzels en kampioenspartijen van Lichess.",
   "sourceCode": "Broncode: {url}",

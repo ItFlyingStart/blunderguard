@@ -520,7 +520,7 @@
   "backupConfirm": "Replace all progress and games on this phone with the backup? This cannot be undone.",
   "replace": "Replace",
   "privacyTitle": "Privacy",
-  "privacyText": "Blunder Guard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.",
+  "privacyText": "Works completely offline. No account, no advertising and no tracking. Read the privacy policy.",
   "aboutTitle": "About Blunder Guard",
   "aboutText": "Blunder Guard is free software under the GNU General Public License, version 3. Chess analysis by Stockfish. Puzzles and championship games from Lichess.",
   "sourceCode": "Source code: {url}",

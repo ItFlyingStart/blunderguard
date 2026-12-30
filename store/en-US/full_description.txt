@@ -12,10 +12,17 @@ TRAIN EVERY DAY
 • Spaced repetition: patterns return after 1, 3, 7, 14 and 30 days
 • Hints in steps, so you never get stuck
 
+CALCULATE IN YOUR HEAD
+• 10,000 short lessons, from seeing the board to whole lines of moves
+• The board stands still while you think, and the help slowly fades
+• Play out endgames against Stockfish until you win them every time
+
 LESSONS AND PLAY
 • 21 short interactive lessons on threats, tactics, endgames and traps
 • All 143 games of the world title matches since 2016, with the key moves for you to find
 • Play the computer at 8 levels, from beginner to very strong
+• A calm flat board, or 3D boards and armies: robots, Vikings, ancient Rome and more
+• A training plan for your level, and a page that shows whether you improve
 
 PRIVATE AND FREE
 • Works completely offline
@@ -24,4 +31,6 @@ PRIVATE AND FREE
 • Works with TalkBack and large text
 • English and Dutch
 
-Blunder Guard is free software under the GPL-3.0 licence. Puzzles and title games come from Lichess. Blunder Guard is not affiliated with Lichess or Stockfish.
+Blunder Guard is free software under the GPL-3.0 licence. The source code is public: https://github.com/ItFlyingStart/blunderguard
+
+Puzzles and title games come from Lichess. Blunder Guard is not affiliated with Lichess or Stockfish.

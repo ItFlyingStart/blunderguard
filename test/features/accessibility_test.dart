@@ -140,6 +140,9 @@ Future<void> _visitAll(
   await check('menu');
   await open(find.byIcon(Icons.settings_outlined));
   await check('settings');
+  await open(find.byKey(const ValueKey('privacy')));
+  await check('privacy');
+  await back();
   await back();
   await open(find.byType(PopupMenuButton<void>));
   await open(find.byIcon(Icons.explore_outlined).last);

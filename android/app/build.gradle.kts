@@ -1,3 +1,4 @@
+import java.util.Properties
 import com.flutter.gradle.tasks.CopyFlutterAssetsTask
 
 plugins {
@@ -6,9 +7,13 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Set by the release workflow. Without it, release builds are signed with the
-// debug key: fine for testing, but Google Play refuses them.
-val keystorePath: String? = System.getenv("BLUNDERGUARD_KEYSTORE")
+// To sign for Google Play, make android/key.properties; see GooglePlay/README.md.
+// Git ignores it. Without it, release builds are signed with the debug key:
+// fine for testing, but Google Play refuses them.
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
 
 android {
     namespace = "com.itflyingstart.blunderguard"
@@ -29,19 +34,20 @@ android {
     }
 
     signingConfigs {
-        if (keystorePath != null) {
+        if (!keyProperties.isEmpty) {
             create("release") {
-                storeFile = file(keystorePath)
-                storePassword = System.getenv("BLUNDERGUARD_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("BLUNDERGUARD_KEY_ALIAS")
-                keyPassword = System.getenv("BLUNDERGUARD_KEY_PASSWORD")
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName(if (keystorePath != null) "release" else "debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 

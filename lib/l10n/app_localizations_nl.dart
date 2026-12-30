@@ -781,7 +781,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get privacyText =>
-      'Blunder Guard werkt volledig offline. Er is geen account, geen reclame en geen tracking, en de app kan het internet niet gebruiken. Je partijen en voortgang blijven op deze telefoon, tenzij je ze zelf bewaart of deelt.';
+      'Werkt volledig offline. Geen account, geen reclame en geen tracking. Lees het privacybeleid.';
 
   @override
   String get aboutTitle => 'Over Blunder Guard';

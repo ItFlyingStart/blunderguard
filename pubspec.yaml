@@ -42,6 +42,7 @@ flutter:
   uses-material-design: true
   assets:
     - LICENSE
+    - docs/PRIVACY.md
     - assets/content/
     - assets/images/
     - assets/images/board3d/

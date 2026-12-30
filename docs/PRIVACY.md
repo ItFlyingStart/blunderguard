@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Blunder Guard for Android. Last changed: 23 December 2026.*
+*Blunder Guard for Android. Last changed: 30 December 2026.*
 
 Blunder Guard does not collect, send or share any personal data.
 
@@ -19,11 +19,14 @@ Blunder Guard does not collect, send or share any personal data.
 If you install the app from Google Play, Google handles the download under its
 own privacy policy.
 
-Questions: open an issue at <https://github.com/ItFlyingStart/blunderguard/issues>.
+Questions: write to <letsgetbettereveryday@gmail.com>, or open an issue at
+<https://github.com/ItFlyingStart/blunderguard/issues>.
 
 ---
 
 # Privacybeleid
+
+*Blunder Guard voor Android. Laatst gewijzigd: 30 december 2026.*
 
 Blunder Guard verzamelt, verstuurt en deelt geen persoonsgegevens.
 
@@ -43,4 +46,5 @@ Blunder Guard verzamelt, verstuurt en deelt geen persoonsgegevens.
 Installeer je de app via Google Play, dan verwerkt Google de download volgens
 zijn eigen privacybeleid.
 
-Vragen: <https://github.com/ItFlyingStart/blunderguard/issues>.
+Vragen: mail naar <letsgetbettereveryday@gmail.com> of kijk op
+<https://github.com/ItFlyingStart/blunderguard/issues>.

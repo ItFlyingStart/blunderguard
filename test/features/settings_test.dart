@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:blunderguard/data/database.dart';
 import 'package:blunderguard/features/settings/backup_section.dart';
+import 'package:blunderguard/features/settings/privacy_screen.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +11,27 @@ import 'package:material_ui/material_ui.dart';
 import '../support.dart';
 
 void main() {
+  testWidgets('shows the whole privacy policy, without internet', (
+    tester,
+  ) async {
+    final policy = File('docs/PRIVACY.md').readAsStringSync();
+    for (final dutch in [false, true]) {
+      final blocks = policyBlocks(policy, dutch: dutch);
+      expect(blocks.first, dutch ? 'Privacybeleid' : 'Privacy policy');
+      expect(blocks.last, contains('@'));
+      expect(blocks.join(), isNot(matches('[*<>#]')));
+    }
+    await TestApp().pump(tester);
+    await tester.tap(find.byType(PopupMenuButton<void>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Privacy');
+    await tester.pumpAndSettle();
+    expect(find.text('Privacy policy'), findsOneWidget);
+    expect(find.textContaining('• Offline.'), findsOneWidget);
+  });
+
   testWidgets('saves, restores and refuses backups', (tester) async {
     final app = TestApp();
     Uint8List? file;

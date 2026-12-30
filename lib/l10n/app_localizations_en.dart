@@ -776,7 +776,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyText =>
-      'Blunder Guard works completely offline. It has no account, no advertising and no tracking, and it cannot use the internet. Your games and progress stay on this phone, unless you save or share them yourself.';
+      'Works completely offline. No account, no advertising and no tracking. Read the privacy policy.';
 
   @override
   String get aboutTitle => 'About Blunder Guard';

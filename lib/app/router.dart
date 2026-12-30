@@ -19,6 +19,7 @@ import '../features/progress/progress_screen.dart';
 import '../features/review/game_screen.dart';
 import '../features/review/import_screen.dart';
 import '../features/review/review_screen.dart';
+import '../features/settings/privacy_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/sound/sound_screen.dart';
 import '../features/tour/tour_screen.dart';
@@ -47,6 +48,7 @@ abstract final class Routes {
   static String calculate(int moves) => '/calculate/$moves';
   static const look = '/look';
   static const sound = '/sound';
+  static const privacy = '/privacy';
   static const plan = '/plan';
   static const tour = '/tour';
   static const lessons = '/lessons';
@@ -106,6 +108,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.look, builder: (_, _) => const LookScreen()),
       GoRoute(path: Routes.plan, builder: (_, _) => const PlanScreen()),
       GoRoute(path: Routes.tour, builder: (_, _) => const TourScreen()),
+      GoRoute(path: Routes.privacy, builder: (_, _) => const PrivacyScreen()),
       GoRoute(path: Routes.sound, builder: (_, _) => const SoundScreen()),
       GoRoute(path: Routes.lessons, builder: (_, _) => const LessonsScreen()),
       GoRoute(path: Routes.topics, builder: (_, _) => const TopicsScreen()),
